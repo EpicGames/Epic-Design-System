@@ -1,0 +1,21 @@
+node_modules/
+dist/
+
+# Build caches
+.rollup.cache/
+*.tsbuildinfo
+coverage/
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Local agent tooling and instructions. These may reference private
+# infrastructure and this repository is public, so they are never committed.
+# Listed here because this file is itself written by the snapshot export: a
+# copy of it that omitted these rules would silently un-ignore them.
+.mcp.json
+.claude/settings.local.json
+CLAUDE.md
+AGENTS.md

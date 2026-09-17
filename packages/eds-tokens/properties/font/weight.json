@@ -1,0 +1,23 @@
+{
+  "font": {
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": "400",
+        "comment": "Default font weight for body copy and component text."
+      },
+      "medium": {
+        "$value": "500",
+        "comment": "Use on components that benefit from a slightly thicker weight."
+      },
+      "bold": {
+        "$value": "700",
+        "comment": "Use on smaller headings, body copy, and components that require a bold weight."
+      },
+      "black": {
+        "$value": "900",
+        "comment": "Use on larger to mid-range headings."
+      }
+    }
+  }
+}

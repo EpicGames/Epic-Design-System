@@ -1,0 +1,75 @@
+{
+  "table": {
+    "$type": "dimension",
+    "area": {
+      "header": {
+        "$value": "{size.dimension.32}",
+        "comment": "Minimum height for a table's header cells"
+      },
+      "body": {
+        "$value": "{size.dimension.32}",
+        "comment": "Minimum height for a table's body cells"
+      },
+      "skeleton": {
+        "$value": "{size.dimension.16}",
+        "comment": "Fixed height for a table's skeleton cells"
+      },
+      "image": {
+        "$value": "{size.dimension.24}",
+        "comment": "Fixed height for a table's image cells"
+      }
+    },
+    "radius": {
+      "body": {
+        "$value": "{size.borderRadius.6}",
+        "comment": "Border radius for a table's body"
+      },
+      "skeleton": {
+        "$value": "{size.borderRadius.4}",
+        "comment": "Border radius for a table's skeleton cells"
+      },
+      "focus": {
+        "$value": "{size.borderRadius.10}",
+        "comment": "Focus indicator radius for interactive tables"
+      }
+    },
+    "paddingStartEnd": {
+      "cell": {
+        "$value": "{size.dimension.12}",
+        "comment": "Start and end padding for all table cells"
+      },
+      "infobox": {
+        "$value": "{size.dimension.24}",
+        "comment": "Start and end padding for a table's infobox"
+      }
+    },
+    "paddingTopBottom": {
+      "headerCell": {
+        "$value": "{size.dimension.6}",
+        "comment": "Top and bottom padding for a table's header cells"
+      },
+      "bodyCell": {
+        "$value": "{size.dimension.6}",
+        "comment": "Top and bottom padding for a table's body cells"
+      },
+      "infobox": {
+        "$value": "{size.dimension.24}",
+        "comment": "Top and bottom padding for a table's infobox"
+      }
+    },
+    "gap": {
+      "$value": "{size.dimension.6}",
+      "comment": "Spacing between objects within table cells"
+    },
+    "icon": {
+      "cell": {
+        "$value": "{size.dimension.16}",
+        "comment": "Width and height for icons within table cells"
+      },
+      "infobox": {
+        "$value": "{size.dimension.40}",
+        "comment": "Width and height for illustration icons within a table's infobox"
+      }
+    }
+  }
+}

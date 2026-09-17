@@ -1,0 +1,34 @@
+{
+  "name": "@epic-tokens/eds-icons",
+  "version": "1.38.1",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./metadata.json": "./metadata.json",
+    "./*": "./*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EpicGames/Epic-Design-System.git"
+  },
+  "publishConfig": {
+    "directory": "dist"
+  },
+  "scripts": {
+    "build": "pnpm build:icons && pnpm postbuild",
+    "build:icons": "pnpm build:svgo && node ./configs/icons/scripts/build-icons.js",
+    "postbuild": "cp dist/.npmignore dist/.npmignore.bak 2>/dev/null || true && echo 'util/' > dist/.npmignore",
+    "build:svgo": "svgo --folder \"assets\" --config \"./configs/icons/scripts/svgo.config.js\" --quiet --recursive",
+    "prepublishOnly": "cp package.json dist/ && echo 'util/' > dist/.npmignore",
+    "convert-icons": "node ./scripts/convert-icons.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "glob": "13.0.0",
+    "minimist": "1.2.8",
+    "rimraf": "5.0.10",
+    "svgo": "3.3.5",
+    "svgson": "5.3.1"
+  }
+}

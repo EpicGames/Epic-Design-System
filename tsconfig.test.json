@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "**/__tests__",
+    "**/*.spec.*",
+    "**/*.test.*",
+    "packages/**/*",
+    "tests/**/*",
+    "**/jest*.config.*"
+  ],
+  "exclude": ["**/node_modules", "**/dist"]
+}

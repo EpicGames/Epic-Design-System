@@ -1,0 +1,3970 @@
+[
+  {
+    "name": "A Slash B",
+    "filename": "a-slash-b.svg"
+  },
+  {
+    "name": "Accessibility Filled",
+    "filename": "accessibility-filled.svg"
+  },
+  {
+    "name": "Accessibility",
+    "filename": "accessibility.svg"
+  },
+  {
+    "name": "AI Filled",
+    "filename": "ai-filled.svg"
+  },
+  {
+    "name": "AI",
+    "filename": "ai.svg"
+  },
+  {
+    "name": "Alarm Clock Filled",
+    "filename": "alarm-clock-filled.svg"
+  },
+  {
+    "name": "Alarm Clock",
+    "filename": "alarm-clock.svg"
+  },
+  {
+    "name": "Alternating Diagonal Lines Square Filled",
+    "filename": "alternating-diagonal-lines-square-filled.svg"
+  },
+  {
+    "name": "Alternating Diagonal Lines Square",
+    "filename": "alternating-diagonal-lines-square.svg"
+  },
+  {
+    "name": "Anchor",
+    "filename": "anchor.svg"
+  },
+  {
+    "name": "AO",
+    "filename": "ao.svg"
+  },
+  {
+    "name": "Archive Filled",
+    "filename": "archive-filled.svg"
+  },
+  {
+    "name": "Archive",
+    "filename": "archive.svg"
+  },
+  {
+    "name": "Arrow Down Circle Filled",
+    "filename": "arrow-down-circle-filled.svg"
+  },
+  {
+    "name": "Arrow Down Circle",
+    "filename": "arrow-down-circle.svg"
+  },
+  {
+    "name": "Arrow Down List Wide To Narrow",
+    "filename": "arrow-down-list-wide-to-narrow.svg"
+  },
+  {
+    "name": "Arrow Down Right Arrow Up Left",
+    "filename": "arrow-down-right-arrow-up-left.svg"
+  },
+  {
+    "name": "Arrow Down Right To Square",
+    "filename": "arrow-down-right-to-square.svg"
+  },
+  {
+    "name": "Arrow Down Semi Dashed Circle",
+    "filename": "arrow-down-semi-dashed-circle.svg"
+  },
+  {
+    "name": "Arrow Down To Bracket",
+    "filename": "arrow-down-to-bracket.svg"
+  },
+  {
+    "name": "Arrow Down Turn Left",
+    "filename": "arrow-down-turn-left.svg"
+  },
+  {
+    "name": "Arrow Down",
+    "filename": "arrow-down.svg"
+  },
+  {
+    "name": "Arrow Left Circle Filled",
+    "filename": "arrow-left-circle-filled.svg"
+  },
+  {
+    "name": "Arrow Left Circle",
+    "filename": "arrow-left-circle.svg"
+  },
+  {
+    "name": "Arrow Left To Line",
+    "filename": "arrow-left-to-line.svg"
+  },
+  {
+    "name": "Arrow Left",
+    "filename": "arrow-left.svg"
+  },
+  {
+    "name": "Arrow Right Arrow Left Horizontal",
+    "filename": "arrow-right-arrow-left-horizontal.svg"
+  },
+  {
+    "name": "Arrow Right Circle Filled",
+    "filename": "arrow-right-circle-filled.svg"
+  },
+  {
+    "name": "Arrow Right Circle",
+    "filename": "arrow-right-circle.svg"
+  },
+  {
+    "name": "Arrow Right From Bracket",
+    "filename": "arrow-right-from-bracket.svg"
+  },
+  {
+    "name": "Arrow Right To Bracket",
+    "filename": "arrow-right-to-bracket.svg"
+  },
+  {
+    "name": "Arrow Right To Line",
+    "filename": "arrow-right-to-line.svg"
+  },
+  {
+    "name": "Arrow Right",
+    "filename": "arrow-right.svg"
+  },
+  {
+    "name": "Arrow Rotate Left",
+    "filename": "arrow-rotate-left.svg"
+  },
+  {
+    "name": "Arrow Rotate Right",
+    "filename": "arrow-rotate-right.svg"
+  },
+  {
+    "name": "Arrow Rotate X",
+    "filename": "arrow-rotate-x.svg"
+  },
+  {
+    "name": "Arrow Rotate Y",
+    "filename": "arrow-rotate-y.svg"
+  },
+  {
+    "name": "Arrow Turn Left Down",
+    "filename": "arrow-turn-left-down.svg"
+  },
+  {
+    "name": "Arrow Turn Up Left",
+    "filename": "arrow-turn-up-left.svg"
+  },
+  {
+    "name": "Arrow Turn Up Right",
+    "filename": "arrow-turn-up-right.svg"
+  },
+  {
+    "name": "Arrow Up Arrow Down Vertical",
+    "filename": "arrow-up-arrow-down-vertical.svg"
+  },
+  {
+    "name": "Arrow Up Circle Filled",
+    "filename": "arrow-up-circle-filled.svg"
+  },
+  {
+    "name": "Arrow Up Circle",
+    "filename": "arrow-up-circle.svg"
+  },
+  {
+    "name": "Arrow Up From Bracket",
+    "filename": "arrow-up-from-bracket.svg"
+  },
+  {
+    "name": "Arrow Up Left Arrow Down Right Collide",
+    "filename": "arrow-up-left-arrow-down-right-collide.svg"
+  },
+  {
+    "name": "Arrow Up Left Arrow Down Right",
+    "filename": "arrow-up-left-arrow-down-right.svg"
+  },
+  {
+    "name": "Arrow Up List Narrow To Wide",
+    "filename": "arrow-up-list-narrow-to-wide.svg"
+  },
+  {
+    "name": "Arrow Up Right From Square",
+    "filename": "arrow-up-right-from-square.svg"
+  },
+  {
+    "name": "Arrow Up",
+    "filename": "arrow-up.svg"
+  },
+  {
+    "name": "Arrows Crossed",
+    "filename": "arrows-crossed.svg"
+  },
+  {
+    "name": "Arrows Horizontal From Center",
+    "filename": "arrows-horizontal-from-center.svg"
+  },
+  {
+    "name": "Arrows Horizontal To Lines",
+    "filename": "arrows-horizontal-to-lines.svg"
+  },
+  {
+    "name": "Arrows Rotate Right",
+    "filename": "arrows-rotate-right.svg"
+  },
+  {
+    "name": "Arrows Vertical From Center",
+    "filename": "arrows-vertical-from-center.svg"
+  },
+  {
+    "name": "Arrows Vertical To Lines",
+    "filename": "arrows-vertical-to-lines.svg"
+  },
+  {
+    "name": "At",
+    "filename": "at.svg"
+  },
+  {
+    "name": "Axe Filled",
+    "filename": "axe-filled.svg"
+  },
+  {
+    "name": "Axe",
+    "filename": "axe.svg"
+  },
+  {
+    "name": "Backpack Filled",
+    "filename": "backpack-filled.svg"
+  },
+  {
+    "name": "Backpack",
+    "filename": "backpack.svg"
+  },
+  {
+    "name": "Backward End Filled",
+    "filename": "backward-end-filled.svg"
+  },
+  {
+    "name": "Backward End",
+    "filename": "backward-end.svg"
+  },
+  {
+    "name": "Backward Filled",
+    "filename": "backward-filled.svg"
+  },
+  {
+    "name": "Backward",
+    "filename": "backward.svg"
+  },
+  {
+    "name": "Badge Filled",
+    "filename": "badge-filled.svg"
+  },
+  {
+    "name": "Badge",
+    "filename": "badge.svg"
+  },
+  {
+    "name": "Ball Filled",
+    "filename": "ball-filled.svg"
+  },
+  {
+    "name": "Ball",
+    "filename": "ball.svg"
+  },
+  {
+    "name": "Bass Filled",
+    "filename": "bass-filled.svg"
+  },
+  {
+    "name": "Bass",
+    "filename": "bass.svg"
+  },
+  {
+    "name": "Bell Badge Filled",
+    "filename": "bell-badge-filled.svg"
+  },
+  {
+    "name": "Bell Badge",
+    "filename": "bell-badge.svg"
+  },
+  {
+    "name": "Bell Filled",
+    "filename": "bell-filled.svg"
+  },
+  {
+    "name": "Bell Slash Filled",
+    "filename": "bell-slash-filled.svg"
+  },
+  {
+    "name": "Bell Slash",
+    "filename": "bell-slash.svg"
+  },
+  {
+    "name": "Bell",
+    "filename": "bell.svg"
+  },
+  {
+    "name": "Block Quote",
+    "filename": "block-quote.svg"
+  },
+  {
+    "name": "Bluetooth",
+    "filename": "bluetooth.svg"
+  },
+  {
+    "name": "Bold",
+    "filename": "bold.svg"
+  },
+  {
+    "name": "Bolt Filled",
+    "filename": "bolt-filled.svg"
+  },
+  {
+    "name": "Bolt Slash Filled",
+    "filename": "bolt-slash-filled.svg"
+  },
+  {
+    "name": "Bolt Slash",
+    "filename": "bolt-slash.svg"
+  },
+  {
+    "name": "Bolt",
+    "filename": "bolt.svg"
+  },
+  {
+    "name": "Bookmark Filled",
+    "filename": "bookmark-filled.svg"
+  },
+  {
+    "name": "Bookmark",
+    "filename": "bookmark.svg"
+  },
+  {
+    "name": "Bowl Filled",
+    "filename": "bowl-filled.svg"
+  },
+  {
+    "name": "Bowl",
+    "filename": "bowl.svg"
+  },
+  {
+    "name": "Box Check Filled",
+    "filename": "box-check-filled.svg"
+  },
+  {
+    "name": "Box Check",
+    "filename": "box-check.svg"
+  },
+  {
+    "name": "Box Cogwheel Filled",
+    "filename": "box-cogwheel-filled.svg"
+  },
+  {
+    "name": "Box Cogwheel",
+    "filename": "box-cogwheel.svg"
+  },
+  {
+    "name": "Box Filled",
+    "filename": "box-filled.svg"
+  },
+  {
+    "name": "Box Minus Filled",
+    "filename": "box-minus-filled.svg"
+  },
+  {
+    "name": "Box Minus",
+    "filename": "box-minus.svg"
+  },
+  {
+    "name": "Box Pen Filled",
+    "filename": "box-pen-filled.svg"
+  },
+  {
+    "name": "Box Pen",
+    "filename": "box-pen.svg"
+  },
+  {
+    "name": "Box Plus Filled",
+    "filename": "box-plus-filled.svg"
+  },
+  {
+    "name": "Box Plus",
+    "filename": "box-plus.svg"
+  },
+  {
+    "name": "Box X Mark Filled",
+    "filename": "box-x-mark-filled.svg"
+  },
+  {
+    "name": "Box X Mark",
+    "filename": "box-x-mark.svg"
+  },
+  {
+    "name": "Box",
+    "filename": "box.svg"
+  },
+  {
+    "name": "Branch",
+    "filename": "branch.svg"
+  },
+  {
+    "name": "Brick Wall Filled",
+    "filename": "brick-wall-filled.svg"
+  },
+  {
+    "name": "Brick Wall",
+    "filename": "brick-wall.svg"
+  },
+  {
+    "name": "Briefcase Filled",
+    "filename": "briefcase-filled.svg"
+  },
+  {
+    "name": "Briefcase",
+    "filename": "briefcase.svg"
+  },
+  {
+    "name": "Browser Window Cogwheel Filled",
+    "filename": "browser-window-cogwheel-filled.svg"
+  },
+  {
+    "name": "Browser Window Cogwheel",
+    "filename": "browser-window-cogwheel.svg"
+  },
+  {
+    "name": "Browser Window Filled",
+    "filename": "browser-window-filled.svg"
+  },
+  {
+    "name": "Browser Window",
+    "filename": "browser-window.svg"
+  },
+  {
+    "name": "Brush Filled",
+    "filename": "brush-filled.svg"
+  },
+  {
+    "name": "Brush",
+    "filename": "brush.svg"
+  },
+  {
+    "name": "Bug Filled",
+    "filename": "bug-filled.svg"
+  },
+  {
+    "name": "Bug",
+    "filename": "bug.svg"
+  },
+  {
+    "name": "Building Filled",
+    "filename": "building-filled.svg"
+  },
+  {
+    "name": "Building",
+    "filename": "building.svg"
+  },
+  {
+    "name": "Bullet List",
+    "filename": "bullet-list.svg"
+  },
+  {
+    "name": "Bullhorn Filled",
+    "filename": "bullhorn-filled.svg"
+  },
+  {
+    "name": "Bullhorn",
+    "filename": "bullhorn.svg"
+  },
+  {
+    "name": "Bump Arrow Up",
+    "filename": "bump-arrow-up.svg"
+  },
+  {
+    "name": "Burger Filled",
+    "filename": "burger-filled.svg"
+  },
+  {
+    "name": "Burger",
+    "filename": "burger.svg"
+  },
+  {
+    "name": "Calendar Arrows Filled",
+    "filename": "calendar-arrows-filled.svg"
+  },
+  {
+    "name": "Calendar Arrows",
+    "filename": "calendar-arrows.svg"
+  },
+  {
+    "name": "Calendar Check Filled",
+    "filename": "calendar-check-filled.svg"
+  },
+  {
+    "name": "Calendar Check",
+    "filename": "calendar-check.svg"
+  },
+  {
+    "name": "Calendar Cogwheel Filled",
+    "filename": "calendar-cogwheel-filled.svg"
+  },
+  {
+    "name": "Calendar Cogwheel",
+    "filename": "calendar-cogwheel.svg"
+  },
+  {
+    "name": "Calendar Filled",
+    "filename": "calendar-filled.svg"
+  },
+  {
+    "name": "Calendar Minus Filled",
+    "filename": "calendar-minus-filled.svg"
+  },
+  {
+    "name": "Calendar Minus",
+    "filename": "calendar-minus.svg"
+  },
+  {
+    "name": "Calendar Pen Filled",
+    "filename": "calendar-pen-filled.svg"
+  },
+  {
+    "name": "Calendar Pen",
+    "filename": "calendar-pen.svg"
+  },
+  {
+    "name": "Calendar Plus Filled",
+    "filename": "calendar-plus-filled.svg"
+  },
+  {
+    "name": "Calendar Plus",
+    "filename": "calendar-plus.svg"
+  },
+  {
+    "name": "Calendar X Mark Filled",
+    "filename": "calendar-x-mark-filled.svg"
+  },
+  {
+    "name": "Calendar X Mark",
+    "filename": "calendar-x-mark.svg"
+  },
+  {
+    "name": "Calendar",
+    "filename": "calendar.svg"
+  },
+  {
+    "name": "Camera Filled",
+    "filename": "camera-filled.svg"
+  },
+  {
+    "name": "Camera Slash Filled",
+    "filename": "camera-slash-filled.svg"
+  },
+  {
+    "name": "Camera Slash",
+    "filename": "camera-slash.svg"
+  },
+  {
+    "name": "Camera",
+    "filename": "camera.svg"
+  },
+  {
+    "name": "Car Filled",
+    "filename": "car-filled.svg"
+  },
+  {
+    "name": "Car",
+    "filename": "car.svg"
+  },
+  {
+    "name": "Card Holder Filled",
+    "filename": "card-holder-filled.svg"
+  },
+  {
+    "name": "Card Holder",
+    "filename": "card-holder.svg"
+  },
+  {
+    "name": "Chart Bar X Axis Filled",
+    "filename": "chart-bar-x-axis-filled.svg"
+  },
+  {
+    "name": "Chart Bar X Axis",
+    "filename": "chart-bar-x-axis.svg"
+  },
+  {
+    "name": "Chart Line Down Trend XY Axis",
+    "filename": "chart-line-down-trend-xy-axis.svg"
+  },
+  {
+    "name": "Chart Line Up Trend XY Axis",
+    "filename": "chart-line-up-trend-xy-axis.svg"
+  },
+  {
+    "name": "Chart Pie Filled",
+    "filename": "chart-pie-filled.svg"
+  },
+  {
+    "name": "Chart Pie",
+    "filename": "chart-pie.svg"
+  },
+  {
+    "name": "Check Circle Filled",
+    "filename": "check-circle-filled.svg"
+  },
+  {
+    "name": "Check Circle",
+    "filename": "check-circle.svg"
+  },
+  {
+    "name": "Check Double",
+    "filename": "check-double.svg"
+  },
+  {
+    "name": "Check Square Filled",
+    "filename": "check-square-filled.svg"
+  },
+  {
+    "name": "Check Square",
+    "filename": "check-square.svg"
+  },
+  {
+    "name": "Check",
+    "filename": "check.svg"
+  },
+  {
+    "name": "Checkerboard 2x2",
+    "filename": "checkerboard-2x2.svg"
+  },
+  {
+    "name": "Checkerboard 4x4",
+    "filename": "checkerboard-4x4.svg"
+  },
+  {
+    "name": "Checklist",
+    "filename": "checklist.svg"
+  },
+  {
+    "name": "Checkmark Seal Filled",
+    "filename": "checkmark-seal-filled.svg"
+  },
+  {
+    "name": "Checkmark Seal",
+    "filename": "checkmark-seal.svg"
+  },
+  {
+    "name": "Chefs Hat Filled",
+    "filename": "chefs-hat-filled.svg"
+  },
+  {
+    "name": "Chefs Hat",
+    "filename": "chefs-hat.svg"
+  },
+  {
+    "name": "Chevron Down Double",
+    "filename": "chevron-down-double.svg"
+  },
+  {
+    "name": "Chevron Down",
+    "filename": "chevron-down.svg"
+  },
+  {
+    "name": "Chevron Left Double",
+    "filename": "chevron-left-double.svg"
+  },
+  {
+    "name": "Chevron Left To Line",
+    "filename": "chevron-left-to-line.svg"
+  },
+  {
+    "name": "Chevron Left To Vertical Line Filled",
+    "filename": "chevron-left-to-vertical-line-filled.svg"
+  },
+  {
+    "name": "Chevron Left To Vertical Line",
+    "filename": "chevron-left-to-vertical-line.svg"
+  },
+  {
+    "name": "Chevron Left",
+    "filename": "chevron-left.svg"
+  },
+  {
+    "name": "Chevron Right Double",
+    "filename": "chevron-right-double.svg"
+  },
+  {
+    "name": "Chevron Right From Vertical Line Filled",
+    "filename": "chevron-right-from-vertical-line-filled.svg"
+  },
+  {
+    "name": "Chevron Right From Vertical Line",
+    "filename": "chevron-right-from-vertical-line.svg"
+  },
+  {
+    "name": "Chevron Right To Line",
+    "filename": "chevron-right-to-line.svg"
+  },
+  {
+    "name": "Chevron Right",
+    "filename": "chevron-right.svg"
+  },
+  {
+    "name": "Chevron Up Double",
+    "filename": "chevron-up-double.svg"
+  },
+  {
+    "name": "Chevron Up",
+    "filename": "chevron-up.svg"
+  },
+  {
+    "name": "Circle Filled",
+    "filename": "circle-filled.svg"
+  },
+  {
+    "name": "Circle Invert",
+    "filename": "circle-invert.svg"
+  },
+  {
+    "name": "Circle Line Right Down Circle Line To Left Up Filled",
+    "filename": "circle-line-right-down-circle-line-to-left-up-filled.svg"
+  },
+  {
+    "name": "Circle Line Right Down Circle Line To Left Up",
+    "filename": "circle-line-right-down-circle-line-to-left-up.svg"
+  },
+  {
+    "name": "Circle Radial Streaks",
+    "filename": "circle-radial-streaks.svg"
+  },
+  {
+    "name": "Circle",
+    "filename": "circle.svg"
+  },
+  {
+    "name": "Circles Bottom Left Top Right Filled",
+    "filename": "circles-bottom-left-top-right-filled.svg"
+  },
+  {
+    "name": "Circles Bottom Left Top Right",
+    "filename": "circles-bottom-left-top-right.svg"
+  },
+  {
+    "name": "Circles Filled",
+    "filename": "circles-filled.svg"
+  },
+  {
+    "name": "Circles",
+    "filename": "circles.svg"
+  },
+  {
+    "name": "Clapper Filled",
+    "filename": "clapper-filled.svg"
+  },
+  {
+    "name": "Clapper",
+    "filename": "clapper.svg"
+  },
+  {
+    "name": "Clipboard Filled",
+    "filename": "clipboard-filled.svg"
+  },
+  {
+    "name": "Clipboard Lines Filled",
+    "filename": "clipboard-lines-filled.svg"
+  },
+  {
+    "name": "Clipboard Lines",
+    "filename": "clipboard-lines.svg"
+  },
+  {
+    "name": "Clipboard",
+    "filename": "clipboard.svg"
+  },
+  {
+    "name": "Clock Arrow Rotate Left",
+    "filename": "clock-arrow-rotate-left.svg"
+  },
+  {
+    "name": "Clock Arrow Rotate Right",
+    "filename": "clock-arrow-rotate-right.svg"
+  },
+  {
+    "name": "Clock Filled",
+    "filename": "clock-filled.svg"
+  },
+  {
+    "name": "Clock",
+    "filename": "clock.svg"
+  },
+  {
+    "name": "Cloud Arrow Down Filled",
+    "filename": "cloud-arrow-down-filled.svg"
+  },
+  {
+    "name": "Cloud Arrow Down",
+    "filename": "cloud-arrow-down.svg"
+  },
+  {
+    "name": "Cloud Arrow Up Filled",
+    "filename": "cloud-arrow-up-filled.svg"
+  },
+  {
+    "name": "Cloud Arrow Up",
+    "filename": "cloud-arrow-up.svg"
+  },
+  {
+    "name": "Cloud Filled",
+    "filename": "cloud-filled.svg"
+  },
+  {
+    "name": "Cloud",
+    "filename": "cloud.svg"
+  },
+  {
+    "name": "Code Block",
+    "filename": "code-block.svg"
+  },
+  {
+    "name": "Code",
+    "filename": "code.svg"
+  },
+  {
+    "name": "Cog Filled",
+    "filename": "cog-filled.svg"
+  },
+  {
+    "name": "Cog",
+    "filename": "cog.svg"
+  },
+  {
+    "name": "Combined Geometric Shapes",
+    "filename": "combined-geometric-shapes.svg"
+  },
+  {
+    "name": "Comet Filled",
+    "filename": "comet-filled.svg"
+  },
+  {
+    "name": "Comet",
+    "filename": "comet.svg"
+  },
+  {
+    "name": "Commit",
+    "filename": "commit.svg"
+  },
+  {
+    "name": "Compass Filled",
+    "filename": "compass-filled.svg"
+  },
+  {
+    "name": "Compass",
+    "filename": "compass.svg"
+  },
+  {
+    "name": "Compile Filled",
+    "filename": "compile-filled.svg"
+  },
+  {
+    "name": "Compile",
+    "filename": "compile.svg"
+  },
+  {
+    "name": "Compress",
+    "filename": "compress.svg"
+  },
+  {
+    "name": "Computer Chip Filled",
+    "filename": "computer-chip-filled.svg"
+  },
+  {
+    "name": "Computer Chip",
+    "filename": "computer-chip.svg"
+  },
+  {
+    "name": "Computer Mouse Filled",
+    "filename": "computer-mouse-filled.svg"
+  },
+  {
+    "name": "Computer Mouse Left Click Filled",
+    "filename": "computer-mouse-left-click-filled.svg"
+  },
+  {
+    "name": "Computer Mouse Left Click",
+    "filename": "computer-mouse-left-click.svg"
+  },
+  {
+    "name": "Computer Mouse Right Click Filled",
+    "filename": "computer-mouse-right-click-filled.svg"
+  },
+  {
+    "name": "Computer Mouse Right Click",
+    "filename": "computer-mouse-right-click.svg"
+  },
+  {
+    "name": "Computer Mouse",
+    "filename": "computer-mouse.svg"
+  },
+  {
+    "name": "Computer Network Filled",
+    "filename": "computer-network-filled.svg"
+  },
+  {
+    "name": "Computer Network",
+    "filename": "computer-network.svg"
+  },
+  {
+    "name": "Cookie Filled",
+    "filename": "cookie-filled.svg"
+  },
+  {
+    "name": "Cookie Slash Filled",
+    "filename": "cookie-slash-filled.svg"
+  },
+  {
+    "name": "Cookie Slash",
+    "filename": "cookie-slash.svg"
+  },
+  {
+    "name": "Cookie",
+    "filename": "cookie.svg"
+  },
+  {
+    "name": "Coupon Filled",
+    "filename": "coupon-filled.svg"
+  },
+  {
+    "name": "Coupon",
+    "filename": "coupon.svg"
+  },
+  {
+    "name": "Credit Card Check Filled",
+    "filename": "credit-card-check-filled.svg"
+  },
+  {
+    "name": "Credit Card Check",
+    "filename": "credit-card-check.svg"
+  },
+  {
+    "name": "Credit Card Cogwheel Filled",
+    "filename": "credit-card-cogwheel-filled.svg"
+  },
+  {
+    "name": "Credit Card Cogwheel",
+    "filename": "credit-card-cogwheel.svg"
+  },
+  {
+    "name": "Credit Card Filled",
+    "filename": "credit-card-filled.svg"
+  },
+  {
+    "name": "Credit Card Minus Filled",
+    "filename": "credit-card-minus-filled.svg"
+  },
+  {
+    "name": "Credit Card Minus",
+    "filename": "credit-card-minus.svg"
+  },
+  {
+    "name": "Credit Card Pen Filled",
+    "filename": "credit-card-pen-filled.svg"
+  },
+  {
+    "name": "Credit Card Pen",
+    "filename": "credit-card-pen.svg"
+  },
+  {
+    "name": "Credit Card Plus Filled",
+    "filename": "credit-card-plus-filled.svg"
+  },
+  {
+    "name": "Credit Card Plus",
+    "filename": "credit-card-plus.svg"
+  },
+  {
+    "name": "Credit Card X Mark Filled",
+    "filename": "credit-card-x-mark-filled.svg"
+  },
+  {
+    "name": "Credit Card X Mark",
+    "filename": "credit-card-x-mark.svg"
+  },
+  {
+    "name": "Credit Card",
+    "filename": "credit-card.svg"
+  },
+  {
+    "name": "Crop",
+    "filename": "crop.svg"
+  },
+  {
+    "name": "Crosshair",
+    "filename": "crosshair.svg"
+  },
+  {
+    "name": "Crown Filled",
+    "filename": "crown-filled.svg"
+  },
+  {
+    "name": "Crown",
+    "filename": "crown.svg"
+  },
+  {
+    "name": "Cube Filled",
+    "filename": "cube-filled.svg"
+  },
+  {
+    "name": "Cube Magnifier Filled",
+    "filename": "cube-magnifier-filled.svg"
+  },
+  {
+    "name": "Cube Magnifier",
+    "filename": "cube-magnifier.svg"
+  },
+  {
+    "name": "Cube Sparkle Filled",
+    "filename": "cube-sparkle-filled.svg"
+  },
+  {
+    "name": "Cube Sparkle",
+    "filename": "cube-sparkle.svg"
+  },
+  {
+    "name": "Cube",
+    "filename": "cube.svg"
+  },
+  {
+    "name": "Curly Braces",
+    "filename": "curly-braces.svg"
+  },
+  {
+    "name": "Database Filled",
+    "filename": "database-filled.svg"
+  },
+  {
+    "name": "Database",
+    "filename": "database.svg"
+  },
+  {
+    "name": "Diagonal Lines Square Filled",
+    "filename": "diagonal-lines-square-filled.svg"
+  },
+  {
+    "name": "Diagonal Lines Square",
+    "filename": "diagonal-lines-square.svg"
+  },
+  {
+    "name": "Dictionary Filled",
+    "filename": "dictionary-filled.svg"
+  },
+  {
+    "name": "Dictionary",
+    "filename": "dictionary.svg"
+  },
+  {
+    "name": "Directional Pad Filled",
+    "filename": "directional-pad-filled.svg"
+  },
+  {
+    "name": "Directional Pad",
+    "filename": "directional-pad.svg"
+  },
+  {
+    "name": "Display Filled",
+    "filename": "display-filled.svg"
+  },
+  {
+    "name": "Display X Mark Filled",
+    "filename": "display-x-mark-filled.svg"
+  },
+  {
+    "name": "Display X Mark",
+    "filename": "display-x-mark.svg"
+  },
+  {
+    "name": "Display",
+    "filename": "display.svg"
+  },
+  {
+    "name": "Dollar Sign Circle Filled",
+    "filename": "dollar-sign-circle-filled.svg"
+  },
+  {
+    "name": "Dollar Sign Circle",
+    "filename": "dollar-sign-circle.svg"
+  },
+  {
+    "name": "Dot Square Filled",
+    "filename": "dot-square-filled.svg"
+  },
+  {
+    "name": "Dot Square",
+    "filename": "dot-square.svg"
+  },
+  {
+    "name": "Drag Handle Horizontal",
+    "filename": "drag-handle-horizontal.svg"
+  },
+  {
+    "name": "Drag Handle Vertical",
+    "filename": "drag-handle-vertical.svg"
+  },
+  {
+    "name": "Drop Cap",
+    "filename": "drop-cap.svg"
+  },
+  {
+    "name": "Drop Dashed Circle",
+    "filename": "drop-dashed-circle.svg"
+  },
+  {
+    "name": "Drop Filled",
+    "filename": "drop-filled.svg"
+  },
+  {
+    "name": "Drop",
+    "filename": "drop.svg"
+  },
+  {
+    "name": "Drum Filled",
+    "filename": "drum-filled.svg"
+  },
+  {
+    "name": "Drum",
+    "filename": "drum.svg"
+  },
+  {
+    "name": "Dual Display Filled",
+    "filename": "dual-display-filled.svg"
+  },
+  {
+    "name": "Dual Display",
+    "filename": "dual-display.svg"
+  },
+  {
+    "name": "Earth Filled",
+    "filename": "earth-filled.svg"
+  },
+  {
+    "name": "Earth Location Filled",
+    "filename": "earth-location-filled.svg"
+  },
+  {
+    "name": "Earth Location",
+    "filename": "earth-location.svg"
+  },
+  {
+    "name": "Earth",
+    "filename": "earth.svg"
+  },
+  {
+    "name": "Ellipsis Horizontal Circle Filled",
+    "filename": "ellipsis-horizontal-circle-filled.svg"
+  },
+  {
+    "name": "Ellipsis Horizontal Circle",
+    "filename": "ellipsis-horizontal-circle.svg"
+  },
+  {
+    "name": "Ellipsis Horizontal",
+    "filename": "ellipsis-horizontal.svg"
+  },
+  {
+    "name": "Ellipsis Vertical Circle Filled",
+    "filename": "ellipsis-vertical-circle-filled.svg"
+  },
+  {
+    "name": "Ellipsis Vertical Circle",
+    "filename": "ellipsis-vertical-circle.svg"
+  },
+  {
+    "name": "Ellipsis Vertical",
+    "filename": "ellipsis-vertical.svg"
+  },
+  {
+    "name": "Emoji Child Filled",
+    "filename": "emoji-child-filled.svg"
+  },
+  {
+    "name": "Emoji Child",
+    "filename": "emoji-child.svg"
+  },
+  {
+    "name": "Emoji Happy Filled",
+    "filename": "emoji-happy-filled.svg"
+  },
+  {
+    "name": "Emoji Happy",
+    "filename": "emoji-happy.svg"
+  },
+  {
+    "name": "Emoji Neutral Filled",
+    "filename": "emoji-neutral-filled.svg"
+  },
+  {
+    "name": "Emoji Neutral",
+    "filename": "emoji-neutral.svg"
+  },
+  {
+    "name": "Emoji Plus Filled",
+    "filename": "emoji-plus-filled.svg"
+  },
+  {
+    "name": "Emoji Plus",
+    "filename": "emoji-plus.svg"
+  },
+  {
+    "name": "Emoji Sad Filled",
+    "filename": "emoji-sad-filled.svg"
+  },
+  {
+    "name": "Emoji Sad",
+    "filename": "emoji-sad.svg"
+  },
+  {
+    "name": "Emoji Smile Filled",
+    "filename": "emoji-smile-filled.svg"
+  },
+  {
+    "name": "Emoji Smile",
+    "filename": "emoji-smile.svg"
+  },
+  {
+    "name": "Envelope Arrows Filled",
+    "filename": "envelope-arrows-filled.svg"
+  },
+  {
+    "name": "Envelope Arrows",
+    "filename": "envelope-arrows.svg"
+  },
+  {
+    "name": "Envelope Cogwheel Filled",
+    "filename": "envelope-cogwheel-filled.svg"
+  },
+  {
+    "name": "Envelope Cogwheel",
+    "filename": "envelope-cogwheel.svg"
+  },
+  {
+    "name": "Envelope Filled",
+    "filename": "envelope-filled.svg"
+  },
+  {
+    "name": "Envelope Open Filled",
+    "filename": "envelope-open-filled.svg"
+  },
+  {
+    "name": "Envelope Open",
+    "filename": "envelope-open.svg"
+  },
+  {
+    "name": "Envelope Pen Filled",
+    "filename": "envelope-pen-filled.svg"
+  },
+  {
+    "name": "Envelope Pen",
+    "filename": "envelope-pen.svg"
+  },
+  {
+    "name": "Envelope Question Filled",
+    "filename": "envelope-question-filled.svg"
+  },
+  {
+    "name": "Envelope Question",
+    "filename": "envelope-question.svg"
+  },
+  {
+    "name": "Envelope X Mark Filled",
+    "filename": "envelope-x-mark-filled.svg"
+  },
+  {
+    "name": "Envelope X Mark",
+    "filename": "envelope-x-mark.svg"
+  },
+  {
+    "name": "Envelope",
+    "filename": "envelope.svg"
+  },
+  {
+    "name": "Eraser Filled",
+    "filename": "eraser-filled.svg"
+  },
+  {
+    "name": "Eraser",
+    "filename": "eraser.svg"
+  },
+  {
+    "name": "Euro Sign Circle Filled",
+    "filename": "euro-sign-circle-filled.svg"
+  },
+  {
+    "name": "Euro Sign Circle",
+    "filename": "euro-sign-circle.svg"
+  },
+  {
+    "name": "Exclamation Circle Filled",
+    "filename": "exclamation-circle-filled.svg"
+  },
+  {
+    "name": "Exclamation Circle",
+    "filename": "exclamation-circle.svg"
+  },
+  {
+    "name": "Exclamation Triangle Filled",
+    "filename": "exclamation-triangle-filled.svg"
+  },
+  {
+    "name": "Exclamation Triangle",
+    "filename": "exclamation-triangle.svg"
+  },
+  {
+    "name": "Expand",
+    "filename": "expand.svg"
+  },
+  {
+    "name": "External Drive Filled",
+    "filename": "external-drive-filled.svg"
+  },
+  {
+    "name": "External Drive",
+    "filename": "external-drive.svg"
+  },
+  {
+    "name": "Eye Dropper Filled",
+    "filename": "eye-dropper-filled.svg"
+  },
+  {
+    "name": "Eye Dropper",
+    "filename": "eye-dropper.svg"
+  },
+  {
+    "name": "Eye Filled",
+    "filename": "eye-filled.svg"
+  },
+  {
+    "name": "Eye Slash Filled",
+    "filename": "eye-slash-filled.svg"
+  },
+  {
+    "name": "Eye Slash",
+    "filename": "eye-slash.svg"
+  },
+  {
+    "name": "Eye",
+    "filename": "eye.svg"
+  },
+  {
+    "name": "Figure Rigged",
+    "filename": "figure-rigged.svg"
+  },
+  {
+    "name": "File Arrow Left Filled",
+    "filename": "file-arrow-left-filled.svg"
+  },
+  {
+    "name": "File Arrow Left",
+    "filename": "file-arrow-left.svg"
+  },
+  {
+    "name": "File Arrow Right Filled",
+    "filename": "file-arrow-right-filled.svg"
+  },
+  {
+    "name": "File Arrow Right",
+    "filename": "file-arrow-right.svg"
+  },
+  {
+    "name": "File Check Filled",
+    "filename": "file-check-filled.svg"
+  },
+  {
+    "name": "File Check",
+    "filename": "file-check.svg"
+  },
+  {
+    "name": "File Code Filled",
+    "filename": "file-code-filled.svg"
+  },
+  {
+    "name": "File Code",
+    "filename": "file-code.svg"
+  },
+  {
+    "name": "File Cogwheel Filled",
+    "filename": "file-cogwheel-filled.svg"
+  },
+  {
+    "name": "File Cogwheel",
+    "filename": "file-cogwheel.svg"
+  },
+  {
+    "name": "File Filled",
+    "filename": "file-filled.svg"
+  },
+  {
+    "name": "File Lines Filled",
+    "filename": "file-lines-filled.svg"
+  },
+  {
+    "name": "File Lines",
+    "filename": "file-lines.svg"
+  },
+  {
+    "name": "File Magnifier Filled",
+    "filename": "file-magnifier-filled.svg"
+  },
+  {
+    "name": "File Magnifier",
+    "filename": "file-magnifier.svg"
+  },
+  {
+    "name": "File Minus Filled",
+    "filename": "file-minus-filled.svg"
+  },
+  {
+    "name": "File Minus",
+    "filename": "file-minus.svg"
+  },
+  {
+    "name": "File Pen Filled",
+    "filename": "file-pen-filled.svg"
+  },
+  {
+    "name": "File Pen",
+    "filename": "file-pen.svg"
+  },
+  {
+    "name": "File Plus Filled",
+    "filename": "file-plus-filled.svg"
+  },
+  {
+    "name": "File Plus",
+    "filename": "file-plus.svg"
+  },
+  {
+    "name": "File X Mark Filled",
+    "filename": "file-x-mark-filled.svg"
+  },
+  {
+    "name": "File X Mark",
+    "filename": "file-x-mark.svg"
+  },
+  {
+    "name": "File Zipper Filled",
+    "filename": "file-zipper-filled.svg"
+  },
+  {
+    "name": "File Zipper",
+    "filename": "file-zipper.svg"
+  },
+  {
+    "name": "File",
+    "filename": "file.svg"
+  },
+  {
+    "name": "Film",
+    "filename": "film.svg"
+  },
+  {
+    "name": "Fingerprint",
+    "filename": "fingerprint.svg"
+  },
+  {
+    "name": "Flag Filled",
+    "filename": "flag-filled.svg"
+  },
+  {
+    "name": "Flag Slash Filled",
+    "filename": "flag-slash-filled.svg"
+  },
+  {
+    "name": "Flag Slash",
+    "filename": "flag-slash.svg"
+  },
+  {
+    "name": "Flag",
+    "filename": "flag.svg"
+  },
+  {
+    "name": "Flame Filled",
+    "filename": "flame-filled.svg"
+  },
+  {
+    "name": "Flame",
+    "filename": "flame.svg"
+  },
+  {
+    "name": "Floppy Disk Filled",
+    "filename": "floppy-disk-filled.svg"
+  },
+  {
+    "name": "Floppy Disk",
+    "filename": "floppy-disk.svg"
+  },
+  {
+    "name": "Flower Filled",
+    "filename": "flower-filled.svg"
+  },
+  {
+    "name": "Flower",
+    "filename": "flower.svg"
+  },
+  {
+    "name": "Folder Arrow Left Filled",
+    "filename": "folder-arrow-left-filled.svg"
+  },
+  {
+    "name": "Folder Arrow Left",
+    "filename": "folder-arrow-left.svg"
+  },
+  {
+    "name": "Folder Arrow Right Filled",
+    "filename": "folder-arrow-right-filled.svg"
+  },
+  {
+    "name": "Folder Arrow Right",
+    "filename": "folder-arrow-right.svg"
+  },
+  {
+    "name": "Folder Check Filled",
+    "filename": "folder-check-filled.svg"
+  },
+  {
+    "name": "Folder Check",
+    "filename": "folder-check.svg"
+  },
+  {
+    "name": "Folder Closed Filled",
+    "filename": "folder-closed-filled.svg"
+  },
+  {
+    "name": "Folder Closed",
+    "filename": "folder-closed.svg"
+  },
+  {
+    "name": "Folder Code Filled",
+    "filename": "folder-code-filled.svg"
+  },
+  {
+    "name": "Folder Code",
+    "filename": "folder-code.svg"
+  },
+  {
+    "name": "Folder Cogwheel Filled",
+    "filename": "folder-cogwheel-filled.svg"
+  },
+  {
+    "name": "Folder Cogwheel",
+    "filename": "folder-cogwheel.svg"
+  },
+  {
+    "name": "Folder Filled",
+    "filename": "folder-filled.svg"
+  },
+  {
+    "name": "Folder Magnifier Filled",
+    "filename": "folder-magnifier-filled.svg"
+  },
+  {
+    "name": "Folder Magnifier",
+    "filename": "folder-magnifier.svg"
+  },
+  {
+    "name": "Folder Minus Filled",
+    "filename": "folder-minus-filled.svg"
+  },
+  {
+    "name": "Folder Minus",
+    "filename": "folder-minus.svg"
+  },
+  {
+    "name": "Folder Open Filled",
+    "filename": "folder-open-filled.svg"
+  },
+  {
+    "name": "Folder Open",
+    "filename": "folder-open.svg"
+  },
+  {
+    "name": "Folder Pen Filled",
+    "filename": "folder-pen-filled.svg"
+  },
+  {
+    "name": "Folder Pen",
+    "filename": "folder-pen.svg"
+  },
+  {
+    "name": "Folder Plus Filled",
+    "filename": "folder-plus-filled.svg"
+  },
+  {
+    "name": "Folder Plus",
+    "filename": "folder-plus.svg"
+  },
+  {
+    "name": "Folder User Filled",
+    "filename": "folder-user-filled.svg"
+  },
+  {
+    "name": "Folder User",
+    "filename": "folder-user.svg"
+  },
+  {
+    "name": "Folder X Mark Filled",
+    "filename": "folder-x-mark-filled.svg"
+  },
+  {
+    "name": "Folder X Mark",
+    "filename": "folder-x-mark.svg"
+  },
+  {
+    "name": "Folder",
+    "filename": "folder.svg"
+  },
+  {
+    "name": "Fork",
+    "filename": "fork.svg"
+  },
+  {
+    "name": "Formatting Slash",
+    "filename": "formatting-slash.svg"
+  },
+  {
+    "name": "Forward End Filled",
+    "filename": "forward-end-filled.svg"
+  },
+  {
+    "name": "Forward End",
+    "filename": "forward-end.svg"
+  },
+  {
+    "name": "Forward Filled",
+    "filename": "forward-filled.svg"
+  },
+  {
+    "name": "Forward",
+    "filename": "forward.svg"
+  },
+  {
+    "name": "Four Lines Horizontal Align Center",
+    "filename": "four-lines-horizontal-align-center.svg"
+  },
+  {
+    "name": "Four Lines Horizontal Align Left",
+    "filename": "four-lines-horizontal-align-left.svg"
+  },
+  {
+    "name": "Four Lines Horizontal Align Right",
+    "filename": "four-lines-horizontal-align-right.svg"
+  },
+  {
+    "name": "Four Lines Horizontal",
+    "filename": "four-lines-horizontal.svg"
+  },
+  {
+    "name": "Funnel Filled",
+    "filename": "funnel-filled.svg"
+  },
+  {
+    "name": "Funnel",
+    "filename": "funnel.svg"
+  },
+  {
+    "name": "Gamepad Check Filled",
+    "filename": "gamepad-check-filled.svg"
+  },
+  {
+    "name": "Gamepad Check",
+    "filename": "gamepad-check.svg"
+  },
+  {
+    "name": "Gamepad Cogwheel Filled",
+    "filename": "gamepad-cogwheel-filled.svg"
+  },
+  {
+    "name": "Gamepad Cogwheel",
+    "filename": "gamepad-cogwheel.svg"
+  },
+  {
+    "name": "Gamepad Filled",
+    "filename": "gamepad-filled.svg"
+  },
+  {
+    "name": "Gamepad Minus Filled",
+    "filename": "gamepad-minus-filled.svg"
+  },
+  {
+    "name": "Gamepad Minus",
+    "filename": "gamepad-minus.svg"
+  },
+  {
+    "name": "Gamepad Plus Filled",
+    "filename": "gamepad-plus-filled.svg"
+  },
+  {
+    "name": "Gamepad Plus",
+    "filename": "gamepad-plus.svg"
+  },
+  {
+    "name": "Gamepad Trend Up Filled",
+    "filename": "gamepad-trend-up-filled.svg"
+  },
+  {
+    "name": "Gamepad Trend Up",
+    "filename": "gamepad-trend-up.svg"
+  },
+  {
+    "name": "Gamepad X Mark Filled",
+    "filename": "gamepad-x-mark-filled.svg"
+  },
+  {
+    "name": "Gamepad X Mark",
+    "filename": "gamepad-x-mark.svg"
+  },
+  {
+    "name": "Gamepad",
+    "filename": "gamepad.svg"
+  },
+  {
+    "name": "Ghost Filled",
+    "filename": "ghost-filled.svg"
+  },
+  {
+    "name": "Ghost",
+    "filename": "ghost.svg"
+  },
+  {
+    "name": "GIF",
+    "filename": "gif.svg"
+  },
+  {
+    "name": "Gift Arrow Left Filled",
+    "filename": "gift-arrow-left-filled.svg"
+  },
+  {
+    "name": "Gift Arrow Left",
+    "filename": "gift-arrow-left.svg"
+  },
+  {
+    "name": "Gift Arrow Right Filled",
+    "filename": "gift-arrow-right-filled.svg"
+  },
+  {
+    "name": "Gift Arrow Right",
+    "filename": "gift-arrow-right.svg"
+  },
+  {
+    "name": "Gift Card Filled",
+    "filename": "gift-card-filled.svg"
+  },
+  {
+    "name": "Gift Card",
+    "filename": "gift-card.svg"
+  },
+  {
+    "name": "Gift Filled",
+    "filename": "gift-filled.svg"
+  },
+  {
+    "name": "Gift",
+    "filename": "gift.svg"
+  },
+  {
+    "name": "Git Draft",
+    "filename": "git-draft.svg"
+  },
+  {
+    "name": "Gizmo",
+    "filename": "gizmo.svg"
+  },
+  {
+    "name": "Glasses Filled",
+    "filename": "glasses-filled.svg"
+  },
+  {
+    "name": "Glasses",
+    "filename": "glasses.svg"
+  },
+  {
+    "name": "Globe Location",
+    "filename": "globe-location.svg"
+  },
+  {
+    "name": "Globe",
+    "filename": "globe.svg"
+  },
+  {
+    "name": "Graduation Cap Filled",
+    "filename": "graduation-cap-filled.svg"
+  },
+  {
+    "name": "Graduation Cap",
+    "filename": "graduation-cap.svg"
+  },
+  {
+    "name": "Guitar Filled",
+    "filename": "guitar-filled.svg"
+  },
+  {
+    "name": "Guitar",
+    "filename": "guitar.svg"
+  },
+  {
+    "name": "Half Circle Filled",
+    "filename": "half-circle-filled.svg"
+  },
+  {
+    "name": "Hand Heart Filled",
+    "filename": "hand-heart-filled.svg"
+  },
+  {
+    "name": "Hand Heart",
+    "filename": "hand-heart.svg"
+  },
+  {
+    "name": "Hashtag",
+    "filename": "hashtag.svg"
+  },
+  {
+    "name": "Heading",
+    "filename": "heading.svg"
+  },
+  {
+    "name": "Headphones Filled",
+    "filename": "headphones-filled.svg"
+  },
+  {
+    "name": "Headphones Mic Filled",
+    "filename": "headphones-mic-filled.svg"
+  },
+  {
+    "name": "Headphones Mic",
+    "filename": "headphones-mic.svg"
+  },
+  {
+    "name": "Headphones Slash Filled",
+    "filename": "headphones-slash-filled.svg"
+  },
+  {
+    "name": "Headphones Slash",
+    "filename": "headphones-slash.svg"
+  },
+  {
+    "name": "Headphones",
+    "filename": "headphones.svg"
+  },
+  {
+    "name": "Heart Filled",
+    "filename": "heart-filled.svg"
+  },
+  {
+    "name": "Heart",
+    "filename": "heart.svg"
+  },
+  {
+    "name": "Highlight Shadow Circle Filled",
+    "filename": "highlight-shadow-circle-filled.svg"
+  },
+  {
+    "name": "Highlight Shadow Circle",
+    "filename": "highlight-shadow-circle.svg"
+  },
+  {
+    "name": "Hook",
+    "filename": "hook.svg"
+  },
+  {
+    "name": "Hourglass Filled",
+    "filename": "hourglass-filled.svg"
+  },
+  {
+    "name": "Hourglass",
+    "filename": "hourglass.svg"
+  },
+  {
+    "name": "House Filled",
+    "filename": "house-filled.svg"
+  },
+  {
+    "name": "House",
+    "filename": "house.svg"
+  },
+  {
+    "name": "ID Card Filled",
+    "filename": "id-card-filled.svg"
+  },
+  {
+    "name": "ID Card Pen Filled",
+    "filename": "id-card-pen-filled.svg"
+  },
+  {
+    "name": "ID Card Pen",
+    "filename": "id-card-pen.svg"
+  },
+  {
+    "name": "ID Card",
+    "filename": "id-card.svg"
+  },
+  {
+    "name": "Image Carousel Filled",
+    "filename": "image-carousel-filled.svg"
+  },
+  {
+    "name": "Image Carousel",
+    "filename": "image-carousel.svg"
+  },
+  {
+    "name": "Image Filled",
+    "filename": "image-filled.svg"
+  },
+  {
+    "name": "Image Landscape Filled",
+    "filename": "image-landscape-filled.svg"
+  },
+  {
+    "name": "Image Landscape Magnifier Filled",
+    "filename": "image-landscape-magnifier-filled.svg"
+  },
+  {
+    "name": "Image Landscape Magnifier",
+    "filename": "image-landscape-magnifier.svg"
+  },
+  {
+    "name": "Image Landscape",
+    "filename": "image-landscape.svg"
+  },
+  {
+    "name": "Image Panorama Filled",
+    "filename": "image-panorama-filled.svg"
+  },
+  {
+    "name": "Image Panorama",
+    "filename": "image-panorama.svg"
+  },
+  {
+    "name": "Image Polaroid Filled",
+    "filename": "image-polaroid-filled.svg"
+  },
+  {
+    "name": "Image Polaroid",
+    "filename": "image-polaroid.svg"
+  },
+  {
+    "name": "Image Slash Filled",
+    "filename": "image-slash-filled.svg"
+  },
+  {
+    "name": "Image Slash",
+    "filename": "image-slash.svg"
+  },
+  {
+    "name": "Image",
+    "filename": "image.svg"
+  },
+  {
+    "name": "Images Stacked Filled",
+    "filename": "images-stacked-filled.svg"
+  },
+  {
+    "name": "Images Stacked",
+    "filename": "images-stacked.svg"
+  },
+  {
+    "name": "Infinity",
+    "filename": "infinity.svg"
+  },
+  {
+    "name": "Info Circle Filled",
+    "filename": "info-circle-filled.svg"
+  },
+  {
+    "name": "Info Circle",
+    "filename": "info-circle.svg"
+  },
+  {
+    "name": "Italic",
+    "filename": "italic.svg"
+  },
+  {
+    "name": "JPG",
+    "filename": "jpg.svg"
+  },
+  {
+    "name": "Key Filled",
+    "filename": "key-filled.svg"
+  },
+  {
+    "name": "Key",
+    "filename": "key.svg"
+  },
+  {
+    "name": "Keyboard Filled",
+    "filename": "keyboard-filled.svg"
+  },
+  {
+    "name": "Keyboard",
+    "filename": "keyboard.svg"
+  },
+  {
+    "name": "Keytar Filled",
+    "filename": "keytar-filled.svg"
+  },
+  {
+    "name": "Keytar",
+    "filename": "keytar.svg"
+  },
+  {
+    "name": "Lab Beaker Filled",
+    "filename": "lab-beaker-filled.svg"
+  },
+  {
+    "name": "Lab Beaker",
+    "filename": "lab-beaker.svg"
+  },
+  {
+    "name": "Lamp Filled",
+    "filename": "lamp-filled.svg"
+  },
+  {
+    "name": "Lamp",
+    "filename": "lamp.svg"
+  },
+  {
+    "name": "Language",
+    "filename": "language.svg"
+  },
+  {
+    "name": "Laptop Filled",
+    "filename": "laptop-filled.svg"
+  },
+  {
+    "name": "Laptop",
+    "filename": "laptop.svg"
+  },
+  {
+    "name": "Layout 1 Filled",
+    "filename": "layout-1-filled.svg"
+  },
+  {
+    "name": "Layout 1",
+    "filename": "layout-1.svg"
+  },
+  {
+    "name": "Layout 10 Filled",
+    "filename": "layout-10-filled.svg"
+  },
+  {
+    "name": "Layout 10",
+    "filename": "layout-10.svg"
+  },
+  {
+    "name": "Layout 11 Filled",
+    "filename": "layout-11-filled.svg"
+  },
+  {
+    "name": "Layout 11",
+    "filename": "layout-11.svg"
+  },
+  {
+    "name": "Layout 12 Filled",
+    "filename": "layout-12-filled.svg"
+  },
+  {
+    "name": "Layout 12",
+    "filename": "layout-12.svg"
+  },
+  {
+    "name": "Layout 13 Filled",
+    "filename": "layout-13-filled.svg"
+  },
+  {
+    "name": "Layout 13",
+    "filename": "layout-13.svg"
+  },
+  {
+    "name": "Layout 14 Filled",
+    "filename": "layout-14-filled.svg"
+  },
+  {
+    "name": "Layout 14",
+    "filename": "layout-14.svg"
+  },
+  {
+    "name": "Layout 2 Filled",
+    "filename": "layout-2-filled.svg"
+  },
+  {
+    "name": "Layout 2",
+    "filename": "layout-2.svg"
+  },
+  {
+    "name": "Layout 3 Filled",
+    "filename": "layout-3-filled.svg"
+  },
+  {
+    "name": "Layout 3",
+    "filename": "layout-3.svg"
+  },
+  {
+    "name": "Layout 4 Filled",
+    "filename": "layout-4-filled.svg"
+  },
+  {
+    "name": "Layout 4",
+    "filename": "layout-4.svg"
+  },
+  {
+    "name": "Layout 5 Filled",
+    "filename": "layout-5-filled.svg"
+  },
+  {
+    "name": "Layout 5",
+    "filename": "layout-5.svg"
+  },
+  {
+    "name": "Layout 6 Filled",
+    "filename": "layout-6-filled.svg"
+  },
+  {
+    "name": "Layout 6",
+    "filename": "layout-6.svg"
+  },
+  {
+    "name": "Layout 7 Filled",
+    "filename": "layout-7-filled.svg"
+  },
+  {
+    "name": "Layout 7",
+    "filename": "layout-7.svg"
+  },
+  {
+    "name": "Layout 8 Filled",
+    "filename": "layout-8-filled.svg"
+  },
+  {
+    "name": "Layout 8",
+    "filename": "layout-8.svg"
+  },
+  {
+    "name": "Layout 9 Filled",
+    "filename": "layout-9-filled.svg"
+  },
+  {
+    "name": "Layout 9",
+    "filename": "layout-9.svg"
+  },
+  {
+    "name": "Leaf Filled",
+    "filename": "leaf-filled.svg"
+  },
+  {
+    "name": "Leaf",
+    "filename": "leaf.svg"
+  },
+  {
+    "name": "Legal Hammer Filled",
+    "filename": "legal-hammer-filled.svg"
+  },
+  {
+    "name": "Legal Hammer Slash Filled",
+    "filename": "legal-hammer-slash-filled.svg"
+  },
+  {
+    "name": "Legal Hammer Slash",
+    "filename": "legal-hammer-slash.svg"
+  },
+  {
+    "name": "Legal Hammer",
+    "filename": "legal-hammer.svg"
+  },
+  {
+    "name": "Letter M Arrow Down Rectangle Filled",
+    "filename": "letter-m-arrow-down-rectangle-filled.svg"
+  },
+  {
+    "name": "Letter M Arrow Down Rectangle",
+    "filename": "letter-m-arrow-down-rectangle.svg"
+  },
+  {
+    "name": "Life Preserver",
+    "filename": "life-preserver.svg"
+  },
+  {
+    "name": "Lightbulb Filled",
+    "filename": "lightbulb-filled.svg"
+  },
+  {
+    "name": "Lightbulb",
+    "filename": "lightbulb.svg"
+  },
+  {
+    "name": "Line Bars Vertical",
+    "filename": "line-bars-vertical.svg"
+  },
+  {
+    "name": "Lines Horizontal",
+    "filename": "lines-horizontal.svg"
+  },
+  {
+    "name": "Lines Square Stack Filled",
+    "filename": "lines-square-stack-filled.svg"
+  },
+  {
+    "name": "Lines Square Stack",
+    "filename": "lines-square-stack.svg"
+  },
+  {
+    "name": "Link Broken",
+    "filename": "link-broken.svg"
+  },
+  {
+    "name": "Link",
+    "filename": "link.svg"
+  },
+  {
+    "name": "List Check",
+    "filename": "list-check.svg"
+  },
+  {
+    "name": "List Cogwheel",
+    "filename": "list-cogwheel.svg"
+  },
+  {
+    "name": "List Magnifier",
+    "filename": "list-magnifier.svg"
+  },
+  {
+    "name": "List Minus",
+    "filename": "list-minus.svg"
+  },
+  {
+    "name": "List Plus",
+    "filename": "list-plus.svg"
+  },
+  {
+    "name": "List Timer",
+    "filename": "list-timer.svg"
+  },
+  {
+    "name": "List X Mark",
+    "filename": "list-x-mark.svg"
+  },
+  {
+    "name": "Loading",
+    "filename": "loading.svg"
+  },
+  {
+    "name": "Location Drop Filled",
+    "filename": "location-drop-filled.svg"
+  },
+  {
+    "name": "Location Drop",
+    "filename": "location-drop.svg"
+  },
+  {
+    "name": "Lock Arrows Filled",
+    "filename": "lock-arrows-filled.svg"
+  },
+  {
+    "name": "Lock Arrows",
+    "filename": "lock-arrows.svg"
+  },
+  {
+    "name": "Lock Filled",
+    "filename": "lock-filled.svg"
+  },
+  {
+    "name": "Lock Open Filled",
+    "filename": "lock-open-filled.svg"
+  },
+  {
+    "name": "Lock Open",
+    "filename": "lock-open.svg"
+  },
+  {
+    "name": "Lock Pen Filled",
+    "filename": "lock-pen-filled.svg"
+  },
+  {
+    "name": "Lock Pen",
+    "filename": "lock-pen.svg"
+  },
+  {
+    "name": "Lock Question Filled",
+    "filename": "lock-question-filled.svg"
+  },
+  {
+    "name": "Lock Question",
+    "filename": "lock-question.svg"
+  },
+  {
+    "name": "Lock",
+    "filename": "lock.svg"
+  },
+  {
+    "name": "Macro Filled",
+    "filename": "macro-filled.svg"
+  },
+  {
+    "name": "Macro",
+    "filename": "macro.svg"
+  },
+  {
+    "name": "Magazine Check Filled",
+    "filename": "magazine-check-filled.svg"
+  },
+  {
+    "name": "Magazine Check",
+    "filename": "magazine-check.svg"
+  },
+  {
+    "name": "Magazine Filled",
+    "filename": "magazine-filled.svg"
+  },
+  {
+    "name": "Magazine Link Filled",
+    "filename": "magazine-link-filled.svg"
+  },
+  {
+    "name": "Magazine Link",
+    "filename": "magazine-link.svg"
+  },
+  {
+    "name": "Magazine",
+    "filename": "magazine.svg"
+  },
+  {
+    "name": "Magnet Filled",
+    "filename": "magnet-filled.svg"
+  },
+  {
+    "name": "Magnet",
+    "filename": "magnet.svg"
+  },
+  {
+    "name": "Magnifier Filled",
+    "filename": "magnifier-filled.svg"
+  },
+  {
+    "name": "Magnifier Minus Filled",
+    "filename": "magnifier-minus-filled.svg"
+  },
+  {
+    "name": "Magnifier Minus",
+    "filename": "magnifier-minus.svg"
+  },
+  {
+    "name": "Magnifier Plus Filled",
+    "filename": "magnifier-plus-filled.svg"
+  },
+  {
+    "name": "Magnifier Plus",
+    "filename": "magnifier-plus.svg"
+  },
+  {
+    "name": "Magnifier",
+    "filename": "magnifier.svg"
+  },
+  {
+    "name": "Medal 1 Filled",
+    "filename": "medal-1-filled.svg"
+  },
+  {
+    "name": "Medal 1",
+    "filename": "medal-1.svg"
+  },
+  {
+    "name": "Medal 2 Filled",
+    "filename": "medal-2-filled.svg"
+  },
+  {
+    "name": "Medal 2",
+    "filename": "medal-2.svg"
+  },
+  {
+    "name": "Medal 3 Filled",
+    "filename": "medal-3-filled.svg"
+  },
+  {
+    "name": "Medal 3",
+    "filename": "medal-3.svg"
+  },
+  {
+    "name": "Medal Star Filled",
+    "filename": "medal-star-filled.svg"
+  },
+  {
+    "name": "Medal Star",
+    "filename": "medal-star.svg"
+  },
+  {
+    "name": "Merge X Mark",
+    "filename": "merge-x-mark.svg"
+  },
+  {
+    "name": "Merge",
+    "filename": "merge.svg"
+  },
+  {
+    "name": "Meteor Filled",
+    "filename": "meteor-filled.svg"
+  },
+  {
+    "name": "Meteor",
+    "filename": "meteor.svg"
+  },
+  {
+    "name": "Mic Blocked Filled",
+    "filename": "mic-blocked-filled.svg"
+  },
+  {
+    "name": "Mic Blocked",
+    "filename": "mic-blocked.svg"
+  },
+  {
+    "name": "Mic Filled",
+    "filename": "mic-filled.svg"
+  },
+  {
+    "name": "Mic Slash Filled",
+    "filename": "mic-slash-filled.svg"
+  },
+  {
+    "name": "Mic Slash",
+    "filename": "mic-slash.svg"
+  },
+  {
+    "name": "Mic",
+    "filename": "mic.svg"
+  },
+  {
+    "name": "Military Badge Filled",
+    "filename": "military-badge-filled.svg"
+  },
+  {
+    "name": "Military Badge",
+    "filename": "military-badge.svg"
+  },
+  {
+    "name": "Minus Circle Filled",
+    "filename": "minus-circle-filled.svg"
+  },
+  {
+    "name": "Minus Circle",
+    "filename": "minus-circle.svg"
+  },
+  {
+    "name": "Minus Square Filled",
+    "filename": "minus-square-filled.svg"
+  },
+  {
+    "name": "Minus Square",
+    "filename": "minus-square.svg"
+  },
+  {
+    "name": "Minus",
+    "filename": "minus.svg"
+  },
+  {
+    "name": "Moon Filled",
+    "filename": "moon-filled.svg"
+  },
+  {
+    "name": "Moon",
+    "filename": "moon.svg"
+  },
+  {
+    "name": "Mouse Filled",
+    "filename": "mouse-filled.svg"
+  },
+  {
+    "name": "Mouse",
+    "filename": "mouse.svg"
+  },
+  {
+    "name": "Multiple Shapes Filled",
+    "filename": "multiple-shapes-filled.svg"
+  },
+  {
+    "name": "Multiple Shapes",
+    "filename": "multiple-shapes.svg"
+  },
+  {
+    "name": "Music Note Filled",
+    "filename": "music-note-filled.svg"
+  },
+  {
+    "name": "Music Note",
+    "filename": "music-note.svg"
+  },
+  {
+    "name": "Network",
+    "filename": "network.svg"
+  },
+  {
+    "name": "Newspaper Filled",
+    "filename": "newspaper-filled.svg"
+  },
+  {
+    "name": "Newspaper",
+    "filename": "newspaper.svg"
+  },
+  {
+    "name": "Node Filled",
+    "filename": "node-filled.svg"
+  },
+  {
+    "name": "Node",
+    "filename": "node.svg"
+  },
+  {
+    "name": "Note Filled",
+    "filename": "note-filled.svg"
+  },
+  {
+    "name": "Note Pen Filled",
+    "filename": "note-pen-filled.svg"
+  },
+  {
+    "name": "Note Pen",
+    "filename": "note-pen.svg"
+  },
+  {
+    "name": "Note",
+    "filename": "note.svg"
+  },
+  {
+    "name": "Notebook Filled",
+    "filename": "notebook-filled.svg"
+  },
+  {
+    "name": "Notebook Pen Filled",
+    "filename": "notebook-pen-filled.svg"
+  },
+  {
+    "name": "Notebook Pen",
+    "filename": "notebook-pen.svg"
+  },
+  {
+    "name": "Notebook",
+    "filename": "notebook.svg"
+  },
+  {
+    "name": "Numbered List",
+    "filename": "numbered-list.svg"
+  },
+  {
+    "name": "Off",
+    "filename": "off.svg"
+  },
+  {
+    "name": "Paint Brush Filled",
+    "filename": "paint-brush-filled.svg"
+  },
+  {
+    "name": "Paint Brush",
+    "filename": "paint-brush.svg"
+  },
+  {
+    "name": "Palette Filled",
+    "filename": "palette-filled.svg"
+  },
+  {
+    "name": "Palette",
+    "filename": "palette.svg"
+  },
+  {
+    "name": "Palm Tree Filled",
+    "filename": "palm-tree-filled.svg"
+  },
+  {
+    "name": "Palm Tree",
+    "filename": "palm-tree.svg"
+  },
+  {
+    "name": "Paper Clip",
+    "filename": "paper-clip.svg"
+  },
+  {
+    "name": "Paper Plane Filled",
+    "filename": "paper-plane-filled.svg"
+  },
+  {
+    "name": "Paper Plane",
+    "filename": "paper-plane.svg"
+  },
+  {
+    "name": "Paragraph",
+    "filename": "paragraph.svg"
+  },
+  {
+    "name": "Parent Child Check Filled",
+    "filename": "parent-child-check-filled.svg"
+  },
+  {
+    "name": "Parent Child Check",
+    "filename": "parent-child-check.svg"
+  },
+  {
+    "name": "Parent Child Cogwheel Filled",
+    "filename": "parent-child-cogwheel-filled.svg"
+  },
+  {
+    "name": "Parent Child Cogwheel",
+    "filename": "parent-child-cogwheel.svg"
+  },
+  {
+    "name": "Parent Child Filled",
+    "filename": "parent-child-filled.svg"
+  },
+  {
+    "name": "Parent Child",
+    "filename": "parent-child.svg"
+  },
+  {
+    "name": "Passport Filled",
+    "filename": "passport-filled.svg"
+  },
+  {
+    "name": "Passport",
+    "filename": "passport.svg"
+  },
+  {
+    "name": "Password Field Filled",
+    "filename": "password-field-filled.svg"
+  },
+  {
+    "name": "Password Field",
+    "filename": "password-field.svg"
+  },
+  {
+    "name": "Pause Circle Filled",
+    "filename": "pause-circle-filled.svg"
+  },
+  {
+    "name": "Pause Circle",
+    "filename": "pause-circle.svg"
+  },
+  {
+    "name": "Pause Filled",
+    "filename": "pause-filled.svg"
+  },
+  {
+    "name": "Pause",
+    "filename": "pause.svg"
+  },
+  {
+    "name": "Paw Filled",
+    "filename": "paw-filled.svg"
+  },
+  {
+    "name": "Paw",
+    "filename": "paw.svg"
+  },
+  {
+    "name": "Pen Ruler Filled",
+    "filename": "pen-ruler-filled.svg"
+  },
+  {
+    "name": "Pen Ruler",
+    "filename": "pen-ruler.svg"
+  },
+  {
+    "name": "Pencil Filled",
+    "filename": "pencil-filled.svg"
+  },
+  {
+    "name": "Pencil Scribble Filled",
+    "filename": "pencil-scribble-filled.svg"
+  },
+  {
+    "name": "Pencil Scribble",
+    "filename": "pencil-scribble.svg"
+  },
+  {
+    "name": "Pencil Slash Filled",
+    "filename": "pencil-slash-filled.svg"
+  },
+  {
+    "name": "Pencil Slash",
+    "filename": "pencil-slash.svg"
+  },
+  {
+    "name": "Pencil Square",
+    "filename": "pencil-square.svg"
+  },
+  {
+    "name": "Pencil",
+    "filename": "pencil.svg"
+  },
+  {
+    "name": "Percent Seal Filled",
+    "filename": "percent-seal-filled.svg"
+  },
+  {
+    "name": "Percent Seal",
+    "filename": "percent-seal.svg"
+  },
+  {
+    "name": "Percent",
+    "filename": "percent.svg"
+  },
+  {
+    "name": "Person Dancing Filled",
+    "filename": "person-dancing-filled.svg"
+  },
+  {
+    "name": "Person Dancing",
+    "filename": "person-dancing.svg"
+  },
+  {
+    "name": "Phone Filled",
+    "filename": "phone-filled.svg"
+  },
+  {
+    "name": "Phone",
+    "filename": "phone.svg"
+  },
+  {
+    "name": "Photo Frame",
+    "filename": "photo-frame.svg"
+  },
+  {
+    "name": "Pin Filled",
+    "filename": "pin-filled.svg"
+  },
+  {
+    "name": "Pin",
+    "filename": "pin.svg"
+  },
+  {
+    "name": "Plane Filled",
+    "filename": "plane-filled.svg"
+  },
+  {
+    "name": "Plane",
+    "filename": "plane.svg"
+  },
+  {
+    "name": "Play Circle Filled",
+    "filename": "play-circle-filled.svg"
+  },
+  {
+    "name": "Play Circle",
+    "filename": "play-circle.svg"
+  },
+  {
+    "name": "Play Filled",
+    "filename": "play-filled.svg"
+  },
+  {
+    "name": "Play",
+    "filename": "play.svg"
+  },
+  {
+    "name": "Plus Circle Filled",
+    "filename": "plus-circle-filled.svg"
+  },
+  {
+    "name": "Plus Circle",
+    "filename": "plus-circle.svg"
+  },
+  {
+    "name": "Plus Square Filled",
+    "filename": "plus-square-filled.svg"
+  },
+  {
+    "name": "Plus Square",
+    "filename": "plus-square.svg"
+  },
+  {
+    "name": "Plus",
+    "filename": "plus.svg"
+  },
+  {
+    "name": "PNG",
+    "filename": "png.svg"
+  },
+  {
+    "name": "Popup Window on Rectangle Filled",
+    "filename": "popup-window-on-rectangle-filled.svg"
+  },
+  {
+    "name": "Popup Window on Rectangle",
+    "filename": "popup-window-on-rectangle.svg"
+  },
+  {
+    "name": "Poster Filled",
+    "filename": "poster-filled.svg"
+  },
+  {
+    "name": "Poster",
+    "filename": "poster.svg"
+  },
+  {
+    "name": "Power Cord Filled",
+    "filename": "power-cord-filled.svg"
+  },
+  {
+    "name": "Power Cord",
+    "filename": "power-cord.svg"
+  },
+  {
+    "name": "PRO",
+    "filename": "pro.svg"
+  },
+  {
+    "name": "Prompt Check Filled",
+    "filename": "prompt-check-filled.svg"
+  },
+  {
+    "name": "Prompt Check",
+    "filename": "prompt-check.svg"
+  },
+  {
+    "name": "Prompt Exclamation Filled",
+    "filename": "prompt-exclamation-filled.svg"
+  },
+  {
+    "name": "Prompt Exclamation",
+    "filename": "prompt-exclamation.svg"
+  },
+  {
+    "name": "Prompt Info Filled",
+    "filename": "prompt-info-filled.svg"
+  },
+  {
+    "name": "Prompt Info",
+    "filename": "prompt-info.svg"
+  },
+  {
+    "name": "Prompt X Mark Filled",
+    "filename": "prompt-x-mark-filled.svg"
+  },
+  {
+    "name": "Prompt X Mark",
+    "filename": "prompt-x-mark.svg"
+  },
+  {
+    "name": "Pull Request",
+    "filename": "pull-request.svg"
+  },
+  {
+    "name": "Puzzle Filled",
+    "filename": "puzzle-filled.svg"
+  },
+  {
+    "name": "Puzzle",
+    "filename": "puzzle.svg"
+  },
+  {
+    "name": "QR Code",
+    "filename": "qr-code.svg"
+  },
+  {
+    "name": "Question Circle Filled",
+    "filename": "question-circle-filled.svg"
+  },
+  {
+    "name": "Question Circle",
+    "filename": "question-circle.svg"
+  },
+  {
+    "name": "Receipt Arrow Turn Up Left Filled",
+    "filename": "receipt-arrow-turn-up-left-filled.svg"
+  },
+  {
+    "name": "Receipt Arrow Turn Up Left",
+    "filename": "receipt-arrow-turn-up-left.svg"
+  },
+  {
+    "name": "Receipt Dollar Sign Filled",
+    "filename": "receipt-dollar-sign-filled.svg"
+  },
+  {
+    "name": "Receipt Dollar Sign",
+    "filename": "receipt-dollar-sign.svg"
+  },
+  {
+    "name": "Receipt Filled",
+    "filename": "receipt-filled.svg"
+  },
+  {
+    "name": "Receipt Percentage Filled",
+    "filename": "receipt-percentage-filled.svg"
+  },
+  {
+    "name": "Receipt Percentage",
+    "filename": "receipt-percentage.svg"
+  },
+  {
+    "name": "Receipt",
+    "filename": "receipt.svg"
+  },
+  {
+    "name": "Rectangle Stacked Filled",
+    "filename": "rectangle-stacked-filled.svg"
+  },
+  {
+    "name": "Rectangle Stacked",
+    "filename": "rectangle-stacked.svg"
+  },
+  {
+    "name": "Resolution 16K",
+    "filename": "resolution-16k.svg"
+  },
+  {
+    "name": "Resolution 4K",
+    "filename": "resolution-4k.svg"
+  },
+  {
+    "name": "Resolution 8K",
+    "filename": "resolution-8k.svg"
+  },
+  {
+    "name": "Robot Filled",
+    "filename": "robot-filled.svg"
+  },
+  {
+    "name": "Robot Smile Filled",
+    "filename": "robot-smile-filled.svg"
+  },
+  {
+    "name": "Robot Smile",
+    "filename": "robot-smile.svg"
+  },
+  {
+    "name": "Robot Surprised Filled",
+    "filename": "robot-surprised-filled.svg"
+  },
+  {
+    "name": "Robot Surprised",
+    "filename": "robot-surprised.svg"
+  },
+  {
+    "name": "Robot X Marks Filled",
+    "filename": "robot-x-marks-filled.svg"
+  },
+  {
+    "name": "Robot X Marks",
+    "filename": "robot-x-marks.svg"
+  },
+  {
+    "name": "Robot",
+    "filename": "robot.svg"
+  },
+  {
+    "name": "Rocket Filled",
+    "filename": "rocket-filled.svg"
+  },
+  {
+    "name": "Rocket",
+    "filename": "rocket.svg"
+  },
+  {
+    "name": "Route End",
+    "filename": "route-end.svg"
+  },
+  {
+    "name": "Route Start",
+    "filename": "route-start.svg"
+  },
+  {
+    "name": "RSS",
+    "filename": "rss.svg"
+  },
+  {
+    "name": "Ruble Sign Circle Filled",
+    "filename": "ruble-sign-circle-filled.svg"
+  },
+  {
+    "name": "Ruble Sign Circle",
+    "filename": "ruble-sign-circle.svg"
+  },
+  {
+    "name": "Ruler Filled",
+    "filename": "ruler-filled.svg"
+  },
+  {
+    "name": "Ruler",
+    "filename": "ruler.svg"
+  },
+  {
+    "name": "Rupee Sign Circle Filled",
+    "filename": "rupee-sign-circle-filled.svg"
+  },
+  {
+    "name": "Rupee Sign Circle",
+    "filename": "rupee-sign-circle.svg"
+  },
+  {
+    "name": "Scales Filled",
+    "filename": "scales-filled.svg"
+  },
+  {
+    "name": "Scales",
+    "filename": "scales.svg"
+  },
+  {
+    "name": "Scan Cube",
+    "filename": "scan-cube.svg"
+  },
+  {
+    "name": "Scan QR Code",
+    "filename": "scan-qr-code.svg"
+  },
+  {
+    "name": "Scan",
+    "filename": "scan.svg"
+  },
+  {
+    "name": "Screen Dashboard Filled",
+    "filename": "screen-dashboard-filled.svg"
+  },
+  {
+    "name": "Screen Dashboard",
+    "filename": "screen-dashboard.svg"
+  },
+  {
+    "name": "Screen Presentation Filled",
+    "filename": "screen-presentation-filled.svg"
+  },
+  {
+    "name": "Screen Presentation",
+    "filename": "screen-presentation.svg"
+  },
+  {
+    "name": "Screen Slideshow Filled",
+    "filename": "screen-slideshow-filled.svg"
+  },
+  {
+    "name": "Screen Slideshow",
+    "filename": "screen-slideshow.svg"
+  },
+  {
+    "name": "Scroll Filled",
+    "filename": "scroll-filled.svg"
+  },
+  {
+    "name": "Scroll",
+    "filename": "scroll.svg"
+  },
+  {
+    "name": "Server Filled",
+    "filename": "server-filled.svg"
+  },
+  {
+    "name": "Server",
+    "filename": "server.svg"
+  },
+  {
+    "name": "Shield Check Filled",
+    "filename": "shield-check-filled.svg"
+  },
+  {
+    "name": "Shield Check Pen Filled",
+    "filename": "shield-check-pen-filled.svg"
+  },
+  {
+    "name": "Shield Check Pen",
+    "filename": "shield-check-pen.svg"
+  },
+  {
+    "name": "Shield Check",
+    "filename": "shield-check.svg"
+  },
+  {
+    "name": "Shield Filled",
+    "filename": "shield-filled.svg"
+  },
+  {
+    "name": "Shield Lock Filled",
+    "filename": "shield-lock-filled.svg"
+  },
+  {
+    "name": "Shield Lock",
+    "filename": "shield-lock.svg"
+  },
+  {
+    "name": "Shield Plus Filled",
+    "filename": "shield-plus-filled.svg"
+  },
+  {
+    "name": "Shield Plus",
+    "filename": "shield-plus.svg"
+  },
+  {
+    "name": "Shield Slash Filled",
+    "filename": "shield-slash-filled.svg"
+  },
+  {
+    "name": "Shield Slash",
+    "filename": "shield-slash.svg"
+  },
+  {
+    "name": "Shield X Mark Filled",
+    "filename": "shield-x-mark-filled.svg"
+  },
+  {
+    "name": "Shield X Mark",
+    "filename": "shield-x-mark.svg"
+  },
+  {
+    "name": "Shield",
+    "filename": "shield.svg"
+  },
+  {
+    "name": "Shoes Filled",
+    "filename": "shoes-filled.svg"
+  },
+  {
+    "name": "Shoes",
+    "filename": "shoes.svg"
+  },
+  {
+    "name": "Shooting Star",
+    "filename": "shooting-star.svg"
+  },
+  {
+    "name": "Shopping Bag Clock Filled",
+    "filename": "shopping-bag-clock-filled.svg"
+  },
+  {
+    "name": "Shopping Bag Clock",
+    "filename": "shopping-bag-clock.svg"
+  },
+  {
+    "name": "Shopping Bag Filled",
+    "filename": "shopping-bag-filled.svg"
+  },
+  {
+    "name": "Shopping Bag",
+    "filename": "shopping-bag.svg"
+  },
+  {
+    "name": "Shopping Cart Check Filled",
+    "filename": "shopping-cart-check-filled.svg"
+  },
+  {
+    "name": "Shopping Cart Check",
+    "filename": "shopping-cart-check.svg"
+  },
+  {
+    "name": "Shopping Cart Filled",
+    "filename": "shopping-cart-filled.svg"
+  },
+  {
+    "name": "Shopping Cart Minus Filled",
+    "filename": "shopping-cart-minus-filled.svg"
+  },
+  {
+    "name": "Shopping Cart Minus",
+    "filename": "shopping-cart-minus.svg"
+  },
+  {
+    "name": "Shopping Cart Plus Filled",
+    "filename": "shopping-cart-plus-filled.svg"
+  },
+  {
+    "name": "Shopping Cart Plus",
+    "filename": "shopping-cart-plus.svg"
+  },
+  {
+    "name": "Shopping Cart Trend Up Filled",
+    "filename": "shopping-cart-trend-up-filled.svg"
+  },
+  {
+    "name": "Shopping Cart Trend Up",
+    "filename": "shopping-cart-trend-up.svg"
+  },
+  {
+    "name": "Shopping Cart",
+    "filename": "shopping-cart.svg"
+  },
+  {
+    "name": "Signal",
+    "filename": "signal.svg"
+  },
+  {
+    "name": "Skyscraper Filled",
+    "filename": "skyscraper-filled.svg"
+  },
+  {
+    "name": "Skyscraper",
+    "filename": "skyscraper.svg"
+  },
+  {
+    "name": "Slash Circle",
+    "filename": "slash-circle.svg"
+  },
+  {
+    "name": "Slider Compare Filled",
+    "filename": "slider-compare-filled.svg"
+  },
+  {
+    "name": "Slider Compare",
+    "filename": "slider-compare.svg"
+  },
+  {
+    "name": "Slider Sequence Filled",
+    "filename": "slider-sequence-filled.svg"
+  },
+  {
+    "name": "Slider Sequence",
+    "filename": "slider-sequence.svg"
+  },
+  {
+    "name": "Sliders Horizontal Filled",
+    "filename": "sliders-horizontal-filled.svg"
+  },
+  {
+    "name": "Sliders Horizontal",
+    "filename": "sliders-horizontal.svg"
+  },
+  {
+    "name": "Snowflake",
+    "filename": "snowflake.svg"
+  },
+  {
+    "name": "Sparkle Filled",
+    "filename": "sparkle-filled.svg"
+  },
+  {
+    "name": "Sparkle",
+    "filename": "sparkle.svg"
+  },
+  {
+    "name": "Speaker High Filled",
+    "filename": "speaker-high-filled.svg"
+  },
+  {
+    "name": "Speaker High",
+    "filename": "speaker-high.svg"
+  },
+  {
+    "name": "Speaker Locked Filled",
+    "filename": "speaker-locked-filled.svg"
+  },
+  {
+    "name": "Speaker Locked",
+    "filename": "speaker-locked.svg"
+  },
+  {
+    "name": "Speaker Low Filled",
+    "filename": "speaker-low-filled.svg"
+  },
+  {
+    "name": "Speaker Low",
+    "filename": "speaker-low.svg"
+  },
+  {
+    "name": "Speaker Medium Filled",
+    "filename": "speaker-medium-filled.svg"
+  },
+  {
+    "name": "Speaker Medium",
+    "filename": "speaker-medium.svg"
+  },
+  {
+    "name": "Speaker Minus Filled",
+    "filename": "speaker-minus-filled.svg"
+  },
+  {
+    "name": "Speaker Minus",
+    "filename": "speaker-minus.svg"
+  },
+  {
+    "name": "Speaker Plus Filled",
+    "filename": "speaker-plus-filled.svg"
+  },
+  {
+    "name": "Speaker Plus",
+    "filename": "speaker-plus.svg"
+  },
+  {
+    "name": "Speaker Slash Filled",
+    "filename": "speaker-slash-filled.svg"
+  },
+  {
+    "name": "Speaker Slash",
+    "filename": "speaker-slash.svg"
+  },
+  {
+    "name": "Speaker X Mark Filled",
+    "filename": "speaker-x-mark-filled.svg"
+  },
+  {
+    "name": "Speaker X Mark",
+    "filename": "speaker-x-mark.svg"
+  },
+  {
+    "name": "Speedometer Filled",
+    "filename": "speedometer-filled.svg"
+  },
+  {
+    "name": "Speedometer",
+    "filename": "speedometer.svg"
+  },
+  {
+    "name": "Spotlight Filled",
+    "filename": "spotlight-filled.svg"
+  },
+  {
+    "name": "Spotlight",
+    "filename": "spotlight.svg"
+  },
+  {
+    "name": "Spraycan Filled",
+    "filename": "spraycan-filled.svg"
+  },
+  {
+    "name": "Spraycan",
+    "filename": "spraycan.svg"
+  },
+  {
+    "name": "Square Badge Filled",
+    "filename": "square-badge-filled.svg"
+  },
+  {
+    "name": "Square Badge",
+    "filename": "square-badge.svg"
+  },
+  {
+    "name": "Square Filled",
+    "filename": "square-filled.svg"
+  },
+  {
+    "name": "Square Four Dots Diagonal Line",
+    "filename": "square-four-dots-diagonal-line.svg"
+  },
+  {
+    "name": "Square Four Wavy Lines Filled",
+    "filename": "square-four-wavy-lines-filled.svg"
+  },
+  {
+    "name": "Square Four Wavy Lines",
+    "filename": "square-four-wavy-lines.svg"
+  },
+  {
+    "name": "Square Grid 2x2 Filled",
+    "filename": "square-grid-2x2-filled.svg"
+  },
+  {
+    "name": "Square Grid 2x2",
+    "filename": "square-grid-2x2.svg"
+  },
+  {
+    "name": "Square Grid Plus Filled",
+    "filename": "square-grid-plus-filled.svg"
+  },
+  {
+    "name": "Square Grid Plus",
+    "filename": "square-grid-plus.svg"
+  },
+  {
+    "name": "Square Line Bottom Filled",
+    "filename": "square-line-bottom-filled.svg"
+  },
+  {
+    "name": "Square Line Bottom",
+    "filename": "square-line-bottom.svg"
+  },
+  {
+    "name": "Square Line Left Filled",
+    "filename": "square-line-left-filled.svg"
+  },
+  {
+    "name": "Square Line Left",
+    "filename": "square-line-left.svg"
+  },
+  {
+    "name": "Square Line Right Filled",
+    "filename": "square-line-right-filled.svg"
+  },
+  {
+    "name": "Square Line Right",
+    "filename": "square-line-right.svg"
+  },
+  {
+    "name": "Square Line Top Filled",
+    "filename": "square-line-top-filled.svg"
+  },
+  {
+    "name": "Square Line Top",
+    "filename": "square-line-top.svg"
+  },
+  {
+    "name": "Square on Tilted Square Filled",
+    "filename": "square-on-tilted-square-filled.svg"
+  },
+  {
+    "name": "Square on Tilted Square",
+    "filename": "square-on-tilted-square.svg"
+  },
+  {
+    "name": "Square Split Horizontally Filled",
+    "filename": "square-split-horizontally-filled.svg"
+  },
+  {
+    "name": "Square Split Horizontally",
+    "filename": "square-split-horizontally.svg"
+  },
+  {
+    "name": "Square Split Vertically Filled",
+    "filename": "square-split-vertically-filled.svg"
+  },
+  {
+    "name": "Square Split Vertically",
+    "filename": "square-split-vertically.svg"
+  },
+  {
+    "name": "Square",
+    "filename": "square.svg"
+  },
+  {
+    "name": "Stack 1 Filled",
+    "filename": "stack-1-filled.svg"
+  },
+  {
+    "name": "Stack 1",
+    "filename": "stack-1.svg"
+  },
+  {
+    "name": "Stack 2 Filled",
+    "filename": "stack-2-filled.svg"
+  },
+  {
+    "name": "Stack 2",
+    "filename": "stack-2.svg"
+  },
+  {
+    "name": "Stack 3 Filled",
+    "filename": "stack-3-filled.svg"
+  },
+  {
+    "name": "Stack 3",
+    "filename": "stack-3.svg"
+  },
+  {
+    "name": "Stacked Squares Diagonal Cutouts",
+    "filename": "stacked-squares-diagonal-cutouts.svg"
+  },
+  {
+    "name": "Stacked Squares Filled",
+    "filename": "stacked-squares-filled.svg"
+  },
+  {
+    "name": "Stacked Squares",
+    "filename": "stacked-squares.svg"
+  },
+  {
+    "name": "Stamp Filled",
+    "filename": "stamp-filled.svg"
+  },
+  {
+    "name": "Stamp",
+    "filename": "stamp.svg"
+  },
+  {
+    "name": "Star Circle Filled",
+    "filename": "star-circle-filled.svg"
+  },
+  {
+    "name": "Star Circle",
+    "filename": "star-circle.svg"
+  },
+  {
+    "name": "Star Filled",
+    "filename": "star-filled.svg"
+  },
+  {
+    "name": "Star Trail Filled",
+    "filename": "star-trail-filled.svg"
+  },
+  {
+    "name": "Star Trail",
+    "filename": "star-trail.svg"
+  },
+  {
+    "name": "Star",
+    "filename": "star.svg"
+  },
+  {
+    "name": "Sterling Sign Circle Filled",
+    "filename": "sterling-sign-circle-filled.svg"
+  },
+  {
+    "name": "Sterling Sign Circle",
+    "filename": "sterling-sign-circle.svg"
+  },
+  {
+    "name": "Sticker Filled",
+    "filename": "sticker-filled.svg"
+  },
+  {
+    "name": "Sticker",
+    "filename": "sticker.svg"
+  },
+  {
+    "name": "Stop Circle Filled",
+    "filename": "stop-circle-filled.svg"
+  },
+  {
+    "name": "Stop Circle",
+    "filename": "stop-circle.svg"
+  },
+  {
+    "name": "Stop Filled",
+    "filename": "stop-filled.svg"
+  },
+  {
+    "name": "Stop",
+    "filename": "stop.svg"
+  },
+  {
+    "name": "Store Filled",
+    "filename": "store-filled.svg"
+  },
+  {
+    "name": "Store",
+    "filename": "store.svg"
+  },
+  {
+    "name": "Strike-Through",
+    "filename": "strike-through.svg"
+  },
+  {
+    "name": "Student Filled",
+    "filename": "student-filled.svg"
+  },
+  {
+    "name": "Student",
+    "filename": "student.svg"
+  },
+  {
+    "name": "Sun Filled",
+    "filename": "sun-filled.svg"
+  },
+  {
+    "name": "Sun",
+    "filename": "sun.svg"
+  },
+  {
+    "name": "Sunbed Umbrella Filled",
+    "filename": "sunbed-umbrella-filled.svg"
+  },
+  {
+    "name": "Sunbed Umbrella",
+    "filename": "sunbed-umbrella.svg"
+  },
+  {
+    "name": "SVG",
+    "filename": "svg.svg"
+  },
+  {
+    "name": "T-Shirt Filled",
+    "filename": "t-shirt-filled.svg"
+  },
+  {
+    "name": "T-Shirt",
+    "filename": "t-shirt.svg"
+  },
+  {
+    "name": "Tablet Filled",
+    "filename": "tablet-filled.svg"
+  },
+  {
+    "name": "Tablet",
+    "filename": "tablet.svg"
+  },
+  {
+    "name": "Tag Filled",
+    "filename": "tag-filled.svg"
+  },
+  {
+    "name": "Tag",
+    "filename": "tag.svg"
+  },
+  {
+    "name": "Talk Bubble Badge Filled",
+    "filename": "talk-bubble-badge-filled.svg"
+  },
+  {
+    "name": "Talk Bubble Badge",
+    "filename": "talk-bubble-badge.svg"
+  },
+  {
+    "name": "Talk Bubble Dots Filled",
+    "filename": "talk-bubble-dots-filled.svg"
+  },
+  {
+    "name": "Talk Bubble Dots",
+    "filename": "talk-bubble-dots.svg"
+  },
+  {
+    "name": "Talk Bubble Exclamation Filled",
+    "filename": "talk-bubble-exclamation-filled.svg"
+  },
+  {
+    "name": "Talk Bubble Exclamation",
+    "filename": "talk-bubble-exclamation.svg"
+  },
+  {
+    "name": "Talk Bubble Filled",
+    "filename": "talk-bubble-filled.svg"
+  },
+  {
+    "name": "Talk Bubble Slash Filled",
+    "filename": "talk-bubble-slash-filled.svg"
+  },
+  {
+    "name": "Talk Bubble Slash",
+    "filename": "talk-bubble-slash.svg"
+  },
+  {
+    "name": "Talk Bubble",
+    "filename": "talk-bubble.svg"
+  },
+  {
+    "name": "Talk Bubbles Filled",
+    "filename": "talk-bubbles-filled.svg"
+  },
+  {
+    "name": "Talk Bubbles",
+    "filename": "talk-bubbles.svg"
+  },
+  {
+    "name": "Target Arrow",
+    "filename": "target-arrow.svg"
+  },
+  {
+    "name": "Target Cursor",
+    "filename": "target-cursor.svg"
+  },
+  {
+    "name": "Template Filled",
+    "filename": "template-filled.svg"
+  },
+  {
+    "name": "Template",
+    "filename": "template.svg"
+  },
+  {
+    "name": "Terminal Filled",
+    "filename": "terminal-filled.svg"
+  },
+  {
+    "name": "Terminal",
+    "filename": "terminal.svg"
+  },
+  {
+    "name": "Terrain Upward Lines Filled",
+    "filename": "terrain-upward-lines-filled.svg"
+  },
+  {
+    "name": "Terrain Upward Lines",
+    "filename": "terrain-upward-lines.svg"
+  },
+  {
+    "name": "Text Field Filled",
+    "filename": "text-field-filled.svg"
+  },
+  {
+    "name": "Text Field",
+    "filename": "text-field.svg"
+  },
+  {
+    "name": "Text",
+    "filename": "text.svg"
+  },
+  {
+    "name": "Three Lines Horizontal Decrease",
+    "filename": "three-lines-horizontal-decrease.svg"
+  },
+  {
+    "name": "Thumb Down Filled",
+    "filename": "thumb-down-filled.svg"
+  },
+  {
+    "name": "Thumb Down",
+    "filename": "thumb-down.svg"
+  },
+  {
+    "name": "Thumb Up Filled",
+    "filename": "thumb-up-filled.svg"
+  },
+  {
+    "name": "Thumb Up",
+    "filename": "thumb-up.svg"
+  },
+  {
+    "name": "Timer",
+    "filename": "timer.svg"
+  },
+  {
+    "name": "Trash Filled",
+    "filename": "trash-filled.svg"
+  },
+  {
+    "name": "Trash",
+    "filename": "trash.svg"
+  },
+  {
+    "name": "Tray Filled",
+    "filename": "tray-filled.svg"
+  },
+  {
+    "name": "Tray",
+    "filename": "tray.svg"
+  },
+  {
+    "name": "Tree Filled",
+    "filename": "tree-filled.svg"
+  },
+  {
+    "name": "Tree",
+    "filename": "tree.svg"
+  },
+  {
+    "name": "Triangle Filled",
+    "filename": "triangle-filled.svg"
+  },
+  {
+    "name": "Triangle",
+    "filename": "triangle.svg"
+  },
+  {
+    "name": "Trophy Filled",
+    "filename": "trophy-filled.svg"
+  },
+  {
+    "name": "Trophy",
+    "filename": "trophy.svg"
+  },
+  {
+    "name": "Umbrella Filled",
+    "filename": "umbrella-filled.svg"
+  },
+  {
+    "name": "Umbrella",
+    "filename": "umbrella.svg"
+  },
+  {
+    "name": "Underline",
+    "filename": "underline.svg"
+  },
+  {
+    "name": "User Arrows Filled",
+    "filename": "user-arrows-filled.svg"
+  },
+  {
+    "name": "User Arrows",
+    "filename": "user-arrows.svg"
+  },
+  {
+    "name": "User Check Filled",
+    "filename": "user-check-filled.svg"
+  },
+  {
+    "name": "User Check",
+    "filename": "user-check.svg"
+  },
+  {
+    "name": "User Cogwheel Filled",
+    "filename": "user-cogwheel-filled.svg"
+  },
+  {
+    "name": "User Cogwheel",
+    "filename": "user-cogwheel.svg"
+  },
+  {
+    "name": "User Filled",
+    "filename": "user-filled.svg"
+  },
+  {
+    "name": "User Glow Filled",
+    "filename": "user-glow-filled.svg"
+  },
+  {
+    "name": "User Glow",
+    "filename": "user-glow.svg"
+  },
+  {
+    "name": "User Group Filled",
+    "filename": "user-group-filled.svg"
+  },
+  {
+    "name": "User Group",
+    "filename": "user-group.svg"
+  },
+  {
+    "name": "User Link Filled",
+    "filename": "user-link-filled.svg"
+  },
+  {
+    "name": "User Link",
+    "filename": "user-link.svg"
+  },
+  {
+    "name": "User List Filled",
+    "filename": "user-list-filled.svg"
+  },
+  {
+    "name": "User List",
+    "filename": "user-list.svg"
+  },
+  {
+    "name": "User Magnifier Filled",
+    "filename": "user-magnifier-filled.svg"
+  },
+  {
+    "name": "User Magnifier",
+    "filename": "user-magnifier.svg"
+  },
+  {
+    "name": "User Minus Filled",
+    "filename": "user-minus-filled.svg"
+  },
+  {
+    "name": "User Minus",
+    "filename": "user-minus.svg"
+  },
+  {
+    "name": "User Plus Filled",
+    "filename": "user-plus-filled.svg"
+  },
+  {
+    "name": "User Plus",
+    "filename": "user-plus.svg"
+  },
+  {
+    "name": "User Target Filled",
+    "filename": "user-target-filled.svg"
+  },
+  {
+    "name": "User Target",
+    "filename": "user-target.svg"
+  },
+  {
+    "name": "User X Mark Filled",
+    "filename": "user-x-mark-filled.svg"
+  },
+  {
+    "name": "User X Mark",
+    "filename": "user-x-mark.svg"
+  },
+  {
+    "name": "User",
+    "filename": "user.svg"
+  },
+  {
+    "name": "Users Filled",
+    "filename": "users-filled.svg"
+  },
+  {
+    "name": "Users",
+    "filename": "users.svg"
+  },
+  {
+    "name": "Video Filled",
+    "filename": "video-filled.svg"
+  },
+  {
+    "name": "Video Slash Filled",
+    "filename": "video-slash-filled.svg"
+  },
+  {
+    "name": "Video Slash",
+    "filename": "video-slash.svg"
+  },
+  {
+    "name": "Video",
+    "filename": "video.svg"
+  },
+  {
+    "name": "View 360 Degree",
+    "filename": "view-360-degree.svg"
+  },
+  {
+    "name": "Wallet Filled",
+    "filename": "wallet-filled.svg"
+  },
+  {
+    "name": "Wallet",
+    "filename": "wallet.svg"
+  },
+  {
+    "name": "Waveform",
+    "filename": "waveform.svg"
+  },
+  {
+    "name": "Wavy Lines Horizontal",
+    "filename": "wavy-lines-horizontal.svg"
+  },
+  {
+    "name": "Webhooks",
+    "filename": "webhooks.svg"
+  },
+  {
+    "name": "Wheel",
+    "filename": "wheel.svg"
+  },
+  {
+    "name": "Wifi Exclamation",
+    "filename": "wifi-exclamation.svg"
+  },
+  {
+    "name": "Wifi Slash",
+    "filename": "wifi-slash.svg"
+  },
+  {
+    "name": "Wifi",
+    "filename": "wifi.svg"
+  },
+  {
+    "name": "Wireframe Circle",
+    "filename": "wireframe-circle.svg"
+  },
+  {
+    "name": "Wrapper Filled",
+    "filename": "wrapper-filled.svg"
+  },
+  {
+    "name": "Wrapper",
+    "filename": "wrapper.svg"
+  },
+  {
+    "name": "Wrench Filled",
+    "filename": "wrench-filled.svg"
+  },
+  {
+    "name": "Wrench",
+    "filename": "wrench.svg"
+  },
+  {
+    "name": "X Mark Circle Filled",
+    "filename": "x-mark-circle-filled.svg"
+  },
+  {
+    "name": "X Mark Circle",
+    "filename": "x-mark-circle.svg"
+  },
+  {
+    "name": "X Mark Square Filled",
+    "filename": "x-mark-square-filled.svg"
+  },
+  {
+    "name": "X Mark Square",
+    "filename": "x-mark-square.svg"
+  },
+  {
+    "name": "X Mark",
+    "filename": "x-mark.svg"
+  },
+  {
+    "name": "Yen Sign Circle Filled",
+    "filename": "yen-sign-circle-filled.svg"
+  },
+  {
+    "name": "Yen Sign Circle",
+    "filename": "yen-sign-circle.svg"
+  }
+]
