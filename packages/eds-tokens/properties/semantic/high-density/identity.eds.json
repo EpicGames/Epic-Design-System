@@ -1,0 +1,73 @@
+{
+  "identity": {
+    "$type": "dimension",
+    "thumbnail": {
+      "2xl": { "$value": "{size.dimension.56}" },
+      "xl": {
+        "$value": "{size.dimension.40}",
+        "comment": "Fixed width and height for an identity component's thumbnail"
+      },
+      "lg": { "$value": "{size.dimension.32}" },
+      "md": { "$value": "{size.dimension.24}" },
+      "sm": { "$value": "{size.dimension.20}" }
+    },
+    "gap": {
+      "2xl": { "$value": "{size.dimension.14}" },
+      "xl": {
+        "$value": "{size.dimension.12}",
+        "comment": "Spacing between nested objects within identity components"
+      },
+      "lg": { "$value": "{size.dimension.10}" },
+      "md": { "$value": "{size.dimension.8}" },
+      "sm": { "$value": "{size.dimension.6}" }
+    },
+    "initial": {
+      "2xl": { "$value": "{size.font.20}" },
+      "xl": {
+        "$value": "{size.font.16}",
+        "comment": "Font size for an identity component's initial"
+      },
+      "lg": { "$value": "{size.font.14}" },
+      "md": { "$value": "{size.font.12}" },
+      "sm": { "$value": "{size.font.10}" }
+    },
+    "icon": {
+      "2xl": { "$value": "{size.dimension.28}" },
+      "xl": {
+        "$value": "{size.dimension.24}",
+        "comment": "Width and height for an identity component's icon"
+      },
+      "lg": { "$value": "{size.dimension.20}" },
+      "md": { "$value": "{size.dimension.16}" },
+      "sm": { "$value": "{size.dimension.12}" }
+    },
+    "indicator": {
+      "2xl": { "$value": "{size.dimension.14}" },
+      "xl": {
+        "$value": "{size.dimension.10}",
+        "comment": "Fixed width and height for an identity component's online indicator"
+      },
+      "lg": { "$value": "{size.dimension.8}" },
+      "md": { "$value": "{size.dimension.6}" },
+      "sm": { "$value": "5px" }
+    },
+    "thumbMask": {
+      "$type": "string",
+      "2xl": {
+        "$value": "path('M53.5265 39.5231C55.1155 36.0087 56 32.1077 56 28C56 12.536 43.464 0 28 0C12.536 0 0 12.536 0 28C0 43.464 12.536 56 28 56C32.1076 56 36.0087 55.1155 39.5231 53.5266C38.8673 52.156 38.5 50.6209 38.5 49C38.5 43.201 43.201 38.5 49 38.5C50.6209 38.5 52.1559 38.8673 53.5265 39.5231Z')"
+      },
+      "xl": {
+        "$value": "path('M38.2332 28.2308C39.3682 25.7205 40 22.9341 40 20C40 8.95426 31.0457 0 20 0C8.95431 0 0 8.95426 0 20C0 31.0457 8.95431 40 20 40C22.934 40 25.7205 39.3682 28.2308 38.2332C27.7623 37.2542 27.5 36.1577 27.5 35C27.5 30.8578 30.8579 27.5 35 27.5C36.1578 27.5 37.2542 27.7623 38.2332 28.2308Z')"
+      },
+      "lg": {
+        "$value": "path('M30.5866 22.5846C31.4946 20.5764 32 18.3472 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32C18.3472 32 20.5764 31.4946 22.5846 30.5866C22.2099 29.8034 22 28.9262 22 28C22 24.6863 24.6863 22 28 22C28.9262 22 29.8034 22.2099 30.5866 22.5846Z')"
+      },
+      "md": {
+        "$value": "path('M22.9399 16.9385C23.6209 15.4323 24 13.7604 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24C13.7604 24 15.4323 23.6209 16.9385 22.9399C16.6574 22.3525 16.5 21.6946 16.5 21C16.5 18.5147 18.5147 16.5 21 16.5C21.6946 16.5 22.3525 16.6574 22.9399 16.9385Z')"
+      },
+      "sm": {
+        "$value": "path('M19.1166 14.1154C19.6841 12.8603 20 11.467 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20C11.467 20 12.8603 19.6841 14.1154 19.1166C13.8812 18.6271 13.75 18.0789 13.75 17.5C13.75 15.4289 15.4289 13.75 17.5 13.75C18.0789 13.75 18.6271 13.8812 19.1166 14.1154Z')"
+      }
+    }
+  }
+}

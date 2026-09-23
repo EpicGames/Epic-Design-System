@@ -1,0 +1,65 @@
+{
+  "navigation": {
+    "$type": "dimension",
+    "area": {
+      "xl": {
+        "$value": "{size.dimension.64}",
+        "comment": "Fixed height for navigation components"
+      },
+      "lg": { "$value": "{size.dimension.48}" },
+      "md": { "$value": "{size.dimension.40}" },
+      "sm": { "$value": "{size.dimension.32}" },
+      "parent": {
+        "$value": "{size.dimension.80}",
+        "comment": "Fixed width for a dual navigation's parent shelf"
+      }
+    },
+    "radius": {
+      "object": {
+        "xl": {
+          "$value": "{size.borderRadius.8}",
+          "comment": "Border radius for navigation components"
+        },
+        "md": { "$value": "{size.borderRadius.8}" },
+        "parent": {
+          "$value": "{size.borderRadius.16}",
+          "comment": "Border radius for a dual navigation's parent shelf"
+        }
+      },
+      "focus": {
+        "xl": {
+          "$value": "{size.borderRadius.12}",
+          "comment": "Focus indicator radius for navigation components"
+        },
+        "md": { "$value": "{size.borderRadius.12}" }
+      }
+    },
+    "gap": {
+      "external": {
+        "lg": {
+          "$value": "{size.dimension.40}",
+          "comment": "External spacing between objects within navigation components"
+        },
+        "md": { "$value": "{size.dimension.32}" },
+        "sm": { "$value": "{size.dimension.24}" }
+      },
+      "internal": {
+        "lg": {
+          "$value": "{size.dimension.8}",
+          "comment": "Internal spacing between objects within navigation components"
+        },
+        "md": { "$value": "{size.dimension.8}" },
+        "sm": { "$value": "{size.dimension.6}" }
+      }
+    },
+    "icon": {
+      "xl": {
+        "$value": "{size.dimension.24}",
+        "comment": "Width and height for a navigation component's icon"
+      },
+      "lg": { "$value": "{size.dimension.24}" },
+      "md": { "$value": "{size.dimension.20}" },
+      "sm": { "$value": "{size.dimension.16}" }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+import { style } from "@vanilla-extract/css";
+import { themeVars } from "../../theme";
+import { baseButtonClasses } from "../../base/Button/1-Button.css";
+
+export const criticalGhost = style({
+  background: themeVars.color.background.fill.transparent.default,
+  color: themeVars.color.foreground.critical,
+  border: "none",
+  selectors: {
+    "&:hover, &:active:focus-visible:not([aria-disabled])": {
+      background: themeVars.color.background.fill.transparent.hover,
+    },
+    "&:active": {
+      background: themeVars.color.background.fill.transparent.press,
+    },
+    "&:disabled, &[aria-disabled='true']": {
+      backgroundColor: themeVars.color.background.fill.disabled.tertiary,
+      color: themeVars.color.foreground.disabled.default,
+    },
+    [`${baseButtonClasses.classNames.variants.loading.true}&`]: {
+      background: themeVars.color.background.fill.disabled.tertiary,
+    },
+  },
+});

@@ -1,0 +1,166 @@
+{
+  "typography": {
+    "$type": "dimension",
+    "heading": {
+      "size": {
+        "4xl": {
+          "$value": "{size.font.64}",
+          "comment": "Font size for headings"
+        },
+        "3xl": {
+          "$value": "{size.font.52}"
+        },
+        "2xl": {
+          "$value": "{size.font.40}",
+          "comment": "Matches XL size in Tools library"
+        },
+        "xl": {
+          "$value": "{size.font.32}",
+          "comment": "Matches LG size in Tools library"
+        },
+        "lg": {
+          "$value": "{size.font.24}",
+          "comment": "Matches MD size in Tools library"
+        },
+        "md": {
+          "$value": "{size.font.20}",
+          "comment": "Matches SM size in Tools library"
+        },
+        "sm": {
+          "$value": "{size.font.16}"
+        }
+      },
+      "letterSpacing": {
+        "4xl": {
+          "$value": "{size.letterSpacing.negative0035}",
+          "comment": "Letter spacing for headings"
+        },
+        "3xl": {
+          "$value": "{size.letterSpacing.negative0035}"
+        },
+        "2xl": {
+          "$value": "{size.letterSpacing.negative0035}",
+          "comment": "Matches XL size in Tools library"
+        },
+        "xl": {
+          "$value": "{size.letterSpacing.negative0035}",
+          "comment": "Matches LG size in Tools library"
+        },
+        "lg": {
+          "$value": "{size.letterSpacing.negative0025}",
+          "comment": "Matches MD size in Tools library"
+        },
+        "md": {
+          "$value": "{size.letterSpacing.negative0015}",
+          "comment": "Matches SM size in Tools library"
+        },
+        "sm": {
+          "$value": "{size.letterSpacing.negative0005}"
+        }
+      }
+    },
+    "text": {
+      "size": {
+        "2xl": {
+          "$value": "{size.font.24}",
+          "comment": "Font size for paragraphs and lists"
+        },
+        "xl": {
+          "$value": "{size.font.20}"
+        },
+        "lg": {
+          "$value": "{size.font.18}"
+        },
+        "md": {
+          "$value": "{size.font.16}",
+          "comment": "Matches MD size in Tools library"
+        },
+        "sm": {
+          "$value": "{size.font.14}",
+          "comment": "Matches SM size in Tools library"
+        },
+        "xs": {
+          "$value": "{size.font.12}"
+        }
+      },
+      "letterSpacing": {
+        "2xl": {
+          "$value": "{size.letterSpacing.negative002}",
+          "comment": "Letter spacing for paragraphs and lists"
+        },
+        "xl": {
+          "$value": "{size.letterSpacing.negative001}"
+        },
+        "lg": {
+          "$value": "{size.letterSpacing.0}"
+        },
+        "md": {
+          "$value": "{size.letterSpacing.001}"
+        },
+        "sm": {
+          "$value": "{size.letterSpacing.002}"
+        },
+        "xs": {
+          "$value": "{size.letterSpacing.003}"
+        }
+      }
+    },
+    "ui": {
+      "size": {
+        "lg": {
+          "$value": "{size.font.16}",
+          "comment": "Font size for UI text"
+        },
+        "md": {
+          "$value": "{size.font.14}",
+          "comment": "Matches LG size in Tools library"
+        },
+        "sm": {
+          "$value": "{size.font.12}",
+          "comment": "Matches MD size in Tools library"
+        },
+        "xs": {
+          "$value": "{size.font.10}",
+          "comment": "Matches SM size in Tools library"
+        }
+      },
+      "lineHeight": {
+        "$type": "number",
+        "lg": {
+          "$value": "{size.lineHeight.150}",
+          "comment": "Line height for UI text"
+        },
+        "md": {
+          "$value": "{size.lineHeight.140}"
+        },
+        "sm": {
+          "$value": "{size.lineHeight.130}"
+        },
+        "xs": {
+          "$value": "{size.lineHeight.120}"
+        }
+      },
+      "letterSpacing": {
+        "lg": {
+          "$value": "{size.letterSpacing.001}",
+          "comment": "Letter spacing for UI text"
+        },
+        "md": {
+          "$value": "{size.letterSpacing.002}"
+        },
+        "sm": {
+          "$value": "{size.letterSpacing.003}"
+        },
+        "xs": {
+          "$value": "{size.letterSpacing.004}"
+        }
+      }
+    },
+    "code": {
+      "md": {
+        "$value": "{size.font.14}",
+        "comment": "Font size for code strings"
+      }
+    }
+  }
+}

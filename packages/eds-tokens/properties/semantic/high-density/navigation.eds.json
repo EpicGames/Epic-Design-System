@@ -1,0 +1,65 @@
+{
+  "navigation": {
+    "$type": "dimension",
+    "area": {
+      "xl": {
+        "$value": "{size.dimension.56}",
+        "comment": "Fixed height for navigation components"
+      },
+      "lg": { "$value": "{size.dimension.40}" },
+      "md": { "$value": "{size.dimension.32}" },
+      "sm": { "$value": "{size.dimension.24}" },
+      "parent": {
+        "$value": "72px",
+        "comment": "Fixed width for a dual navigation's parent shelf"
+      }
+    },
+    "radius": {
+      "object": {
+        "xl": {
+          "$value": "{size.borderRadius.6}",
+          "comment": "Border radius for navigation components"
+        },
+        "md": { "$value": "{size.borderRadius.6}" },
+        "parent": {
+          "$value": "{size.borderRadius.14}",
+          "comment": "Border radius for a dual navigation's parent shelf"
+        }
+      },
+      "focus": {
+        "xl": {
+          "$value": "{size.borderRadius.10}",
+          "comment": "Focus indicator radius for navigation components"
+        },
+        "md": { "$value": "{size.borderRadius.10}" }
+      }
+    },
+    "gap": {
+      "external": {
+        "lg": {
+          "$value": "{size.dimension.32}",
+          "comment": "External spacing between objects within navigation components"
+        },
+        "md": { "$value": "{size.dimension.24}" },
+        "sm": { "$value": "{size.dimension.16}" }
+      },
+      "internal": {
+        "lg": {
+          "$value": "{size.dimension.6}",
+          "comment": "Internal spacing between objects within navigation components"
+        },
+        "md": { "$value": "{size.dimension.6}" },
+        "sm": { "$value": "{size.dimension.4}" }
+      }
+    },
+    "icon": {
+      "xl": {
+        "$value": "{size.dimension.20}",
+        "comment": "Width and height for a navigation component's icon"
+      },
+      "lg": { "$value": "{size.dimension.20}" },
+      "md": { "$value": "{size.dimension.16}" },
+      "sm": { "$value": "{size.dimension.12}" }
+    }
+  }
+}

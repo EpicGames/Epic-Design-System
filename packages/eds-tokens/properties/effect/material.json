@@ -1,0 +1,18 @@
+{
+  "effect": {
+    "material": {
+      "blur": {
+        "$type": "string",
+        "25": {
+          "$value": "blur(12.5px)"
+        },
+        "75": {
+          "$value": "blur(37.5px)"
+        },
+        "150": {
+          "$value": "blur(75px)"
+        }
+      }
+    }
+  }
+}

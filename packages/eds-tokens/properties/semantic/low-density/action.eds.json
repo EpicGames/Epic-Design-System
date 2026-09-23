@@ -1,0 +1,79 @@
+{
+  "action": {
+    "$type": "dimension",
+    "area": {
+      "5xl": {
+        "$value": "{size.dimension.48}",
+        "comment": "Fixed height for action components and fixed width for icon-only variants"
+      },
+      "4xl": { "$value": "{size.dimension.40}" },
+      "3xl": { "$value": "{size.dimension.32}" },
+      "2xl": { "$value": "{size.dimension.28}" },
+      "xl": { "$value": "{size.dimension.24}" },
+      "lg": { "$value": "{size.dimension.20}" },
+      "md": { "$value": "{size.dimension.16}" },
+      "sm": { "$value": "{size.dimension.12}" }
+    },
+    "radius": {
+      "object": {
+        "5xl": {
+          "$value": "{size.borderRadius.10}",
+          "comment": "Border radius for action components (excluding round variants)"
+        },
+        "4xl": { "$value": "{size.borderRadius.8}" },
+        "3xl": { "$value": "{size.borderRadius.6}" },
+        "xl": { "$value": "{size.borderRadius.4}" }
+      },
+      "focus": {
+        "5xl": {
+          "$value": "{size.borderRadius.14}",
+          "comment": "Focus indicator radius for action components (excluding round variants)"
+        },
+        "4xl": { "$value": "{size.borderRadius.12}" },
+        "3xl": { "$value": "{size.borderRadius.10}" },
+        "2xl": { "$value": "{size.borderRadius.9}" },
+        "xl": { "$value": "{size.borderRadius.8}" },
+        "lg": { "$value": "{size.borderRadius.7}" },
+        "md": { "$value": "{size.borderRadius.6}" }
+      }
+    },
+    "padding": {
+      "5xl": {
+        "$value": "{size.dimension.20}",
+        "comment": "Start and end padding for action components (excluding icon-only variants)"
+      },
+      "4xl": { "$value": "{size.dimension.16}" },
+      "3xl": { "$value": "{size.dimension.12}" },
+      "xl": { "$value": "{size.dimension.8}" }
+    },
+    "gap": {
+      "5xl": {
+        "$value": "{size.dimension.8}",
+        "comment": "Spacing between nested objects within action components (excluding icon-only variants)"
+      },
+      "4xl": { "$value": "{size.dimension.8}" },
+      "3xl": { "$value": "{size.dimension.6}" },
+      "xl": { "$value": "{size.dimension.6}" }
+    },
+    "adornment": {
+      "5xl": {
+        "$value": "{size.dimension.20}",
+        "comment": "Width and height for ornaments within for common action components (e.g., text-based buttons and icon buttons)"
+      },
+      "4xl": { "$value": "{size.dimension.20}" },
+      "3xl": { "$value": "{size.dimension.20}" },
+      "xl": { "$value": "{size.dimension.16}" }
+    },
+    "xIcon": {
+      "3xl": {
+        "$value": "{size.dimension.18}",
+        "comment": "Width and height for X icons within X buttons"
+      },
+      "2xl": { "$value": "{size.dimension.16}" },
+      "xl": { "$value": "{size.dimension.14}" },
+      "lg": { "$value": "{size.dimension.12}" },
+      "md": { "$value": "{size.dimension.10}" },
+      "sm": { "$value": "{size.dimension.8}" }
+    }
+  }
+}

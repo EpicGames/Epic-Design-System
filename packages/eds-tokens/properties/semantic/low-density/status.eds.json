@@ -1,0 +1,70 @@
+{
+  "status": {
+    "$type": "dimension",
+    "area": {
+      "2xl": {
+        "$value": "{size.dimension.32}",
+        "comment": "Fixed height for status components"
+      },
+      "xl": { "$value": "{size.dimension.28}" },
+      "lg": { "$value": "{size.dimension.24}" },
+      "md": { "$value": "{size.dimension.20}" },
+      "sm": { "$value": "{size.dimension.16}" }
+    },
+    "track": {
+      "area": {
+        "$value": "{size.dimension.24}",
+        "comment": "Width and height for a status component's progress track"
+      },
+      "areaMobile": {
+        "$value": "{size.dimension.64}",
+        "comment": "Width and height for a status component's progress track"
+      }
+    },
+    "padding": {
+      "circle": {
+        "lg": {
+          "$value": "{size.dimension.6}",
+          "comment": "Start and end padding for circular status components"
+        }
+      },
+      "rectangle": {
+        "2xl": {
+          "$value": "{size.dimension.14}",
+          "comment": "Start and end padding for rectangular status components"
+        },
+        "lg": { "$value": "{size.dimension.10}" },
+        "md": { "$value": "{size.dimension.8}" }
+      }
+    },
+    "gap": {
+      "2xl": {
+        "$value": "{size.dimension.6}",
+        "comment": "Spacing between nested objects within status components"
+      },
+      "lg": { "$value": "{size.dimension.4}" }
+    },
+    "icon": {
+      "primary": {
+        "2xl": {
+          "$value": "{size.dimension.20}",
+          "comment": "Width and height for a status component's primary icon"
+        },
+        "lg": { "$value": "{size.dimension.16}" },
+        "md": { "$value": "{size.dimension.16}" }
+      },
+      "secondary": {
+        "2xl": {
+          "$value": "{size.dimension.12}",
+          "comment": "Width and height for a status component's secondary icon"
+        },
+        "lg": { "$value": "{size.dimension.12}" },
+        "md": { "$value": "{size.dimension.12}" }
+      },
+      "error": {
+        "$value": "{size.dimension.16}",
+        "comment": "Width and height for a status component's error icon"
+      }
+    }
+  }
+}

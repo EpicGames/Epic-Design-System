@@ -1,0 +1,189 @@
+{
+  "color": {
+    "background": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.neutral.100}",
+        "comment": "The default color for all products."
+      },
+      "elevated": {
+        "low": {
+          "$value": "{color.neutral.150}",
+          "comment": "For elevated surfaces closest to the default background."
+        },
+        "medium": {
+          "$value": "{color.neutral.200}",
+          "comment": "For elevated surfaces further from the default background."
+        },
+        "high": {
+          "$value": "{color.neutral.300}",
+          "comment": "For elevated surfaces with the furthest distance from the default background."
+        }
+      },
+      "backdrop": {
+        "primary": {
+          "$value": "{color.transparent.dark.065}",
+          "comment": "For overlays behind modals and similar elements."
+        },
+        "secondary": {
+          "$value": "{color.transparent.dark.035}",
+          "comment": "For overlays over paused media."
+        }
+      },
+      "fill": {
+        "strong": {
+          "default": {
+            "$value": "{color.transparent.light.100}",
+            "comment": "For elements with a small surface area that require sufficient contrast against their background."
+          },
+          "hover": {
+            "$value": "#A6A6A6",
+            "comment": "Hover state for elements with a small surface area that require sufficient contrast against their background."
+          },
+          "press": {
+            "$value": "{color.background.fill.strong.default}",
+            "comment": "Pressed state for elements with a small surface area that require sufficient contrast against their background."
+          }
+        },
+        "subtle": {
+          "default": {
+            "$value": "{color.transparent.light.015}",
+            "comment": "For elements with a small surface area that benefit from a lowered, perceived contrast."
+          },
+          "hover": {
+            "$value": "{color.transparent.light.035}",
+            "comment": "Hover state for elements with a small surface area that benefit from a lowered, perceived contrast."
+          },
+          "press": {
+            "$value": "{color.background.fill.subtle.default}",
+            "comment": "Press state for elements with a small surface area that benefit from a lowered, perceived contrast."
+          }
+        },
+        "subdued": {
+          "default": {
+            "$value": "{color.transparent.light.010}",
+            "comment": "For elements with a small surface area and a low perceivable contrast."
+          },
+          "hover": {
+            "$value": "{color.transparent.light.015}",
+            "comment": "Hover state for elements with a small surface area and a low perceivable contrast."
+          },
+          "press": {
+            "$value": "{color.background.fill.subdued.default}",
+            "comment": "Press state for elements with a small surface area and a low perceivable contrast."
+          }
+        },
+        "faint": {
+          "$value": "{color.transparent.light.005}",
+          "comment": "For elements with a small surface area and the lowest perceivable contrast. Pair with a border to improve visibility."
+        },
+        "transparent": {
+          "default": {
+            "$value": "{color.transparent.full}",
+            "comment": "For elements with a small surface area and a fully transparent background. Pair with a border to improve visibility."
+          },
+          "hover": {
+            "$value": "{color.transparent.light.015}",
+            "comment": "Hover state for elements with a small surface area and a fully transparent background. Pair with a border to improve visibility."
+          },
+          "press": {
+            "$value": "{color.background.fill.transparent.default}",
+            "comment": "Press state for elements with a small surface area and a fully transparent background. Pair with a border to improve visibility."
+          }
+        },
+        "subtleInverse": {
+          "default": {
+            "$value": "{color.transparent.dark.015}",
+            "comment": "For inverse elements with a small surface area that benefit from a lowered, perceived contrast."
+          },
+          "hover": {
+            "$value": "{color.transparent.dark.035}",
+            "comment": "Hover state for inverse elements with a small surface area that benefit from a lowered, perceived contrast."
+          },
+          "press": {
+            "$value": "{color.background.fill.subtle.default}",
+            "comment": "Press state for inverse elements with a small surface area that benefit from a lowered, perceived contrast."
+          }
+        },
+        "input": {
+          "$value": "{color.transparent.light.005}",
+          "comment": "For all input and form-based components (checkboxes, fields, radio buttons, switches, etc). Pair with a border to improve visibility."
+        },
+        "accent": {
+          "primary": {
+            "default": {
+              "$value": "{color.palette.blue.400}",
+              "comment": "For elements with a smaller surface area and related to important information or actions."
+            },
+            "hover": {
+              "$value": "{color.palette.blue.500}",
+              "comment": "Hover state for elements with a smaller surface area, related to important information or actions."
+            },
+            "press": {
+              "$value": "{color.background.fill.accent.primary.default}",
+              "comment": "Press state for elements with a smaller surface area, related to important information or actions."
+            }
+          },
+          "secondary": {
+            "$value": "{color.palette.blue.500}",
+            "comment": "For elements with a smaller surface area, related to important information or actions, and with a secondary level of prominence."
+          }
+        },
+        "success": {
+          "primary": {
+            "$value": "{color.palette.green.400}",
+            "comment": "For elements with a smaller surface area and related to a positive or successful status."
+          },
+          "secondary": {
+            "$value": "{color.palette.green.500}",
+            "comment": "For elements with a smaller surface area, related to a positive or successful status, and with a secondary level of prominence."
+          }
+        },
+        "warning": {
+          "primary": {
+            "$value": "{color.palette.yellow.400}",
+            "comment": "For elements with a smaller surface area and related to a warning or cautionary status."
+          },
+          "secondary": {
+            "$value": "{color.palette.yellow.500}",
+            "comment": "For elements with a smaller surface area, related to a warning or cautionary status, and with a secondary level of prominence."
+          }
+        },
+        "critical": {
+          "primary": {
+            "default": {
+              "$value": "{color.palette.red.400}",
+              "comment": "For elements with a smaller surface area and related to a critical status or actions."
+            },
+            "hover": {
+              "$value": "{color.palette.red.500}",
+              "comment": "Hover state for elements with a smaller surface area, related to a critical status or actions."
+            },
+            "press": {
+              "$value": "{color.background.fill.critical.primary.default}",
+              "comment": "Press state for elements with a smaller surface area, related to a critical status or actions."
+            }
+          },
+          "secondary": {
+            "$value": "{color.palette.red.500}",
+            "comment": "For elements with a smaller surface area, related to a critical status or actions, and with a secondary level of prominence."
+          }
+        },
+        "disabled": {
+          "primary": {
+            "$value": "{color.transparent.light.015}",
+            "comment": "For backgrounds on disabled components with a filled layout, and require a darker presence for better visual balance. Must be paired with opacity.disabled token on entire component."
+          },
+          "secondary": {
+            "$value": "{color.transparent.light.035}",
+            "comment": "For backgrounds on disabled components with a filled layout. Must be paired with opacity.disabled token on entire component."
+          },
+          "tertiary": {
+            "$value": "{color.transparent.full}",
+            "comment": "For backgrounds on disabled components with a fully transparent background. Must be paired with opacity.disabled token on entire component."
+          }
+        }
+      }
+    }
+  }
+}
