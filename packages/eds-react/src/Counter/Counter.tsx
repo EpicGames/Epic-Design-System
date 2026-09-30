@@ -10,8 +10,7 @@ import { DevConsole } from "../internal/devConsole";
 
 const logger = new DevConsole("Counter");
 import { VisuallyHidden } from "../base/VisuallyHidden";
-import type { Variants } from "./Counter.css";
-import * as styles from "./Counter.css";
+import { counterOwnClasses, type Variants } from "./counterConstruction";
 
 const defaultElement = "div";
 type DefaultElement = typeof defaultElement;
@@ -119,7 +118,7 @@ export const Counter: <C extends React.ElementType = DefaultElement>(
     <Component
       {...rootProps}
       className={cx(
-        styles.counterClasses({ variant, size, shadow, dot }),
+        counterOwnClasses.root({ variant, size, shadow, dot }),
         className
       )}
       style={{ ...position, ...style }}
@@ -129,7 +128,7 @@ export const Counter: <C extends React.ElementType = DefaultElement>(
     </Component>
   );
   return children ? (
-    <div className={styles.rootContainer}>
+    <div className={counterOwnClasses.rootContainer}>
       {childrenWithRef}
       {counterElem}
     </div>

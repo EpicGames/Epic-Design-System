@@ -14,8 +14,7 @@ import { Text } from "../Text";
 import { UiHeavyCheckIconMD } from "../internal/HeavyCheckIcon";
 import { UiHeavyDashIconSM } from "../internal/HeavyDashIcon";
 import type { Props } from "../internal/htmlProps";
-import * as styles from "./Checkbox.css";
-import { type SizeVariant } from "./Checkbox.css";
+import { checkboxOwnClasses, type SizeVariant } from "./checkboxConstruction";
 
 type CheckboxOwnProps = {
   /** Label text. */
@@ -129,9 +128,12 @@ export const Checkbox: <
       name={name}
       onChange={onChange}
       value={value}
-      className={cx(buttonProps?.className, styles.checkbox({ size }))}
-      checkedIcon={<UiHeavyCheckIconMD className={styles.icon} />}
-      minusIcon={<UiHeavyDashIconSM className={styles.icon} />}
+      className={cx(
+        buttonProps?.className,
+        checkboxOwnClasses.checkbox({ size })
+      )}
+      checkedIcon={<UiHeavyCheckIconMD className={checkboxOwnClasses.icon} />}
+      minusIcon={<UiHeavyDashIconSM className={checkboxOwnClasses.icon} />}
     />
   );
   return (
@@ -139,7 +141,10 @@ export const Checkbox: <
       aria-disabled={disabled}
       {...rootProps}
       ref={ref}
-      className={cx(styles.root({ size, noLabel: !label }), className)}
+      className={cx(
+        checkboxOwnClasses.root({ size, noLabel: !label }),
+        className
+      )}
     >
       {label !== undefined ? (
         <Stack
@@ -147,21 +152,23 @@ export const Checkbox: <
           align="center"
           direction="row"
           gap={8}
-          className={styles.labelWrapper}
+          className={checkboxOwnClasses.labelWrapper}
         >
-          <div className={styles.checkboxContainer({ size })}>{checkbox}</div>
+          <div className={checkboxOwnClasses.checkboxContainer({ size })}>
+            {checkbox}
+          </div>
           <Stack direction="column" gap={4}>
             <Text
               variant={size === "lg" ? "uiLG" : "uiMD"}
               id={generatedLabelId}
-              className={styles.label}
+              className={checkboxOwnClasses.label}
             >
               {label}
             </Text>
             {description && (
               <Text
                 variant={size === "lg" ? "uiMD" : "uiSM"}
-                className={styles.description}
+                className={checkboxOwnClasses.description}
                 id={generatedDescriptionId}
               >
                 {description}
@@ -170,7 +177,9 @@ export const Checkbox: <
           </Stack>
         </Stack>
       ) : (
-        <div className={styles.checkboxContainer({ size })}>{checkbox}</div>
+        <div className={checkboxOwnClasses.checkboxContainer({ size })}>
+          {checkbox}
+        </div>
       )}
     </div>
   );

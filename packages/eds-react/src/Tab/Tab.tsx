@@ -3,7 +3,6 @@
 import React, { lazy, type ComponentType } from "react";
 import { cx } from "classix";
 import { type PolymorphicProps } from "../internal/htmlProps";
-import * as uiTextClasses from "../Text/variant-styles/ui.css";
 import { overrideProps } from "../internal/overrideProps";
 import { type TooltipProps } from "../Tooltip";
 /* eslint-disable @typescript-eslint/no-explicit-any -- Type assertion needed for React 18 compatibility - lazy() has stricter types in React 18 */
@@ -12,8 +11,7 @@ const Tooltip = lazy(
 );
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-import type { Variants } from "./Tab.css";
-import * as styles from "./Tab.css";
+import { tabOwnClasses, type Variants } from "./tabConstruction";
 
 const defaultElement = "button";
 type DefaultElement = typeof defaultElement;
@@ -42,11 +40,6 @@ type TabOwnProps = {
   _selected?: boolean;
 };
 
-const textVariantMap: Record<
-  NonNullable<Variants["size"]>,
-  keyof typeof uiTextClasses
-> = { sm: "uiSM", md: "uiMD", lg: "uiLG" };
-
 export type TabProps<C extends React.ElementType = DefaultElement> =
   PolymorphicProps<C, TabOwnProps, "children">;
 
@@ -74,14 +67,7 @@ export const Tab: <C extends React.ElementType = DefaultElement>(
   const tab = (
     <Component
       {...rootProps}
-      className={cx(
-        className,
-        styles.tabClasses({
-          size,
-          selected,
-        }),
-        uiTextClasses[textVariantMap[size]]
-      )}
+      className={cx(className, tabOwnClasses.root({ size, selected }))}
       ref={ref}
       role={rootProps.content ? undefined : "tab"}
       aria-disabled={rootProps.disabled}
@@ -89,7 +75,7 @@ export const Tab: <C extends React.ElementType = DefaultElement>(
     >
       {icon &&
         overrideProps(icon, {
-          className: styles.icon({ size }),
+          className: tabOwnClasses.icon({ size }),
         })}
       {label}
     </Component>

@@ -16,6 +16,9 @@ export const root = recipe({
       borderColor: "transparent",
       borderRadius: themeVars.size.borderRadius.full,
       flexShrink: 0,
+      transitionProperty: "background-color, color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       selectors: {
         "&:focus-visible": {
           overflow: "visible", // Safari hides the outline if it overflows

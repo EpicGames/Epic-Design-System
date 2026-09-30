@@ -41,7 +41,7 @@ const createFixCssImports = ({ windowsOnly = true } = {}) => {
           (match, importPath) => {
             // The Windows bug is that vanilla-extract writes these specifiers
             // relative to the bundle root rather than to the importing chunk —
-            // `next/Stack/Stack.styles.js` asks for `./next/Stack/Stack.styles.css`.
+            // `Foo/Bar/Bar.styles.js` asks for `./Foo/Bar/Bar.styles.css`.
             // So read the specifier as a bundle key, then re-anchor it to the
             // chunk. Resolving it against the chunk's own directory instead
             // yields a path that is not in the bundle at all.
@@ -49,9 +49,9 @@ const createFixCssImports = ({ windowsOnly = true } = {}) => {
               .normalize(importPath)
               .replace(/^\.\//, "");
             // Leave anything that is not a bundled file alone. Falling back to
-            // a basename search would be ambiguous, because `next/` mirrors the
-            // v3 tree: both hold a `Stack.styles.css`, and picking the v3 copy
-            // leaves the EVO component rendering classes no stylesheet defines.
+            // a basename search would be ambiguous when two directories hold a
+            // stylesheet with the same name, and picking the wrong copy leaves
+            // the component rendering classes no stylesheet defines.
             if (!bundleFilePaths.has(bundleKey)) return match;
 
             // Calculate correct relative path from JS file to CSS file

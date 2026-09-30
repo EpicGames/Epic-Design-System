@@ -14,8 +14,11 @@ import type { Props } from "../internal/htmlProps";
 import { isRadio } from "../internal/isRadio";
 import { type RestrictedChildren } from "../internal/restrictedChildren";
 import { Text } from "../Text";
-import * as styles from "./RadioGroup.css";
-import { type SizeVariant } from "./RadioGroup.css";
+import {
+  radioGroupOwnClasses,
+  type SizeVariant,
+  type RadioGroupLabelVariant,
+} from "./radioGroupConstruction";
 
 type RadioGroupOwnProps = {
   /** Label for the radio group. Optionally, you can pass your own label element via `aria-labelledby`, or `aria-label` if no visible label is needed. */
@@ -24,14 +27,7 @@ type RadioGroupOwnProps = {
    * `Text` variant used for the label.
    * @default "headingMD"
    */
-  labelVariant?:
-    | "heading4XL"
-    | "heading3XL"
-    | "heading2XL"
-    | "headingXL"
-    | "headingLG"
-    | "headingMD"
-    | "headingSM";
+  labelVariant?: RadioGroupLabelVariant;
   /** The value of the currently selected radio button in controlled mode, or `null` when no radio button has been selected yet. */
   value?: string;
   /** Initially selected value in uncontrolled mode. */
@@ -126,7 +122,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       <BaseRadioGroup
         // @ts-ignore - HTML `dir` attribute is typed as `string` instead of `"ltr" | "rtl" | "auto"`.
         dir={dir} // For some reason Radix doesn't inherit correct `dir` from DirectionProvider, so we pass it explicitly here.
-        className={cx(styles.radioGroup({ size }), className)}
+        className={cx(radioGroupOwnClasses.root({ size }), className)}
         asChild
         {...props}
         value={value}

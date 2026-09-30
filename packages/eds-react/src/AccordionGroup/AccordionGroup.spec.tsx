@@ -3,6 +3,8 @@ import { render, screen } from "@testing-library/react";
 import AccordionGroup from "@eds/react/AccordionGroup";
 import { Accordion } from "@eds/react/Accordion";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { stackConstruction } from "../Stack/stackConstruction";
+import { accordionGroupConstruction } from "./accordionGroupConstruction";
 
 commonTests(
   <AccordionGroup>
@@ -86,5 +88,42 @@ describe("AccordionGroup branch coverage", () => {
       ])
     );
     consoleSpy.mockRestore();
+  });
+});
+
+describe("accordionGroupConstruction conformance", () => {
+  it("matches the root class for the default variant, whose default gap is true", () => {
+    // AccordionGroup applies no class of its own — accordionGroupConstruction.root
+    // composes entirely from Stack. Default `variant` is "solid", which
+    // resolves `gap` to 16 (truthy).
+    const { container } = render(
+      <AccordionGroup>
+        <Accordion headerTitle="Title">Content</Accordion>
+      </AccordionGroup>
+    );
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(container.firstElementChild).toHaveAttribute(
+      "class",
+      accordionGroupConstruction.root({ gap: true })
+    );
+  });
+
+  it("matches the root class for variant='ghost', whose default gap is 0", () => {
+    const { container } = render(
+      <AccordionGroup variant="ghost">
+        <Accordion headerTitle="Title">Content</Accordion>
+      </AccordionGroup>
+    );
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(container.firstElementChild).toHaveAttribute(
+      "class",
+      accordionGroupConstruction.root({ gap: false })
+    );
+  });
+
+  it("re-exports the same gap vars Stack does", () => {
+    expect(accordionGroupConstruction.vars.gap).toBe(
+      stackConstruction.vars.gap
+    );
   });
 });

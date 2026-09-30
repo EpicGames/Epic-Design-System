@@ -50,6 +50,9 @@ export const control = recipe({
     borderColor: themeVars.color.border.strong.default,
     margin: 1,
     padding: 0,
+    transitionProperty: "background-color, border-color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&:hover:not([disabled])": {
         borderColor: themeVars.color.border.strong.hover,

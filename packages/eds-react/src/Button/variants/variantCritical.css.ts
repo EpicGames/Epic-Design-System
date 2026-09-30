@@ -7,6 +7,9 @@ export const critical = style({
   background: themeVars.color.background.fill.critical.primary.default,
   color: themeVars.color.foreground.onCritical.primary,
   border: "none",
+  transitionProperty: "background-color",
+  transitionDuration: themeVars.animation.hover.sm,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
   selectors: {
     "&:hover, &:active:focus-visible:not([aria-disabled])": {
       background: themeVars.color.background.fill.critical.primary.hover,

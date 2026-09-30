@@ -2,7 +2,6 @@
 
 import React from "react";
 import { cx } from "classix";
-import { solid as solidClass, ghost as ghostClass } from "../Button/variants";
 import {
   Button as BaseButton,
   type ButtonProps as BaseButtonProps,
@@ -11,21 +10,25 @@ import {
   defaultElement,
 } from "../base/Button";
 import { useLocalization } from "../internal/useLocalization";
-import * as styles from "./IconButton.css";
+import {
+  iconButtonOwnClasses,
+  type IconButtonVariant,
+  type Variants,
+} from "./iconButtonConstruction";
 
 type IconButtonOwnProps = {
   /**
    * The variant of the IconButton.
    * @default "solid"
    */
-  variant?: "solid" | "ghost";
+  variant?: IconButtonVariant;
   /** Icon. */
   icon: React.ReactNode;
   /**
    * The color of the icon.
    * @default "primary"
    */
-  iconColor?: "primary" | "secondary";
+  iconColor?: Variants["iconColor"];
   /**
    * Whether the IconButton has a round shape.
    * @default false
@@ -64,8 +67,7 @@ export const IconButton: <C extends React.ElementType = DefaultElement>(
       {...(rootProps as BaseButtonProps<C>)}
       componentName={componentName}
       className={cx(
-        styles.iconButtonClasses({ iconColor, round }),
-        variant === "solid" ? solidClass : ghostClass,
+        iconButtonOwnClasses.root({ iconColor, round, variant }),
         className
       )}
       ref={ref}

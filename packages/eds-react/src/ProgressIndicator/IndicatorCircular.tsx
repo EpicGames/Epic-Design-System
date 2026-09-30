@@ -1,7 +1,7 @@
 import React from "react";
 import { cx } from "classix";
 import type { Props } from "../internal/htmlProps";
-import { circularIndicator as styles } from "./IndicatorCircular.css";
+import { progressIndicatorOwnClasses } from "./progressIndicatorConstruction";
 import type { Internal_IndicatorElementProps } from "./types";
 
 type IndicatorCircularProps = Props<"svg", Internal_IndicatorElementProps>;
@@ -20,14 +20,22 @@ export const IndicatorCircular = ({
     <svg
       {...props}
       viewBox="0 0 24 24"
-      className={cx(styles.root, className)}
+      className={cx(progressIndicatorOwnClasses.circularRoot, className)}
       aria-valuemin={value != null ? 0 : undefined}
       aria-valuemax={value != null ? max : undefined}
       aria-valuenow={value != null ? value : undefined}
     >
-      <circle className={styles.track} cx="50%" cy="50%" r={radius} />
       <circle
-        className={cx(styles.progress, value == null && styles.indeterminate)}
+        className={progressIndicatorOwnClasses.circularTrack}
+        cx="50%"
+        cy="50%"
+        r={radius}
+      />
+      <circle
+        className={cx(
+          progressIndicatorOwnClasses.circularProgress,
+          value == null && progressIndicatorOwnClasses.circularIndeterminate
+        )}
         cx="50%"
         cy="50%"
         r={radius}

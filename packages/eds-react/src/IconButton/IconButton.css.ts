@@ -1,4 +1,4 @@
-import { recipe } from "@vanilla-extract/recipes";
+import { recipe, type RecipeVariants } from "@vanilla-extract/recipes";
 import { themeVars } from "../theme";
 
 export const iconButtonClasses = recipe({
@@ -28,3 +28,5 @@ export const iconButtonClasses = recipe({
     },
   },
 });
+
+export type Variants = NonNullable<RecipeVariants<typeof iconButtonClasses>>;

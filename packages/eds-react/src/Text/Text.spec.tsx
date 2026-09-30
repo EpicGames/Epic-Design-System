@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import React from "react";
 import Text from "@eds/react/Text";
 import { text } from "../internal/testData";
+import { lastFontWeightRule } from "../internal/lastFontWeightRule";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { textConstruction } from "./textConstruction";
 import { textClasses } from "./textClasses.css";
@@ -174,34 +175,107 @@ describe("inline-link prose context", () => {
   });
 });
 
-describe("class contract conformance", () => {
-  it("matches the construction across variants and colors", () => {
-    render(
-      <Text variant="uiSM" color="critical">
-        contract
+describe("textConstruction conformance", () => {
+  /* eslint-disable testing-library/no-node-access */
+  it.each(textConstruction.variantKeys)(
+    "matches the rendered root for variant=%s",
+    variant => {
+      const { container } = render(<Text variant={variant}>{text}</Text>);
+      expect(container.firstElementChild).toHaveAttribute(
+        "class",
+        textConstruction.root({ variant })
+      );
+    }
+  );
+
+  it.each(textConstruction.colorKeys)(
+    "matches the rendered root for color=%s",
+    color => {
+      const { container } = render(
+        <Text variant="uiMD" color={color}>
+          {text}
+        </Text>
+      );
+      expect(container.firstElementChild).toHaveAttribute(
+        "class",
+        textConstruction.root({ variant: "uiMD", color })
+      );
+    }
+  );
+
+  it("matches the rendered root with noWrap", () => {
+    const { container } = render(
+      <Text variant="uiMD" noWrap>
+        {text}
       </Text>
     );
-    expect(screen.getByText("contract")).toHaveAttribute(
+    expect(container.firstElementChild).toHaveAttribute(
       "class",
-      textConstruction.root({ variant: "uiSM", color: "critical" })
+      textConstruction.root({ variant: "uiMD", noWrap: true })
     );
   });
 
-  it("matches the construction with defaults applied", () => {
-    render(<Text variant="paragraphMD">defaults</Text>);
-    expect(screen.getByText("defaults")).toHaveAttribute(
-      "class",
-      textConstruction.root({ variant: "paragraphMD" })
-    );
-  });
+  it.each(["hidden", "ellipsis"] as const)(
+    "matches the rendered root for overflow=%s",
+    overflow => {
+      const { container } = render(
+        <Text variant="uiMD" overflow={overflow}>
+          {text}
+        </Text>
+      );
+      expect(container.firstElementChild).toHaveAttribute(
+        "class",
+        textConstruction.root({ variant: "uiMD", overflow })
+      );
+    }
+  );
 
-  it("flat variant classes are single, selector-safe names present on the element", () => {
-    render(<Text variant="uiLG">flat</Text>);
-    const el = screen.getByText("flat");
-    expect(textClasses.variant.uiLG).not.toContain(" ");
-    expect(el).toHaveClass(textClasses.variant.uiLG);
+  it.each(
+    textConstruction.variantKeys.filter(variant =>
+      variant.startsWith("paragraph")
+    )
+  )(
+    "matches the compound-variant class for marginBlockEnd on variant=%s",
+    variant => {
+      const { container } = render(
+        <Text variant={variant} marginBlockEnd>
+          {text}
+        </Text>
+      );
+      expect(container.firstElementChild).toHaveAttribute(
+        "class",
+        textConstruction.root({ variant, marginBlockEnd: true })
+      );
+    }
+  );
+  /* eslint-enable testing-library/no-node-access */
+});
+
+describe("textClasses contract", () => {
+  // jest-transform skips the build-time serializer, so a published class the
+  // build never renders still passes here; `verify-class-contracts.mjs` covers
+  // that against `dist`.
+  it.each([
+    "headingXL",
+    "paragraphMD",
+    "uiLG",
+    "eyebrowMD",
+    "listMD",
+    "code-inline",
+  ] as const)(
+    "%s is a single, selector-safe name present on the element",
+    variant => {
+      render(<Text variant={variant}>flat</Text>);
+      const el = screen.getByText("flat");
+      expect(textClasses.variant[variant]).not.toContain(" ");
+      expect(el).toHaveClass(textClasses.variant[variant]);
+    }
+  );
+
+  it("root is a single, selector-safe name present on the element", () => {
+    render(<Text variant="uiMD">flat</Text>);
     expect(textClasses.root).not.toContain(" ");
-    expect(el).toHaveClass(textClasses.root);
+    expect(screen.getByText("flat")).toHaveClass(textClasses.root);
   });
 
   it("the construction carries the composed base the flat class cannot", () => {
@@ -211,4 +285,25 @@ describe("class contract conformance", () => {
     expect(applied.split(" ")).toContain(textClasses.variant.uiSM);
     expect(applied.split(" ").length).toBeGreaterThan(2);
   });
+
+  // Weight resolves by value, not ramp size. Both directions, since a
+  // size-based rule can fix one while breaking the other.
+  it.each([
+    ["uiLGBold", "uiSMMedium"],
+    ["uiSMBold", "uiLGMedium"],
+  ] as const)(
+    "%s composed with %s resolves to the Bold weight",
+    (boldVariant, mediumVariant) => {
+      const mediumClass = textConstruction.root({ variant: mediumVariant });
+      render(
+        <Text variant={boldVariant} className={mediumClass}>
+          {text}
+        </Text>
+      );
+      const winner = lastFontWeightRule(
+        screen.getByText(text).className.split(" ")
+      );
+      expect(winner?.value).toContain("--font-weight-bold");
+    }
+  );
 });

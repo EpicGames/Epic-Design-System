@@ -5,7 +5,7 @@ import { cx } from "classix";
 import { type Props } from "../../internal/htmlProps";
 import { useControlled } from "../../internal/useControlled";
 import { Stack, type StackProps } from "../../Stack";
-import * as styles from "./1-Accordion.css";
+import { baseAccordionConstruction } from "./baseAccordionConstruction";
 
 /**
  * Common props shared by all Accordion variants.
@@ -114,7 +114,11 @@ export const Accordion = React.forwardRef<HTMLDivElement, BaseAccordionProps>(
         {...rootProps}
         className={cx(
           className,
-          styles.root({ size, variant, disabled: !!disabled })
+          baseAccordionConstruction.root({
+            size,
+            variant,
+            disabled: !!disabled,
+          })
         )}
         data-expanded={isExpanded}
         ref={ref}
@@ -128,19 +132,22 @@ export const Accordion = React.forwardRef<HTMLDivElement, BaseAccordionProps>(
         })}
         <div
           className={cx(
-            styles.contentWrapper,
-            isExpanded && styles.contentWrapperExpanded
+            baseAccordionConstruction.contentWrapper,
+            isExpanded && baseAccordionConstruction.contentWrapperExpanded
           )}
         >
-          <div className={styles.contentInner} inert={!isExpanded || undefined}>
+          <div
+            className={baseAccordionConstruction.contentInner}
+            inert={!isExpanded || undefined}
+          >
             <Stack
               aria-labelledby={buttonId}
               aria-hidden={!isExpanded}
               className={cx(
                 contentContainerProps?.className,
-                styles.content,
-                styles.contentSlot,
-                isExpanded && styles.contentSlotExpanded
+                baseAccordionConstruction.content,
+                baseAccordionConstruction.contentSlot,
+                isExpanded && baseAccordionConstruction.contentSlotExpanded
               )}
               gap={16}
               id={sectionId}

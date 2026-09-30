@@ -60,6 +60,9 @@ export const switchElement = recipe({
     // Structural, not size-specific: identical across every size variant, and
     // `size={false}` must not collapse the track to zero width.
     width: "100%",
+    transitionProperty: "background-color, border-color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&[data-state='checked']": {
         flexDirection: "row-reverse",
@@ -133,6 +136,11 @@ export const switchElement = recipe({
 export const thumb = style({
   backgroundColor: themeVars.color.foreground.secondary,
   borderRadius: themeVars.size.borderRadius.full,
+  // The handle recolors on the track's hover and on checked, so it needs its own
+  // declaration — without it the handle snaps while the track eases.
+  transitionProperty: "background-color",
+  transitionDuration: themeVars.animation.hover.sm,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
   selectors: {
     ["&[data-state='checked']"]: {
       backgroundColor: themeVars.color.foreground.onAccent.primary,

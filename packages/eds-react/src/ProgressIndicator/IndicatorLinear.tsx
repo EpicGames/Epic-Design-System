@@ -1,7 +1,7 @@
 import React from "react";
 import { cx } from "classix";
 import type { Props } from "../internal/htmlProps";
-import { linearIndicator as styles } from "./IndicatorLinear.css";
+import { progressIndicatorOwnClasses } from "./progressIndicatorConstruction";
 import type { Internal_IndicatorElementProps } from "./types";
 
 type IndicatorLinearProps = Props<"div", Internal_IndicatorElementProps>;
@@ -15,15 +15,15 @@ export const IndicatorLinear = ({
 }: IndicatorLinearProps) => (
   <div
     {...props}
-    className={cx(styles.track, className)}
+    className={cx(progressIndicatorOwnClasses.linearTrack, className)}
     aria-valuemin={value != null ? 0 : undefined}
     aria-valuemax={value != null ? max : undefined}
     aria-valuenow={value != null ? value : undefined}
   >
     <div
       className={cx(
-        styles.progress({ error }),
-        value == null && styles.indeterminate
+        progressIndicatorOwnClasses.linearProgress({ error }),
+        value == null && progressIndicatorOwnClasses.linearIndeterminate
       )}
       style={
         value != null

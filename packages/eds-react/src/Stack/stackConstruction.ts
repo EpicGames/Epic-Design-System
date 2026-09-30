@@ -22,7 +22,11 @@ export type StackRootVariants = BaseStackRootVariants & {
   columnGap?: boolean;
 };
 
-/** `Stack`'s own gap classes, without `base/Stack`'s layout classes. */
+/**
+ * `Stack`'s own gap classes, without `base/Stack`'s layout classes. `Stack.tsx`
+ * applies these rather than the construction's slots, because `base/Stack`
+ * adds its own class at render time and would double it.
+ */
 export const stackOwnClasses = {
   root: ({
     gap = true,
@@ -32,23 +36,57 @@ export const stackOwnClasses = {
     stackClasses({ gap, rowGap, columnGap }),
 };
 
+export interface StackConstruction {
+  /**
+   * Complete class string for the root element, composing `base/Stack`'s
+   * layout classes with `Stack`'s own gap classes.
+   *
+   * Returns a multi-class string — apply it to `className`, never use it as a
+   * CSS selector. Use `stackClasses` for selector-safe single class names.
+   */
+  root: (variants?: StackRootVariants) => string;
+  /**
+   * The inline CSS custom properties the root element reads for its gap, as
+   * `var(--name)` references. To set one, assign the custom property inside
+   * the reference: `var(--x)` → `style="--x: 16px"`.
+   *
+   * These are names only, never assigned values — `switchConstruction` and
+   * `textFieldConstruction` re-export this object, so the names and shape
+   * must stay identical.
+   */
+  vars: {
+    gap: typeof stackGapVar;
+    rowGap: typeof stackRowGapVar;
+    columnGap: typeof stackColumnGapVar;
+  };
+}
+
 /**
- * @internal
+ * ## DOM requirements
  *
- * Defaults mirror `Stack`'s prop defaults, so a call site only needs to name
- * the props it would pass in JSX.
+ * None.
+ *
+ * ## ARIA
+ *
+ * None.
+ *
+ * ## Runtime-set attributes
+ *
+ * - The root's base class carries a `&[hidden]` rule overriding
+ *   `display: flex` to `display: none`. Hiding a stack is done by setting the
+ *   native `hidden` attribute; there is no class for it.
+ *
+ * ## Inline CSS custom properties
+ *
+ * See `vars`. `Stack` assigns whichever of `gap`, `rowGap`, and `columnGap`
+ * its own props resolve to, using the corresponding dimension token.
  */
-export const stackConstruction = {
+export const stackConstruction: StackConstruction = {
   root: ({ gap, rowGap, columnGap, ...layout }: StackRootVariants = {}) =>
     cx(
       baseStackConstruction.root(layout),
       stackOwnClasses.root({ gap, rowGap, columnGap })
     ),
-  /**
-   * The inline CSS custom properties the gap classes read, as `var(--name)`
-   * references. To set one, assign the custom property inside the reference:
-   * `var(--x)` → `style="--x: 16px"`.
-   */
   vars: {
     gap: stackGapVar,
     rowGap: stackRowGapVar,

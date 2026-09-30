@@ -9,8 +9,7 @@ const logger = new DevConsole("Radio");
 import { Text } from "../Text";
 import type { Props } from "../internal/htmlProps";
 import { Stack } from "../Stack";
-import * as styles from "./Radio.css";
-import type { SizeVariant } from "./Radio.css";
+import { radioOwnClasses, type SizeVariant } from "./radioConstruction";
 
 type RadioOwnProps = {
   /** Label text. */
@@ -94,13 +93,13 @@ export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(
           ariaDescribedBy || (description ? generatedDescriptionId : undefined)
         }
         className={cx(
-          styles.control({ size, hasLabel: !!label }),
+          radioOwnClasses.control({ size, hasLabel: !!label }),
           buttonProps?.className
         )}
       >
         <BaseRadioGroup.Indicator
           data-disabled={disabled}
-          className={styles.indicator}
+          className={radioOwnClasses.indicator}
         />
       </BaseRadioGroup.Item>
     );
@@ -109,7 +108,7 @@ export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(
       <div
         {...rootProps}
         ref={ref}
-        className={cx(styles.radioRoot({ size }), className)}
+        className={cx(radioOwnClasses.root({ size }), className)}
       >
         {label !== undefined ? (
           <Stack
@@ -117,15 +116,18 @@ export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(
             align="center"
             direction="row"
             gap={8}
-            className={styles.labelWrapper}
+            className={radioOwnClasses.labelWrapper}
             aria-disabled={disabled}
           >
-            <div className={styles.radioContainer}>{radio}</div>
+            <div className={radioOwnClasses.container}>{radio}</div>
             <Stack direction="column" gap={4}>
               <Text
                 id={generatedLabelId}
                 variant={size === "lg" ? "uiLG" : "uiMD"}
-                className={cx(styles.label, disabled && styles.disabled)}
+                className={cx(
+                  radioOwnClasses.label,
+                  disabled && radioOwnClasses.disabled
+                )}
               >
                 {label}
               </Text>
@@ -133,8 +135,8 @@ export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(
                 <Text
                   variant={size === "lg" ? "uiMD" : "uiSM"}
                   className={cx(
-                    styles.description,
-                    disabled && styles.disabled
+                    radioOwnClasses.description,
+                    disabled && radioOwnClasses.disabled
                   )}
                   id={generatedDescriptionId}
                 >

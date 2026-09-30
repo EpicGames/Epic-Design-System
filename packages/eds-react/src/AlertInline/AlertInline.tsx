@@ -16,8 +16,11 @@ import { XButton } from "../XButton";
 import { overrideProps } from "../internal/overrideProps";
 import { useLocalization } from "../internal/useLocalization";
 import { themeVars } from "../theme/themeVars.css";
-import * as styles from "./AlertInline.css";
-import type { EmphasisVariants, StatusVariants } from "./AlertInline.css";
+import {
+  alertInlineOwnClasses,
+  type EmphasisVariants,
+  type StatusVariants,
+} from "./alertInlineConstruction";
 
 const defaultElement = "div";
 type DefaultElement = typeof defaultElement;
@@ -28,25 +31,25 @@ const icons: {
   informational: (
     <InfoCircleFilledIcon
       _sizeVar={themeVars.feedback.icon.xl}
-      className={styles.icon}
+      className={alertInlineOwnClasses.icon}
     />
   ),
   success: (
     <CheckCircleFilledIcon
       _sizeVar={themeVars.feedback.icon.xl}
-      className={styles.icon}
+      className={alertInlineOwnClasses.icon}
     />
   ),
   warning: (
     <ExclamationCircleFilledIcon
       _sizeVar={themeVars.feedback.icon.xl}
-      className={styles.icon}
+      className={alertInlineOwnClasses.icon}
     />
   ),
   critical: (
     <XMarkCircleFilledIcon
       _sizeVar={themeVars.feedback.icon.xl}
-      className={styles.icon}
+      className={alertInlineOwnClasses.icon}
     />
   ),
 };
@@ -125,7 +128,7 @@ export const AlertInline: <C extends React.ElementType = DefaultElement>(
           size: "sm",
           className: cx(
             React.isValidElement(link) ? link.props.className : undefined,
-            styles.link
+            alertInlineOwnClasses.link
           ),
         })
     );
@@ -134,30 +137,33 @@ export const AlertInline: <C extends React.ElementType = DefaultElement>(
   return (
     <Component
       {...rootProps}
-      className={cx(styles.alertInlineClasses({ status, emphasis }), className)}
+      className={cx(
+        alertInlineOwnClasses.root({ status, emphasis }),
+        className
+      )}
       ref={ref}
       role={status === "critical" || status === "warning" ? "alert" : "status"}
     >
       {icons[status]}
-      <div className={styles.contentContainer}>
+      <div className={alertInlineOwnClasses.contentContainer}>
         {title && (
-          <div className={styles.titleContainer}>
-            <Text variant={"uiLGBold"} className={styles.title}>
+          <div className={alertInlineOwnClasses.titleContainer}>
+            <Text variant={"uiLGBold"} className={alertInlineOwnClasses.title}>
               {title}
             </Text>
           </div>
         )}
-        <div className={styles.messageContainer}>
-          <Text className={styles.message} variant={"uiMD"}>
+        <div className={alertInlineOwnClasses.messageContainer}>
+          <Text className={alertInlineOwnClasses.message} variant={"uiMD"}>
             {message}
           </Text>
         </div>
         {links.length !== 0 && (
-          <div className={styles.linkContainer}>{links}</div>
+          <div className={alertInlineOwnClasses.linkContainer}>{links}</div>
         )}
       </div>
       {isDismissable && (
-        <div className={styles.buttonContainer}>
+        <div className={alertInlineOwnClasses.buttonContainer}>
           <XButton
             size={"md"}
             inverse={emphasis === "high" ? true : false}

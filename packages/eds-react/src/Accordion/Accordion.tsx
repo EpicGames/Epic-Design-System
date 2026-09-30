@@ -11,9 +11,9 @@ import {
   Accordion as BaseAccordion,
   type AccordionCommonProps,
 } from "../base/Accordion";
+import { baseAccordionConstruction } from "../base/Accordion/baseAccordionConstruction";
 import { themeVars } from "../theme/themeVars.css";
-import * as baseStyles from "../base/Accordion/1-Accordion.css";
-import * as ownStyles from "./Accordion.css";
+import { accordionOwnClasses } from "./accordionConstruction";
 
 export type AccordionProps = Props<"div", AccordionCommonProps>;
 
@@ -56,13 +56,13 @@ export const Accordion: (props: AccordionProps) => React.ReactElement | null =
           onChange,
           disabled,
         }) => (
-          <Stack as={headerAs} className={ownStyles.header}>
+          <Stack as={headerAs} className={accordionOwnClasses.header}>
             <Stack
               align="center"
               aria-controls={sectionId}
               aria-expanded={expanded}
               as="button"
-              className={ownStyles.headerButton}
+              className={accordionOwnClasses.headerButton}
               direction="row"
               disabled={disabled}
               id={buttonId}
@@ -76,7 +76,7 @@ export const Accordion: (props: AccordionProps) => React.ReactElement | null =
               <Text
                 variant={size === "sm" ? "paragraphMD" : "paragraphLG"}
                 as="span"
-                className={ownStyles.headerText}
+                className={accordionOwnClasses.headerText}
               >
                 <b>{headerTitle}</b>
               </Text>
@@ -84,8 +84,8 @@ export const Accordion: (props: AccordionProps) => React.ReactElement | null =
                 color="secondary"
                 _sizeVar={themeVars.feedback.icon.sm}
                 className={cx(
-                  baseStyles.chevronIcon,
-                  expanded && baseStyles.chevronIconExpanded
+                  baseAccordionConstruction.chevronIcon,
+                  expanded && baseAccordionConstruction.chevronIconExpanded
                 )}
               />
             </Stack>

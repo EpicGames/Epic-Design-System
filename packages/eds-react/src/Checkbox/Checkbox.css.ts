@@ -102,6 +102,9 @@ export const checkbox = recipe({
       backgroundColor: themeVars.color.background.fill.input,
       borderWidth: themeVars.size.borderWidth.ui.sm,
       borderColor: themeVars.color.border.strong.default,
+      transitionProperty: "background-color, border-color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       selectors: {
         "&:hover:not([disabled])": {
           cursor: "pointer",

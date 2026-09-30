@@ -21,6 +21,9 @@ export const root = recipe({
       color: themeVars.color.foreground.primary,
       backgroundColor: themeVars.color.background.fill.faint,
       borderColor: themeVars.color.border.subtle,
+      transitionProperty: "background-color, border-color, color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       selectors: {
         "&[disabled]": {
           backgroundColor: themeVars.color.background.fill.disabled.primary,
@@ -221,6 +224,11 @@ export const label = style({
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
   overflow: "hidden",
+  // The label sets its own color when pressed, overriding the root's — so it
+  // needs its own declaration or it snaps while the root eases.
+  transitionProperty: "color",
+  transitionDuration: themeVars.animation.hover.sm,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
   selectors: {
     [`${root.classNames.base}[aria-pressed=true] &`]: {
       color: themeVars.color.foreground.inverse,

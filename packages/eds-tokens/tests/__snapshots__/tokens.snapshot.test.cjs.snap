@@ -498,7 +498,7 @@ $selection-gap-internal-lg: var(--selection-gap-internal-lg, 0.25rem) !default;
 $selection-gap-internal-md: var(--selection-gap-internal-md, 0.125rem) !default;
 $selection-gap-internal-sm: var(--selection-gap-internal-sm, 0.125rem) !default;
 $selection-adornment: var(--selection-adornment, 1.125rem) !default; // Width and height for a select component's adornment container
-$selection-adornment-next: var(--selection-adornment-next, 1rem) !default; // Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items
+$selection-adornment-next: var(--selection-adornment-next, 1rem) !default; // Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items
 $selection-icon-external-xl: var(--selection-icon-external-xl, 1rem) !default; // Width and height for a selection component's icon
 $selection-icon-external-lg: var(--selection-icon-external-lg, 1rem) !default;
 $selection-icon-external-md: var(--selection-icon-external-md, 1rem) !default;
@@ -745,6 +745,7 @@ $size-border-width-2: var(--size-border-width-2, 2px) !default;
 $size-border-width-ui-sm: var(--size-border-width-ui-sm, 1px) !default; // Default width for all UI elements with borders
 $size-border-width-ui-md: var(--size-border-width-ui-md, 2px) !default; // Use on UI elements that benefit from a thicker border width
 $size-border-width-focus: var(--size-border-width-focus, 2px) !default; // Use on the focus indicators of interactive components
+$animation-duration-75: var(--animation-duration-75, 75ms) !default;
 $animation-duration-125: var(--animation-duration-125, 125ms) !default;
 $animation-duration-150: var(--animation-duration-150, 150ms) !default;
 $animation-duration-625: var(--animation-duration-625, 625ms) !default;
@@ -754,6 +755,8 @@ $animation-easing-linear: var(--animation-easing-linear, cubic-bezier(0, 0, 1, 1
 $animation-easing-ease-in-out-quad: var(--animation-easing-ease-in-out-quad, cubic-bezier(0.45, 0, 0.55, 1)) !default; // Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed.
 $animation-easing-ease-out-quart: var(--animation-easing-ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)) !default; // Use on components entering the screen. Starts quickly and finishes with slower speed.
 $animation-delay-300: var(--animation-delay-300, 300ms) !default;
+$animation-hover-sm: var(--animation-hover-sm, 75ms) !default; // Duration for a smaller-sized component's hover state
+$animation-hover-lg: var(--animation-hover-lg, 150ms) !default; // Duration for a larger-sized component's hover state
 $opacity-highlight: var(--opacity-highlight, 0.2) !default; // Use on highlighted text (e.g. search queries). Pair with accent/yellow200 color.
 $opacity-disabled: var(--opacity-disabled, 0.5) !default; // Use on disabled components.
 $opacity-loading: var(--opacity-loading, 0.8) !default; // Use on components with a loading attribute.
@@ -1999,6 +2002,7 @@ $tokens: (
   ),
   'animation': (
     'duration': (
+      '75': $animation-duration-75,
       '125': $animation-duration-125,
       '150': $animation-duration-150,
       '625': $animation-duration-625,
@@ -2012,6 +2016,10 @@ $tokens: (
     ),
     'delay': (
       '300': $animation-delay-300
+    ),
+    'hover': (
+      'sm': $animation-hover-sm,
+      'lg': $animation-hover-lg
     )
   ),
   'opacity': (
@@ -2562,7 +2570,7 @@ $selection-gap-internal-lg: var(--selection-gap-internal-lg, 0.375rem) !default;
 $selection-gap-internal-md: var(--selection-gap-internal-md, 0.25rem) !default;
 $selection-gap-internal-sm: var(--selection-gap-internal-sm, 0.125rem) !default;
 $selection-adornment: var(--selection-adornment, 1.25rem) !default; // Width and height for a select component's adornment container
-$selection-adornment-next: var(--selection-adornment-next, 1.25rem) !default; // Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items
+$selection-adornment-next: var(--selection-adornment-next, 1.25rem) !default; // Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items
 $selection-icon-external-xl: var(--selection-icon-external-xl, 1.25rem) !default; // Width and height for a selection component's icon
 $selection-icon-external-lg: var(--selection-icon-external-lg, 1.25rem) !default;
 $selection-icon-external-md: var(--selection-icon-external-md, 1rem) !default;
@@ -2809,6 +2817,7 @@ $size-border-width-2: var(--size-border-width-2, 2px) !default;
 $size-border-width-ui-sm: var(--size-border-width-ui-sm, 1px) !default; // Default width for all UI elements with borders
 $size-border-width-ui-md: var(--size-border-width-ui-md, 2px) !default; // Use on UI elements that benefit from a thicker border width
 $size-border-width-focus: var(--size-border-width-focus, 2px) !default; // Use on the focus indicators of interactive components
+$animation-duration-75: var(--animation-duration-75, 75ms) !default;
 $animation-duration-125: var(--animation-duration-125, 125ms) !default;
 $animation-duration-150: var(--animation-duration-150, 150ms) !default;
 $animation-duration-625: var(--animation-duration-625, 625ms) !default;
@@ -2818,6 +2827,8 @@ $animation-easing-linear: var(--animation-easing-linear, cubic-bezier(0, 0, 1, 1
 $animation-easing-ease-in-out-quad: var(--animation-easing-ease-in-out-quad, cubic-bezier(0.45, 0, 0.55, 1)) !default; // Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed.
 $animation-easing-ease-out-quart: var(--animation-easing-ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)) !default; // Use on components entering the screen. Starts quickly and finishes with slower speed.
 $animation-delay-300: var(--animation-delay-300, 300ms) !default;
+$animation-hover-sm: var(--animation-hover-sm, 75ms) !default; // Duration for a smaller-sized component's hover state
+$animation-hover-lg: var(--animation-hover-lg, 150ms) !default; // Duration for a larger-sized component's hover state
 $opacity-highlight: var(--opacity-highlight, 0.2) !default; // Use on highlighted text (e.g. search queries). Pair with accent/yellow200 color.
 $opacity-disabled: var(--opacity-disabled, 0.5) !default; // Use on disabled components.
 $opacity-loading: var(--opacity-loading, 0.8) !default; // Use on components with a loading attribute.
@@ -4063,6 +4074,7 @@ $tokens: (
   ),
   'animation': (
     'duration': (
+      '75': $animation-duration-75,
       '125': $animation-duration-125,
       '150': $animation-duration-150,
       '625': $animation-duration-625,
@@ -4076,6 +4088,10 @@ $tokens: (
     ),
     'delay': (
       '300': $animation-delay-300
+    ),
+    'hover': (
+      'sm': $animation-hover-sm,
+      'lg': $animation-hover-lg
     )
   ),
   'opacity': (
@@ -4626,7 +4642,7 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (high-density) 1`] = `
   --selection-gap-internal-md: 0.125rem;
   --selection-gap-internal-sm: 0.125rem;
   --selection-adornment: 1.125rem; /** Width and height for a select component's adornment container */
-  --selection-adornment-next: 1rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items */
+  --selection-adornment-next: 1rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items */
   --selection-icon-external-xl: 1rem; /** Width and height for a selection component's icon */
   --selection-icon-external-lg: 1rem;
   --selection-icon-external-md: 1rem;
@@ -4873,6 +4889,7 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (high-density) 1`] = `
   --size-border-width-ui-sm: 1px; /** Default width for all UI elements with borders */
   --size-border-width-ui-md: 2px; /** Use on UI elements that benefit from a thicker border width */
   --size-border-width-focus: 2px; /** Use on the focus indicators of interactive components */
+  --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
   --animation-duration-625: 625ms;
@@ -4882,6 +4899,8 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (high-density) 1`] = `
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
   --animation-delay-300: 300ms;
+  --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
+  --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
   --opacity-highlight: 0.2; /** Use on highlighted text (e.g. search queries). Pair with accent/yellow200 color. */
   --opacity-disabled: 0.5; /** Use on disabled components. */
   --opacity-loading: 0.8; /** Use on components with a loading attribute. */
@@ -5406,7 +5425,7 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (low-density) 1`] = `
   --selection-gap-internal-md: 0.25rem;
   --selection-gap-internal-sm: 0.125rem;
   --selection-adornment: 1.25rem; /** Width and height for a select component's adornment container */
-  --selection-adornment-next: 1.25rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items */
+  --selection-adornment-next: 1.25rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items */
   --selection-icon-external-xl: 1.25rem; /** Width and height for a selection component's icon */
   --selection-icon-external-lg: 1.25rem;
   --selection-icon-external-md: 1rem;
@@ -5653,6 +5672,7 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (low-density) 1`] = `
   --size-border-width-ui-sm: 1px; /** Default width for all UI elements with borders */
   --size-border-width-ui-md: 2px; /** Use on UI elements that benefit from a thicker border width */
   --size-border-width-focus: 2px; /** Use on the focus indicators of interactive components */
+  --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
   --animation-duration-625: 625ms;
@@ -5662,6 +5682,8 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (low-density) 1`] = `
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
   --animation-delay-300: 300ms;
+  --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
+  --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
   --opacity-highlight: 0.2; /** Use on highlighted text (e.g. search queries). Pair with accent/yellow200 color. */
   --opacity-disabled: 0.5; /** Use on disabled components. */
   --opacity-loading: 0.8; /** Use on components with a loading attribute. */
@@ -6186,7 +6208,7 @@ exports[`Token Snapshots CSS tokens match snapshot (high-density) 1`] = `
   --selection-gap-internal-md: 0.125rem;
   --selection-gap-internal-sm: 0.125rem;
   --selection-adornment: 1.125rem; /** Width and height for a select component's adornment container */
-  --selection-adornment-next: 1rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items */
+  --selection-adornment-next: 1rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items */
   --selection-icon-external-xl: 1rem; /** Width and height for a selection component's icon */
   --selection-icon-external-lg: 1rem;
   --selection-icon-external-md: 1rem;
@@ -6433,6 +6455,7 @@ exports[`Token Snapshots CSS tokens match snapshot (high-density) 1`] = `
   --size-border-width-ui-sm: 1px; /** Default width for all UI elements with borders */
   --size-border-width-ui-md: 2px; /** Use on UI elements that benefit from a thicker border width */
   --size-border-width-focus: 2px; /** Use on the focus indicators of interactive components */
+  --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
   --animation-duration-625: 625ms;
@@ -6442,6 +6465,8 @@ exports[`Token Snapshots CSS tokens match snapshot (high-density) 1`] = `
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
   --animation-delay-300: 300ms;
+  --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
+  --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
   --opacity-highlight: 0.2; /** Use on highlighted text (e.g. search queries). Pair with accent/yellow200 color. */
   --opacity-disabled: 0.5; /** Use on disabled components. */
   --opacity-loading: 0.8; /** Use on components with a loading attribute. */
@@ -6966,7 +6991,7 @@ exports[`Token Snapshots CSS tokens match snapshot (low-density) 1`] = `
   --selection-gap-internal-md: 0.25rem;
   --selection-gap-internal-sm: 0.125rem;
   --selection-adornment: 1.25rem; /** Width and height for a select component's adornment container */
-  --selection-adornment-next: 1.25rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items */
+  --selection-adornment-next: 1.25rem; /** Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items */
   --selection-icon-external-xl: 1.25rem; /** Width and height for a selection component's icon */
   --selection-icon-external-lg: 1.25rem;
   --selection-icon-external-md: 1rem;
@@ -7213,6 +7238,7 @@ exports[`Token Snapshots CSS tokens match snapshot (low-density) 1`] = `
   --size-border-width-ui-sm: 1px; /** Default width for all UI elements with borders */
   --size-border-width-ui-md: 2px; /** Use on UI elements that benefit from a thicker border width */
   --size-border-width-focus: 2px; /** Use on the focus indicators of interactive components */
+  --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
   --animation-duration-625: 625ms;
@@ -7222,6 +7248,8 @@ exports[`Token Snapshots CSS tokens match snapshot (low-density) 1`] = `
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
   --animation-delay-300: 300ms;
+  --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
+  --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
   --opacity-highlight: 0.2; /** Use on highlighted text (e.g. search queries). Pair with accent/yellow200 color. */
   --opacity-disabled: 0.5; /** Use on disabled components. */
   --opacity-loading: 0.8; /** Use on components with a loading attribute. */
@@ -7314,12 +7342,17 @@ exports[`Token Snapshots high-density tokens.json matches snapshot 1`] = `
       "125": "125ms",
       "150": "150ms",
       "625": "625ms",
+      "75": "75ms",
       "750": "750ms",
     },
     "easing": {
       "easeInOutQuad": "cubic-bezier(0.45, 0, 0.55, 1)",
       "easeOutQuart": "cubic-bezier(0.25, 1, 0.5, 1)",
       "linear": "cubic-bezier(0, 0, 1, 1)",
+    },
+    "hover": {
+      "lg": "150ms",
+      "sm": "75ms",
     },
   },
   "color": {
@@ -8601,12 +8634,17 @@ exports[`Token Snapshots low-density tokens.json matches snapshot 1`] = `
       "125": "125ms",
       "150": "150ms",
       "625": "625ms",
+      "75": "75ms",
       "750": "750ms",
     },
     "easing": {
       "easeInOutQuad": "cubic-bezier(0.45, 0, 0.55, 1)",
       "easeOutQuart": "cubic-bezier(0.25, 1, 0.5, 1)",
       "linear": "cubic-bezier(0, 0, 1, 1)",
+    },
+    "hover": {
+      "lg": "150ms",
+      "sm": "75ms",
     },
   },
   "color": {
@@ -9861,6 +9899,13 @@ exports[`Token Snapshots primitive-tokens-metadata matches snapshot 1`] = `
   },
   {
     "group": "Animation",
+    "name": "animation.duration.75",
+    "sourceFile": "properties/animation.json",
+    "subgroup": "Duration",
+    "token": "75ms",
+  },
+  {
+    "group": "Animation",
     "name": "animation.duration.750",
     "sourceFile": "properties/animation.json",
     "subgroup": "Duration",
@@ -9889,6 +9934,22 @@ exports[`Token Snapshots primitive-tokens-metadata matches snapshot 1`] = `
     "sourceFile": "properties/animation.json",
     "subgroup": "Easing",
     "token": "cubic-bezier(0, 0, 1, 1)",
+  },
+  {
+    "comment": "Duration for a larger-sized component's hover state",
+    "group": "Animation",
+    "name": "animation.hover.lg",
+    "sourceFile": "properties/animation.json",
+    "subgroup": "Hover",
+    "token": "150ms",
+  },
+  {
+    "comment": "Duration for a smaller-sized component's hover state",
+    "group": "Animation",
+    "name": "animation.hover.sm",
+    "sourceFile": "properties/animation.json",
+    "subgroup": "Hover",
+    "token": "75ms",
   },
   {
     "colorValue": "rgba(16, 16, 20, 0.85)",
@@ -16443,7 +16504,7 @@ exports[`Token Snapshots semantic-tokens-metadata matches snapshot 1`] = `
     "subgroup": "Adornment",
   },
   {
-    "comment": "Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items",
+    "comment": "Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items",
     "group": "Selection",
     "groupDescription": "Intent-based tokens for components that surface choices to users",
     "highDensity": {

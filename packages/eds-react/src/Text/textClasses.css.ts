@@ -3,6 +3,7 @@ import {
   type TextColorType,
   type TextVariantType,
 } from "./Text.css";
+import { textVariantRamps } from "./variant-styles";
 
 export interface TextClasses {
   /**
@@ -27,22 +28,52 @@ export interface TextClasses {
   variant: Record<TextVariantType, string>;
   /** Foreground color classes, applied to the root element. */
   color: Record<TextColorType, string>;
+  /** Applied to the root element when `marginBlockEnd` is true. */
+  marginBlockEnd: string;
+  /** Applied to the root element when `noWrap` is true. */
+  noWrap: string;
+  /** Overflow-handling classes, applied to the root element. */
+  overflow: {
+    hidden: string;
+    ellipsis: string;
+  };
 }
 
-const { variant, color } = textRecipe.classNames.variants;
+const { color, marginBlockEnd, noWrap, overflow } =
+  textRecipe.classNames.variants;
 
 /**
  * Single class names for targeting `Text`'s type ramps from a consumer's own
  * stylesheets.
  *
- * Every value is exactly one class name, safe to use as a CSS selector. To
- * *apply* a complete EDS ramp to your own element — including after a
- * component's `size={false}` opt-out dropped its built-in typography — use
+ * Every value is exactly one class name that the shipped package renders, safe
+ * to use as a CSS selector. A single-class rule ties on specificity with the
+ * component's own rule, so source order would decide the winner — scope your
+ * selector (for example `.my-container .<ramp>`) to outrank it. To *apply* a
+ * complete EDS ramp to your own element — including after a component's
+ * `size={false}` opt-out dropped its built-in typography — use
  * `textConstruction.root({ variant })`, which also carries the composed base
  * (family, weight, antialiasing) these single names cannot.
+ *
+ * Resolve every value from the `@eds/react` you have installed. The names are
+ * generated at build time and carry a version-derived prefix, so a literal is
+ * build- and version-scoped and may not survive an upgrade. The key is the
+ * stable part: copying a resolved literal into a stylesheet, a test, or a
+ * snapshot is unsupported.
  */
 export const textClasses: TextClasses = {
   root: textRecipe.classNames.base,
-  variant,
+  variant: {
+    ...textVariantRamps,
+    // The empty ramp is a plain recipe style rather than a class reference, so
+    // the recipe's own name for it is real and rendered.
+    inherit: textRecipe.classNames.variants.variant.inherit,
+  },
   color,
+  marginBlockEnd: marginBlockEnd.true,
+  noWrap: noWrap.true,
+  overflow: {
+    hidden: overflow.hidden,
+    ellipsis: overflow.ellipsis,
+  },
 };

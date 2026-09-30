@@ -14,8 +14,8 @@ import { useControlled } from "../internal/useControlled";
 import { IconButton } from "../IconButton";
 import { useAnimateSelected } from "../internal/useAnimateSelected";
 import { type TabProps } from "../Tab";
-import type { Variants } from "../Tab/Tab.css";
-import * as styles from "./Tabs.css";
+import type { Variants } from "../Tab/tabConstruction";
+import { tabsOwnClasses } from "./tabsConstruction";
 import { useTabsScroll } from "./useTabsScroll";
 
 type Value = string | number;
@@ -182,13 +182,13 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 
   const indicator = (
     <div
-      className={cx(styles.underline)}
+      className={tabsOwnClasses.indicator}
       style={elementStyle}
       ref={animatedElementRef}
     />
   );
 
-  const dividerElement = divider && <div className={styles.divider} />;
+  const dividerElement = divider && <div className={tabsOwnClasses.divider} />;
 
   // Scroll button component
   // eslint-disable-next-line react/no-multi-comp, react/display-name
@@ -217,9 +217,9 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
           : "right";
 
       return (
-        <div className={styles.scrollButtonContainer({ dir, side })}>
+        <div className={tabsOwnClasses.scrollButtonContainer({ dir, side })}>
           <IconButton
-            className={styles.scrollButton}
+            className={tabsOwnClasses.scrollButton}
             size="sm"
             round
             icon={icon}
@@ -243,7 +243,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       {...rootProps}
       // @ts-ignore - mergeRefs type issue
       ref={rootProps.ref ? mergeRefs(wrapperRef, rootProps.ref) : wrapperRef}
-      className={cx(styles.tabListWrapper, rootProps.className)}
+      className={cx(tabsOwnClasses.wrapper, rootProps.className)}
     >
       {!disableScroll && (
         <>
@@ -266,7 +266,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         // @ts-ignore - HTML `dir` attribute is typed as `string` instead of `"ltr" | "rtl" | "auto"`.
         dir={dir} // For some reason Radix doesn't inherit correct `dir` from DirectionProvider, so we pass it explicitly here.
         {...rootProps}
-        className={cx(styles.root, className)}
+        className={cx(tabsOwnClasses.root, className)}
         ref={ref}
         asChild
       >
@@ -276,11 +276,11 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               <BaseTabs.List
                 asChild
                 className={cx(
-                  styles.tabList({
+                  tabsOwnClasses.tabList({
                     align: isOverflown ? "start" : align,
                     disableScroll,
                   }),
-                  styles.animated({ animating: isAnimating })
+                  tabsOwnClasses.animated({ animating: isAnimating })
                 )}
                 ref={mergeRefs(containerRef, listRef)}
               >
@@ -288,7 +288,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                   rowGap={tabRowGap[size]}
                   direction="row"
                   noWrap
-                  className={styles.columnGap({ size })}
+                  className={tabsOwnClasses.columnGap({ size })}
                 >
                   {tabs.map(({ component, disabled, value }) => (
                     <BaseTabs.Trigger
@@ -307,7 +307,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
           })}
           {tabs.map(tab => (
             <BaseTabs.Content
-              className={styles.content}
+              className={tabsOwnClasses.content}
               value={tab.value}
               key={tab.value}
             >
@@ -325,13 +325,13 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     tabList: (
       <Stack
         className={cx(
-          styles.root,
-          styles.tabList({
+          tabsOwnClasses.root,
+          tabsOwnClasses.tabList({
             align: isOverflown ? "start" : align,
             disableScroll,
           }),
-          styles.animated({ animating: isAnimating }),
-          styles.columnGap({ size })
+          tabsOwnClasses.animated({ animating: isAnimating }),
+          tabsOwnClasses.columnGap({ size })
         )}
         role="tablist"
         rowGap={tabRowGap[size]}

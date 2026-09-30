@@ -1,12 +1,14 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { DirectionProvider } from "@radix-ui/react-direction";
 import Text from "@eds/react/Text";
 import Tab from "@eds/react/Tab";
 import Tabs from "@eds/react/Tabs";
 import { commonTests } from "../../../../tests/common-test-utils";
-import { tabClasses } from "../Tab/Tab.css";
-import * as tabsCss from "./Tabs.css";
+import { tabClasses } from "../Tab/tabClasses.css";
+import { tabsClasses } from "./tabsClasses.css";
+import { tabsConstruction } from "./tabsConstruction";
 
 // Mock ResizeObserver for scroll-related code paths. Save the original so
 // this file-level mock is restored after the suite and cannot leak into
@@ -71,9 +73,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tablist = screen.getByRole("tablist");
-      expect(tablist).toHaveClass(
-        tabsCss.columnGap.classNames.variants.size[size]
-      );
+      expect(tablist).toHaveClass(tabsClasses.columnGap[size]);
     });
 
     it("defaults to size md when no size is provided", () => {
@@ -84,9 +84,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tablist = screen.getByRole("tablist");
-      expect(tablist).toHaveClass(
-        tabsCss.columnGap.classNames.variants.size.md
-      );
+      expect(tablist).toHaveClass(tabsClasses.columnGap.md);
     });
   });
 
@@ -101,9 +99,7 @@ describe("Tabs", () => {
           </Tabs>
         );
         const tablist = screen.getByRole("tablist");
-        expect(tablist).toHaveClass(
-          tabsCss.tabList.classNames.variants.align[align]
-        );
+        expect(tablist).toHaveClass(tabsClasses.align[align]);
       }
     );
 
@@ -115,9 +111,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tablist = screen.getByRole("tablist");
-      expect(tablist).toHaveClass(
-        tabsCss.tabList.classNames.variants.align.start
-      );
+      expect(tablist).toHaveClass(tabsClasses.align.start);
     });
   });
 
@@ -130,7 +124,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const dividerEl = container.querySelector(`.${tabsCss.divider}`);
+      const dividerEl = container.querySelector(`.${tabsClasses.divider}`);
       expect(dividerEl).toBeInTheDocument();
     });
 
@@ -142,7 +136,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const dividerEl = container.querySelector(`.${tabsCss.divider}`);
+      const dividerEl = container.querySelector(`.${tabsClasses.divider}`);
       expect(dividerEl).not.toBeInTheDocument();
     });
   });
@@ -193,13 +187,9 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
-      expect(tabs[1]).toHaveClass(tabClasses.classNames.variants.selected.true);
-      expect(tabs[2]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[0]).not.toHaveClass(tabClasses.selected);
+      expect(tabs[1]).toHaveClass(tabClasses.selected);
+      expect(tabs[2]).not.toHaveClass(tabClasses.selected);
     });
 
     it("selects the first tab by default when no defaultValue or value is provided", () => {
@@ -210,10 +200,8 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).toHaveClass(tabClasses.classNames.variants.selected.true);
-      expect(tabs[1]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[0]).toHaveClass(tabClasses.selected);
+      expect(tabs[1]).not.toHaveClass(tabClasses.selected);
     });
 
     it("changes selected tab on click in uncontrolled mode", async () => {
@@ -224,12 +212,10 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).toHaveClass(tabClasses.classNames.variants.selected.true);
+      expect(tabs[0]).toHaveClass(tabClasses.selected);
       await userEvent.click(tabs[1]);
-      expect(tabs[1]).toHaveClass(tabClasses.classNames.variants.selected.true);
-      expect(tabs[0]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[1]).toHaveClass(tabClasses.selected);
+      expect(tabs[0]).not.toHaveClass(tabClasses.selected);
     });
   });
 
@@ -244,15 +230,11 @@ describe("Tabs", () => {
       );
       expect(screen.getByRole("tablist")).toBeInTheDocument();
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[0]).not.toHaveClass(tabClasses.selected);
       expect(tabs[0]).toHaveAttribute("aria-selected", "false");
-      expect(tabs[1]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[1]).not.toHaveClass(tabClasses.selected);
       expect(tabs[1]).toHaveAttribute("aria-selected", "false");
-      expect(tabs[2]).toHaveClass(tabClasses.classNames.variants.selected.true);
+      expect(tabs[2]).toHaveClass(tabClasses.selected);
       expect(tabs[2]).toHaveAttribute("aria-selected", "true");
     });
 
@@ -265,15 +247,11 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[0]).not.toHaveClass(tabClasses.selected);
       expect(tabs[0]).toHaveAttribute("aria-selected", "false");
-      expect(tabs[1]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[1]).not.toHaveClass(tabClasses.selected);
       expect(tabs[1]).toHaveAttribute("aria-selected", "false");
-      expect(tabs[2]).toHaveClass(tabClasses.classNames.variants.selected.true);
+      expect(tabs[2]).toHaveClass(tabClasses.selected);
       expect(tabs[2]).toHaveAttribute("aria-selected", "true");
     });
 
@@ -286,15 +264,11 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[0]).not.toHaveClass(tabClasses.selected);
       expect(tabs[0]).toHaveAttribute("aria-selected", "false");
-      expect(tabs[1]).toHaveClass(tabClasses.classNames.variants.selected.true);
+      expect(tabs[1]).toHaveClass(tabClasses.selected);
       expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[2]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[2]).not.toHaveClass(tabClasses.selected);
       expect(tabs[2]).toHaveAttribute("aria-selected", "false");
     });
 
@@ -307,15 +281,11 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[0]).not.toHaveClass(tabClasses.selected);
       expect(tabs[0]).toHaveAttribute("aria-selected", "false");
-      expect(tabs[1]).toHaveClass(tabClasses.classNames.variants.selected.true);
+      expect(tabs[1]).toHaveClass(tabClasses.selected);
       expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[2]).not.toHaveClass(
-        tabClasses.classNames.variants.selected.true
-      );
+      expect(tabs[2]).not.toHaveClass(tabClasses.selected);
       expect(tabs[2]).toHaveAttribute("aria-selected", "false");
     });
 
@@ -385,9 +355,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tablist = screen.getByRole("tablist");
-      expect(tablist).toHaveClass(
-        tabsCss.tabList.classNames.variants.disableScroll.true
-      );
+      expect(tablist).toHaveClass(tabsClasses.disableScroll.true);
     });
 
     it("applies non-disableScroll variant class by default", () => {
@@ -398,9 +366,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tablist = screen.getByRole("tablist");
-      expect(tablist).toHaveClass(
-        tabsCss.tabList.classNames.variants.disableScroll.false
-      );
+      expect(tablist).toHaveClass(tabsClasses.disableScroll.false);
     });
   });
 
@@ -459,7 +425,7 @@ describe("Tabs", () => {
       );
       // In no-content mode, aria-label is spread onto the outer wrapper via rootProps
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const wrapper = container.querySelector(`.${tabsCss.tabListWrapper}`);
+      const wrapper = container.querySelector(`.${tabsClasses.wrapper}`);
       expect(wrapper).toHaveAttribute("aria-label", "Navigation tabs");
     });
 
@@ -472,7 +438,7 @@ describe("Tabs", () => {
       );
       // In content mode, aria-label is spread onto BaseTabs.Root via rootProps
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const root = container.querySelector(`.${tabsCss.root}`);
+      const root = container.querySelector(`.${tabsClasses.root}`);
       expect(root).toHaveAttribute("aria-label", "Content tabs");
     });
   });
@@ -486,7 +452,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const dividerEl = container.querySelector(`.${tabsCss.divider}`);
+      const dividerEl = container.querySelector(`.${tabsClasses.divider}`);
       expect(dividerEl).toBeInTheDocument();
     });
   });
@@ -499,9 +465,7 @@ describe("Tabs", () => {
           <Tab label="Profile" content={<div>Profile content</div>} />
         </Tabs>
       );
-      expect(screen.getByRole("tablist")).toHaveClass(
-        tabsCss.tabList.classNames.variants.align.center
-      );
+      expect(screen.getByRole("tablist")).toHaveClass(tabsClasses.align.center);
     });
   });
 
@@ -516,7 +480,7 @@ describe("Tabs", () => {
           </Tabs>
         );
         expect(screen.getByRole("tablist")).toHaveClass(
-          tabsCss.columnGap.classNames.variants.size[size]
+          tabsClasses.columnGap[size]
         );
       }
     );
@@ -560,7 +524,9 @@ describe("Tabs", () => {
 
       // Scroll buttons have aria-hidden, use container query
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const scrollBtns = container.querySelectorAll(`.${tabsCss.scrollButton}`);
+      const scrollBtns = container.querySelectorAll(
+        `.${tabsClasses.scrollButton}`
+      );
       expect(scrollBtns.length).toBe(1);
     });
 
@@ -577,7 +543,9 @@ describe("Tabs", () => {
       );
 
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const scrollBtns = container.querySelectorAll(`.${tabsCss.scrollButton}`);
+      const scrollBtns = container.querySelectorAll(
+        `.${tabsClasses.scrollButton}`
+      );
       expect(scrollBtns.length).toBe(2);
     });
 
@@ -593,7 +561,7 @@ describe("Tabs", () => {
       );
 
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const scrollBtn = container.querySelector(`.${tabsCss.scrollButton}`);
+      const scrollBtn = container.querySelector(`.${tabsClasses.scrollButton}`);
       await userEvent.click(scrollBtn!);
       expect(mockScrollReturn.handleScroll).toHaveBeenCalledWith("end");
     });
@@ -611,7 +579,7 @@ describe("Tabs", () => {
       );
 
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const scrollBtn = container.querySelector(`.${tabsCss.scrollButton}`);
+      const scrollBtn = container.querySelector(`.${tabsClasses.scrollButton}`);
       await userEvent.click(scrollBtn!);
       expect(mockScrollReturn.handleScroll).toHaveBeenCalledWith("start");
     });
@@ -626,9 +594,7 @@ describe("Tabs", () => {
 
       const tablist = screen.getByRole("tablist");
       // When not overflown, uses the align prop (center)
-      expect(tablist).toHaveClass(
-        tabsCss.tabList.classNames.variants.align.center
-      );
+      expect(tablist).toHaveClass(tabsClasses.align.center);
     });
 
     it("overrides alignment to start when overflown", () => {
@@ -643,9 +609,7 @@ describe("Tabs", () => {
 
       const tablist = screen.getByRole("tablist");
       // When overflown, alignment is forced to "start"
-      expect(tablist).toHaveClass(
-        tabsCss.tabList.classNames.variants.align.start
-      );
+      expect(tablist).toHaveClass(tabsClasses.align.start);
     });
 
     it("renders without scroll buttons in content mode when disableScroll is true", () => {
@@ -678,7 +642,9 @@ describe("Tabs", () => {
       );
 
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const scrollBtns = container.querySelectorAll(`.${tabsCss.scrollButton}`);
+      const scrollBtns = container.querySelectorAll(
+        `.${tabsClasses.scrollButton}`
+      );
       expect(scrollBtns.length).toBe(2);
     });
 
@@ -693,9 +659,7 @@ describe("Tabs", () => {
       );
 
       const tablist = screen.getByRole("tablist");
-      expect(tablist).toHaveClass(
-        tabsCss.tabList.classNames.variants.align.start
-      );
+      expect(tablist).toHaveClass(tabsClasses.align.start);
     });
   });
 
@@ -708,7 +672,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       expect(screen.getByRole("tablist")).toHaveClass(
-        tabsCss.tabList.classNames.variants.disableScroll.true
+        tabsClasses.disableScroll.true
       );
     });
   });
@@ -724,7 +688,7 @@ describe("Tabs", () => {
       );
       // First tab should be selected by default (index 0)
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).toHaveClass(tabClasses.classNames.variants.selected.true);
+      expect(tabs[0]).toHaveClass(tabClasses.selected);
     });
 
     it("handles Tab with value=0 and content mode", () => {
@@ -745,7 +709,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).toHaveClass(tabClasses.classNames.variants.selected.true);
+      expect(tabs[0]).toHaveClass(tabClasses.selected);
     });
   });
 
@@ -789,8 +753,184 @@ describe("Tabs", () => {
         </Tabs>
       );
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const dividerEl = container.querySelector(`.${tabsCss.divider}`);
+      const dividerEl = container.querySelector(`.${tabsClasses.divider}`);
       expect(dividerEl).toBeInTheDocument();
     });
+  });
+});
+
+describe("tabsConstruction conformance", () => {
+  const sizes = ["lg", "md", "sm"] as const;
+  const aligns = ["start", "center", "end"] as const;
+
+  it.each(sizes)("matches the rendered list for size=%s", size => {
+    render(
+      <Tabs size={size}>
+        <Tab label="Home" />
+        <Tab label="Profile" />
+      </Tabs>
+    );
+    expect(screen.getByRole("tablist")).toHaveAttribute(
+      "class",
+      tabsConstruction.list({ size })
+    );
+  });
+
+  it.each(aligns)("matches the rendered list for align=%s", align => {
+    render(
+      <Tabs align={align}>
+        <Tab label="Home" />
+        <Tab label="Profile" />
+      </Tabs>
+    );
+    expect(screen.getByRole("tablist")).toHaveAttribute(
+      "class",
+      tabsConstruction.list({ align })
+    );
+  });
+
+  it("matches the rendered list when disableScroll is true", () => {
+    render(
+      <Tabs disableScroll>
+        <Tab label="Home" />
+        <Tab label="Profile" />
+      </Tabs>
+    );
+    expect(screen.getByRole("tablist")).toHaveAttribute(
+      "class",
+      tabsConstruction.list({ disableScroll: true })
+    );
+  });
+
+  it("matches the rendered list in content mode, without root", () => {
+    render(
+      <Tabs>
+        <Tab label="Home" content={<div>Home</div>} />
+        <Tab label="Profile" content={<div>Profile</div>} />
+      </Tabs>
+    );
+    expect(screen.getByRole("tablist")).toHaveAttribute(
+      "class",
+      tabsConstruction.list({ standalone: false })
+    );
+  });
+
+  it("matches the rendered wrapper in no-content mode", () => {
+    const { container } = render(
+      <Tabs>
+        <Tab label="Home" />
+        <Tab label="Profile" />
+      </Tabs>
+    );
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    const wrapper = container.querySelector(`.${tabsClasses.wrapper}`);
+    expect(wrapper).toHaveAttribute("class", tabsConstruction.wrapper);
+  });
+
+  it("matches the rendered outerContainer in content mode", () => {
+    const { container } = render(
+      <Tabs>
+        <Tab label="Home" content={<div>Home</div>} />
+        <Tab label="Profile" content={<div>Profile</div>} />
+      </Tabs>
+    );
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    const outerContainer = container.querySelector(`.${tabsClasses.root}`);
+    expect(outerContainer).toHaveAttribute(
+      "class",
+      tabsConstruction.outerContainer()
+    );
+  });
+
+  it("matches the rendered outerContainer when gap is 0", () => {
+    const { container } = render(
+      <Tabs gap={0}>
+        <Tab label="Home" content={<div>Home</div>} />
+        <Tab label="Profile" content={<div>Profile</div>} />
+      </Tabs>
+    );
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    const outerContainer = container.querySelector(`.${tabsClasses.root}`);
+    expect(outerContainer).toHaveAttribute(
+      "class",
+      tabsConstruction.outerContainer({ gap: false })
+    );
+  });
+
+  it("matches the rendered divider", () => {
+    const { container } = render(
+      <Tabs divider>
+        <Tab label="Home" />
+        <Tab label="Profile" />
+      </Tabs>
+    );
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    const dividerEl = container.querySelector(`.${tabsClasses.divider}`);
+    expect(dividerEl).toHaveAttribute("class", tabsConstruction.divider);
+  });
+
+  it("matches the rendered tabpanel", () => {
+    render(
+      <Tabs>
+        <Tab label="Home" content={<div>Home content</div>} />
+        <Tab label="Profile" content={<div>Profile content</div>} />
+      </Tabs>
+    );
+    expect(screen.getByRole("tabpanel")).toHaveAttribute(
+      "class",
+      tabsConstruction.content
+    );
+  });
+
+  it("matches the rendered scroll button", () => {
+    mockScrollReturn.isOverflown = true;
+    mockScrollReturn.canScrollEnd = true;
+    const { container } = render(
+      <Tabs>
+        <Tab label="Tab 1" />
+        <Tab label="Tab 2" />
+      </Tabs>
+    );
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    const scrollBtn = container.querySelector(`.${tabsClasses.scrollButton}`);
+    expect(scrollBtn).toHaveAttribute("class", tabsConstruction.scrollButton);
+  });
+
+  describe("scrollButtonContainer", () => {
+    // `dir` is shared by both scroll buttons; `side` is derived from `dir`
+    // and which end each button scrolls toward. Rendering both buttons at
+    // once, for each `dir`, exercises all 4 `dir`×`side` compound variants.
+    // Buttons render start-then-end in DOM order, matching `position` below.
+    const cases = [
+      { dir: "ltr" as const, position: 0, side: "left" as const },
+      { dir: "ltr" as const, position: 1, side: "right" as const },
+      { dir: "rtl" as const, position: 0, side: "right" as const },
+      { dir: "rtl" as const, position: 1, side: "left" as const },
+    ];
+
+    it.each(cases)(
+      "matches the rendered container for dir=$dir side=$side",
+      ({ dir, position, side }) => {
+        mockScrollReturn.isOverflown = true;
+        mockScrollReturn.canScrollStart = true;
+        mockScrollReturn.canScrollEnd = true;
+        const { container } = render(
+          <DirectionProvider dir={dir}>
+            <Tabs>
+              <Tab label="Tab 1" />
+              <Tab label="Tab 2" />
+            </Tabs>
+          </DirectionProvider>
+        );
+        // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+        const containers = container.querySelectorAll(
+          `.${tabsClasses.scrollButtonContainer.dir[dir]}`
+        );
+        expect(containers[position]).toHaveAttribute(
+          "class",
+          tabsConstruction.scrollButtonContainer({ dir, side })
+        );
+      }
+    );
   });
 });

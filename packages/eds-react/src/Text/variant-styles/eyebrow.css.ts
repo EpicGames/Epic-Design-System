@@ -13,17 +13,17 @@ const baseEyebrow = style([
   },
 ]);
 
-export const eyebrowLG = style([
-  baseEyebrow,
-  { fontSize: themeVars.size.font[14] },
-]);
+const eyebrowLGRamp = style({ fontSize: themeVars.size.font[14] });
+const eyebrowMDRamp = style({ fontSize: themeVars.size.font[12] });
+const eyebrowSMRamp = style({ fontSize: themeVars.size.font[10] });
 
-export const eyebrowMD = style([
-  baseEyebrow,
-  { fontSize: themeVars.size.font[12] },
-]);
+export const eyebrowLG = style([baseEyebrow, eyebrowLGRamp]);
+export const eyebrowMD = style([baseEyebrow, eyebrowMDRamp]);
+export const eyebrowSM = style([baseEyebrow, eyebrowSMRamp]);
 
-export const eyebrowSM = style([
-  baseEyebrow,
-  { fontSize: themeVars.size.font[10] },
-]);
+/** See `headingRamps` — the selector-safe single class per eyebrow ramp. */
+export const eyebrowRamps = {
+  eyebrowLG: eyebrowLGRamp,
+  eyebrowMD: eyebrowMDRamp,
+  eyebrowSM: eyebrowSMRamp,
+};

@@ -10,8 +10,7 @@ import {
   UiXIconXS,
   UiXIcon2XS,
 } from "../internal/XIcon";
-import * as styles from "./XButton.css";
-import type { Variants } from "./XButton.css";
+import { xButtonOwnClasses, type Variants } from "./xButtonConstruction";
 
 const defaultElement = "button";
 type DefaultElement = typeof defaultElement;
@@ -62,12 +61,7 @@ export const XButton: <C extends React.ElementType = DefaultElement>(
       formNoValidate={as !== "button" ? undefined : true}
       className={cx(
         className,
-        styles.root({
-          size: sizeVariant,
-          inverse,
-          variant,
-          noDisabledOpacity,
-        })
+        xButtonOwnClasses.root({ size, inverse, variant, noDisabledOpacity })
       )}
       {...rootProps}
       {...getDisabledClickHandlers(disabled)}
@@ -81,10 +75,10 @@ export const XButton: <C extends React.ElementType = DefaultElement>(
 });
 
 const icons = {
-  xl: <UiXIconXL className={styles.icon} />,
-  lg: <UiXIconLG className={styles.icon} />,
-  md: <UiXIconMD className={styles.icon} />,
-  sm: <UiXIconSM className={styles.icon} />,
-  xs: <UiXIconXS className={styles.icon} />,
-  xxs: <UiXIcon2XS className={styles.icon} />,
+  xl: <UiXIconXL className={xButtonOwnClasses.icon} />,
+  lg: <UiXIconLG className={xButtonOwnClasses.icon} />,
+  md: <UiXIconMD className={xButtonOwnClasses.icon} />,
+  sm: <UiXIconSM className={xButtonOwnClasses.icon} />,
+  xs: <UiXIconXS className={xButtonOwnClasses.icon} />,
+  xxs: <UiXIcon2XS className={xButtonOwnClasses.icon} />,
 };

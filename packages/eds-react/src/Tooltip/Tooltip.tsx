@@ -6,7 +6,7 @@ import * as BaseTooltip from "@radix-ui/react-tooltip";
 import { useThemeClass } from "../EDSProvider";
 import type { Props } from "../internal/htmlProps";
 import { dimension_px_4, dimension_px_6 } from "../internal/tokenValues.css";
-import * as styles from "./Tooltip.css";
+import { tooltipOwnClasses } from "./tooltipConstruction";
 
 export type TooltipProps = Props<
   "div",
@@ -84,7 +84,7 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
             <BaseTooltip.Content
               {...props}
               data-prevent-modal-close={true}
-              className={cx(styles.content, themeClass, className)}
+              className={cx(tooltipOwnClasses.content, themeClass, className)}
               side={side}
               ref={ref}
               align={align}
@@ -92,7 +92,7 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
               arrowPadding={parseInt(dimension_px_6)} // Should be rem but Radix only supports pixels for arrowPadding.
             >
               {label}
-              <BaseTooltip.Arrow className={styles.arrow} />
+              <BaseTooltip.Arrow className={tooltipOwnClasses.arrow} />
             </BaseTooltip.Content>
           </BaseTooltip.Portal>
         </BaseTooltip.Root>

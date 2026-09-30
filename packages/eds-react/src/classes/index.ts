@@ -37,7 +37,27 @@
  * Theme and density are **not** covered: they come from `EDSProvider`, which has
  * no class-based equivalent yet.
  */
+export * from "./Accordion";
+export * from "./AccordionGroup";
+export * from "./AlertInline";
 export * from "./Button";
-export * from "./Text";
+export * from "./Checkbox";
+export * from "./Counter";
+export * from "./Divider";
+export * from "./Icon";
+export * from "./IconButton";
+export * from "./Link";
+export * from "./ProgressIndicator";
+export * from "./Radio";
+export * from "./RadioGroup";
+export * from "./SearchInput";
+export * from "./Stack";
 export * from "./Switch";
+export * from "./Tab";
+export * from "./Tabs";
+export * from "./Tag";
+export * from "./Text";
 export * from "./TextField";
+export * from "./Tooltip";
+export * from "./VisuallyHidden";
+export * from "./XButton";

@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import ProgressIndicator from "@eds/react/ProgressIndicator";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { progressIndicatorConstruction } from "./progressIndicatorConstruction";
 
 commonTests(<ProgressIndicator label="Label" />);
 
@@ -171,4 +172,142 @@ describe("ProgressIndicator", () => {
       ).toBeTruthy();
     });
   });
+
+  describe("indeterminate aria attributes", () => {
+    it("omits aria-valuemin, aria-valuemax, and aria-valuenow together", () => {
+      render(<ProgressIndicator label="Loading" />);
+      const progressbar = screen.getByRole("progressbar");
+      expect(progressbar).not.toHaveAttribute("aria-valuemin");
+      expect(progressbar).not.toHaveAttribute("aria-valuemax");
+      expect(progressbar).not.toHaveAttribute("aria-valuenow");
+    });
+  });
+});
+
+describe("progressIndicatorConstruction conformance", () => {
+  const variants = ["linear", "circular"] as const;
+
+  /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+  it.each(variants)("matches the rendered root for variant=%s", variant => {
+    const { container } = render(
+      <ProgressIndicator label="Loading" value={50} variant={variant} />
+    );
+    expect(container.firstElementChild).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.root({ variant })
+    );
+  });
+
+  it("matches the rendered label and valueLabel", () => {
+    render(<ProgressIndicator label="Loading" value={50} />);
+    const label = screen.getByText("Loading").parentElement;
+    expect(label).toHaveAttribute("class", progressIndicatorConstruction.label);
+    expect(screen.getByText("50%")).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.valueLabel()
+    );
+  });
+
+  it("matches the rendered valueLabel in the error state", () => {
+    render(
+      <ProgressIndicator label="Loading" value={50} error="Upload failed" />
+    );
+    expect(screen.getByText("50%")).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.valueLabel({ error: true })
+    );
+  });
+
+  it("matches the rendered helperText, helperTextContainer, and helperTextLabel", () => {
+    render(
+      <ProgressIndicator label="Loading" value={50} error="Upload failed" />
+    );
+    const helperTextLabel = screen.getByText("Upload failed");
+    expect(helperTextLabel).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.helperTextLabel
+    );
+    const helperTextContainer = helperTextLabel.parentElement;
+    expect(helperTextContainer).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.helperTextContainer
+    );
+    expect(helperTextContainer?.parentElement).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.helperText
+    );
+  });
+
+  it("matches the rendered helperTextErrorIcon", () => {
+    const { container } = render(
+      <ProgressIndicator label="Loading" value={50} error="Upload failed" />
+    );
+    const icon = container.querySelector("[data-eds-icon]");
+    expect(icon).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.helperTextErrorIcon
+    );
+  });
+
+  it("matches the rendered circularRoot, circularTrack, and circularProgress", () => {
+    render(<ProgressIndicator label="Loading" value={50} variant="circular" />);
+    const circularRoot = screen.getByRole("progressbar");
+    expect(circularRoot).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.circularRoot
+    );
+    const [track, progress] = circularRoot.children;
+    expect(track).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.circularTrack
+    );
+    expect(progress).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.circularProgress()
+    );
+  });
+
+  it("matches the rendered circularProgress while indeterminate", () => {
+    render(<ProgressIndicator label="Loading" variant="circular" />);
+    const [, progress] = screen.getByRole("progressbar").children;
+    expect(progress).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.circularProgress({ indeterminate: true })
+    );
+  });
+
+  it("matches the rendered linearTrack and linearProgress", () => {
+    render(<ProgressIndicator label="Loading" value={50} />);
+    const linearTrack = screen.getByRole("progressbar");
+    expect(linearTrack).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.linearTrack
+    );
+    expect(linearTrack.firstElementChild).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.linearProgress()
+    );
+  });
+
+  it("matches the rendered linearProgress in the error state", () => {
+    render(
+      <ProgressIndicator label="Loading" value={50} error="Upload failed" />
+    );
+    expect(screen.getByRole("progressbar").firstElementChild).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.linearProgress({ error: true })
+    );
+  });
+
+  it("matches the rendered linearProgress while indeterminate", () => {
+    render(<ProgressIndicator label="Loading" />);
+    expect(screen.getByRole("progressbar").firstElementChild).toHaveAttribute(
+      "class",
+      progressIndicatorConstruction.linearProgress({ indeterminate: true })
+    );
+  });
+  /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+
+  // None of `root`, `valueLabel`, or the linear `progress` recipe declare
+  // compound variants, so there is no compound-variant case to cover here.
 });

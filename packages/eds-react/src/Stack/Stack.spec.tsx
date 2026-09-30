@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import Stack from "@eds/react/Stack";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { stackConstruction } from "./stackConstruction";
 
 const children = <p>First paragraph</p>;
 
@@ -87,5 +88,80 @@ describe("gap variants", () => {
     const defaultRoot = defaultContainer.firstChild as HTMLElement;
     expect(gap0Root).toBeInTheDocument();
     expect(gap0Root.className).not.toBe(defaultRoot.className);
+  });
+});
+
+describe("stackConstruction conformance", () => {
+  it("matches the rendered root for the default props", () => {
+    const { container } = render(<Stack>{children}</Stack>);
+    // eslint-disable-next-line testing-library/no-node-access
+    const stackEl = container.firstChild as HTMLElement;
+    expect(stackEl).toHaveAttribute("class", stackConstruction.root());
+  });
+
+  it("matches the rendered root for direction, align, justify, and noWrap", () => {
+    const { container } = render(
+      <Stack direction="row" align="center" justify="space-between" noWrap>
+        {children}
+      </Stack>
+    );
+    // eslint-disable-next-line testing-library/no-node-access
+    const stackEl = container.firstChild as HTMLElement;
+    expect(stackEl).toHaveAttribute(
+      "class",
+      stackConstruction.root({
+        direction: "row",
+        align: "center",
+        justify: "space-between",
+        noWrap: true,
+      })
+    );
+  });
+
+  it("matches the rendered root for rowGap and columnGap", () => {
+    const { container } = render(
+      <Stack rowGap={8} columnGap={8}>
+        {children}
+      </Stack>
+    );
+    // eslint-disable-next-line testing-library/no-node-access
+    const stackEl = container.firstChild as HTMLElement;
+    expect(stackEl).toHaveAttribute(
+      "class",
+      stackConstruction.root({ rowGap: true, columnGap: true })
+    );
+  });
+
+  it("matches the rendered root for gap={0}", () => {
+    const { container } = render(<Stack gap={0}>{children}</Stack>);
+    // eslint-disable-next-line testing-library/no-node-access
+    const stackEl = container.firstChild as HTMLElement;
+    expect(stackEl).toHaveAttribute(
+      "class",
+      stackConstruction.root({ gap: false })
+    );
+  });
+
+  it("sets the gap variable the root reads by default", () => {
+    const { container } = render(<Stack>{children}</Stack>);
+    // eslint-disable-next-line testing-library/no-node-access
+    const stackEl = container.firstChild as HTMLElement;
+    // `vars.gap` is a `var(--name)` reference; the inline style sets `--name`.
+    const customProperty = /^var\((--[^)]+)\)$/.exec(
+      stackConstruction.vars.gap
+    )?.[1];
+    expect(customProperty).toBeDefined();
+    expect(stackEl.style.getPropertyValue(customProperty!)).not.toBe("");
+  });
+
+  it("does not set the gap variable when gap={0}", () => {
+    const { container } = render(<Stack gap={0}>{children}</Stack>);
+    // eslint-disable-next-line testing-library/no-node-access
+    const stackEl = container.firstChild as HTMLElement;
+    const customProperty = /^var\((--[^)]+)\)$/.exec(
+      stackConstruction.vars.gap
+    )?.[1];
+    expect(customProperty).toBeDefined();
+    expect(stackEl.style.getPropertyValue(customProperty!)).toBe("");
   });
 });

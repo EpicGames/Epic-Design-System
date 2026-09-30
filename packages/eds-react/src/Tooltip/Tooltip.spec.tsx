@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Tooltip from "@eds/react/Tooltip";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { tooltipConstruction } from "./tooltipConstruction";
 
 commonTests(
   <Tooltip delayDuration={0} skipDelayDuration={0} label="Label">
@@ -125,4 +126,23 @@ it("Should not call onOpenChange if disabled prop value is true", async () => {
   );
   await userEvent.hover(screen.getByRole("button"));
   expect(onOpenChange).not.toHaveBeenCalled();
+});
+
+describe("tooltipConstruction conformance", () => {
+  it("matches the rendered content and arrow", async () => {
+    render(
+      <Tooltip delayDuration={0} skipDelayDuration={0} label="Label">
+        <button type="button">Trigger</button>
+      </Tooltip>
+    );
+    await userEvent.hover(screen.getByRole("button"));
+
+    const content = screen.getByRole("tooltip");
+    expect(content).toHaveAttribute("class", tooltipConstruction.content);
+
+    /* eslint-disable testing-library/no-node-access */
+    const arrow = content.querySelector("svg");
+    expect(arrow).toHaveAttribute("class", tooltipConstruction.arrow);
+    /* eslint-enable testing-library/no-node-access */
+  });
 });

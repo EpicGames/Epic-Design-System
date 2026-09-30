@@ -7,8 +7,10 @@ import type { Props } from "../internal/htmlProps";
 import { useControlled } from "../internal/useControlled";
 import { XButton, type XButtonProps } from "../XButton";
 import { useLocalization } from "../internal/useLocalization";
-import * as styles from "./SearchInput.css";
-import type { Variants } from "./SearchInput.css";
+import {
+  searchInputOwnClasses,
+  type Variants,
+} from "./searchInputConstruction";
 
 type DefaultElement = "div";
 
@@ -101,11 +103,11 @@ export const SearchInput = React.forwardRef<HTMLDivElement, SearchInputProps>(
       <div
         {...rootProps}
         ref={ref}
-        className={cx(styles.searchInput({ size, variant }), className)}
+        className={cx(searchInputOwnClasses.root({ size, variant }), className)}
       >
         <input
           {...inputProps}
-          className={cx(styles.input, inputProps?.className)}
+          className={cx(searchInputOwnClasses.input, inputProps?.className)}
           disabled={disabled}
           required={required}
           name={name}
@@ -117,11 +119,11 @@ export const SearchInput = React.forwardRef<HTMLDivElement, SearchInputProps>(
           }
           {...getDisabledClickHandlers<HTMLInputElement>(disabled)}
         />
-        <SearchIcon className={styles.searchIcon} />
+        <SearchIcon className={searchInputOwnClasses.searchIcon} />
         {value && (
           <XButton
             {...clearButtonProps}
-            className={styles.clearButton}
+            className={searchInputOwnClasses.clearButton}
             disabled={disabled}
             variant="solid"
             size="xs"

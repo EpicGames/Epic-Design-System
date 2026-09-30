@@ -3,7 +3,7 @@
 import * as RadixCheckbox from "@radix-ui/react-checkbox";
 import React from "react";
 import { useControlled } from "@eds/react/internal/useControlled";
-import * as styles from "./1-Checkbox.css";
+import { baseCheckboxConstruction } from "./baseCheckboxConstruction";
 
 type CheckboxOwnProps = Pick<
   RadixCheckbox.CheckboxProps,
@@ -50,7 +50,9 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
         ref={ref}
         onCheckedChange={onChange}
       >
-        <RadixCheckbox.Indicator className={styles.iconWrapper}>
+        <RadixCheckbox.Indicator
+          className={baseCheckboxConstruction.iconWrapper}
+        >
           {checked === "indeterminate"
             ? minusIcon
             : checked === true

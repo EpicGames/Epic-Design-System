@@ -2,6 +2,9 @@
   "animation": {
     "duration": {
       "$type": "duration",
+      "75": {
+        "$value": "75ms"
+      },
       "125": {
         "$value": "125ms"
       },
@@ -37,6 +40,17 @@
       "$type": "duration",
       "300": {
         "$value": "300ms"
+      }
+    },
+    "hover": {
+      "$type": "duration",
+      "sm": {
+        "$value": "{animation.duration.75}",
+        "comment": "Duration for a smaller-sized component's hover state"
+      },
+      "lg": {
+        "$value": "{animation.duration.150}",
+        "comment": "Duration for a larger-sized component's hover state"
       }
     }
   }

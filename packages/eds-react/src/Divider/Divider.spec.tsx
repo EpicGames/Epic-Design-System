@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import React from "react";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { Divider } from "./Divider";
+import { dividerConstruction } from "./dividerConstruction";
 
 commonTests(<Divider />);
 
@@ -31,4 +32,27 @@ it("omits aria-orientation on a decorative vertical divider", () => {
 it("can render as a horizontal divider", () => {
   render(<Divider data-testid="foo" />);
   expect(screen.getByTestId("foo")).toHaveAttribute("role", "separator");
+});
+
+describe("dividerConstruction conformance", () => {
+  const variants = ["lowEmphasis", "highEmphasis"] as const;
+
+  it.each(variants)("matches the rendered root for variant=%s", variant => {
+    render(<Divider variant={variant} data-testid="divider" />);
+    expect(screen.getByTestId("divider")).toHaveAttribute(
+      "class",
+      dividerConstruction.root({ vertical: false, variant })
+    );
+  });
+
+  it.each(variants)(
+    "matches the rendered root for vertical divider, variant=%s",
+    variant => {
+      render(<Divider vertical variant={variant} data-testid="divider" />);
+      expect(screen.getByTestId("divider")).toHaveAttribute(
+        "class",
+        dividerConstruction.root({ vertical: true, variant })
+      );
+    }
+  );
 });

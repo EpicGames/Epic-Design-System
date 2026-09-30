@@ -1,6 +1,6 @@
 {
   "name": "@epic-tokens/eds",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "main": "dist/low-density/tokens.js",
   "types": "dist/low-density/tokens.d.ts",
   "exports": {
@@ -39,15 +39,6 @@
       ],
       "high-density/tokens": [
         "dist/high-density/tokens.d.ts"
-      ],
-      "next/tokens": [
-        "dist/next/tokens.d.ts"
-      ],
-      "next-low-density/tokens": [
-        "dist/next-low-density/tokens.d.ts"
-      ],
-      "next-high-density/tokens": [
-        "dist/next-high-density/tokens.d.ts"
       ]
     }
   },
@@ -66,14 +57,16 @@
     "build:ci": "pnpm build",
     "build:metadata": "node ./scripts/generate-primitive-metadata.js && node ./scripts/generate-semantic-metadata.js",
     "pretest": "pnpm build",
-    "test": "jest --runInBand --silent",
+    "test:extraction": "node --test \"../../.claude/skills/import-tokens/tests/*.test.mjs\"",
+    "test": "pnpm test:extraction && jest --runInBand --silent",
     "test:update": "pnpm test -- -u",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "fs-extra": "9.1.0",
+    "fs-extra": "11.4.0",
     "jest": "30.4.2",
+    "jest-environment-node": "30.4.1",
     "lodash": "4.18.1",
     "style-dictionary": "5.4.4"
   },

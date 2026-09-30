@@ -6,6 +6,11 @@ const { size } = baseButtonClasses.classNames.variants;
 
 export const root = recipe({
   base: {
+    // Declared on the base so both `iconColor` variants ease into and out of
+    // their hover color.
+    transitionProperty: "color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&&:hover": { background: "unset" },
 
@@ -46,14 +51,14 @@ export const root = recipe({
     iconColor: {
       primary: {
         selectors: {
-          "&:hover:not(:active)": {
+          "&:hover:not(:active):not(:disabled):not([aria-disabled='true'])": {
             color: themeVars.color.foreground.secondary,
           },
         },
       },
       secondary: {
         selectors: {
-          "&:hover:not(:active)": {
+          "&:hover:not(:active):not(:disabled):not([aria-disabled='true'])": {
             color: themeVars.color.foreground.primary,
           },
         },

@@ -12,6 +12,9 @@ export const outline = style({
   borderColor: themeVars.color.border.strong.default,
   borderWidth: themeVars.size.borderWidth.ui.sm,
   borderStyle: "solid",
+  transitionProperty: "background-color, border-color",
+  transitionDuration: themeVars.animation.hover.sm,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
 
   selectors: {
     "&:hover, &:active:focus-visible:not([aria-disabled])": {

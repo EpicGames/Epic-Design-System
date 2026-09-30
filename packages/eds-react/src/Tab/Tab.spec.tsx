@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Icon } from "../Icon";
 import { Tab } from "./Tab";
+import { tabConstruction } from "./tabConstruction";
 
 function renderWithSuspense(ui: React.ReactElement) {
   return render(<Suspense fallback={null}>{ui}</Suspense>);
@@ -108,5 +109,33 @@ describe("Tab branch coverage", () => {
       user.hover(await screen.findByText("Disabled Tooltip Tab"))
     ).rejects.toThrow(/pointer-events: none/);
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+});
+
+describe("tabConstruction conformance", () => {
+  const sizes = ["lg", "md", "sm"] as const;
+
+  it.each(sizes)("matches the rendered root for size=%s", size => {
+    render(<Tab label="Tab" _size={size} />);
+    expect(screen.getByRole("tab")).toHaveAttribute(
+      "class",
+      tabConstruction.root({ size })
+    );
+  });
+
+  it("matches the rendered root when selected", () => {
+    render(<Tab label="Tab" _selected />);
+    expect(screen.getByRole("tab")).toHaveAttribute(
+      "class",
+      tabConstruction.root({ selected: true })
+    );
+  });
+
+  it("matches the icon class", () => {
+    render(<Tab label="Tab" icon={<Icon data-testid="tab-icon" />} />);
+    expect(screen.getByTestId("tab-icon")).toHaveAttribute(
+      "class",
+      tabConstruction.icon()
+    );
   });
 });

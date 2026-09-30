@@ -8,6 +8,9 @@ export const contrast = style({
   background: themeVars.color.background.fill.strong.default,
   color: themeVars.color.foreground.inverse,
   border: "none",
+  transitionProperty: "background-color",
+  transitionDuration: themeVars.animation.hover.sm,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
   selectors: {
     "&:hover, &:active:focus-visible:not([aria-disabled])": {
       background: themeVars.color.background.fill.strong.hover,

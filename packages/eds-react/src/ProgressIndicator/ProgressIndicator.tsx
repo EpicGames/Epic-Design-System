@@ -8,10 +8,12 @@ const logger = new DevConsole("ProgressIndicator");
 import type { Props } from "../internal/htmlProps";
 import { Label } from "../internal/Label";
 import { HelperText } from "../HelperText";
-import { baseFieldStyles } from "../internal/BaseField";
+import { baseFieldConstruction } from "../internal/BaseField/baseFieldConstruction";
 import { useLocale } from "../EDSProvider";
-import * as styles from "./ProgressIndicator.css";
-import type { Variants } from "./ProgressIndicator.css";
+import {
+  progressIndicatorOwnClasses,
+  type Variants,
+} from "./progressIndicatorConstruction";
 import { IndicatorCircular } from "./IndicatorCircular";
 import { IndicatorLinear } from "./IndicatorLinear";
 
@@ -135,15 +137,23 @@ export const ProgressIndicator: <
   return (
     <div
       {...rootProps}
-      className={cx(styles.root({ variant }), className)}
+      className={cx(progressIndicatorOwnClasses.root({ variant }), className)}
       ref={ref}
     >
       {labelPosition === "start" && progressIndicator}
       {label && (
-        <Label variant="uiMD" className={styles.label} id={labelId}>
+        <Label
+          variant="uiMD"
+          className={progressIndicatorOwnClasses.label}
+          id={labelId}
+        >
           <span>{label}</span>
           {value != null && variant === "linear" && (
-            <span className={styles.valueLabel({ error: Boolean(error) })}>
+            <span
+              className={progressIndicatorOwnClasses.valueLabel({
+                error: Boolean(error),
+              })}
+            >
               {valueFormatter(value)}
             </span>
           )}
@@ -153,7 +163,7 @@ export const ProgressIndicator: <
       {error && (
         <HelperText
           error
-          className={baseFieldStyles.descriptionRow}
+          className={baseFieldConstruction.descriptionRow}
           id={errorTextId}
         >
           {error}

@@ -7,6 +7,8 @@ import AlertInline from "@eds/react/AlertInline";
 import XMarkCircleFilledIcon from "@eds/react/icons/XMarkCircleFilledIcon";
 import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { xButtonConstruction } from "../XButton/xButtonConstruction";
+import { alertInlineConstruction } from "./alertInlineConstruction";
 
 // Extract the canonical `d` path data for an icon component so icon assertions
 // compare against the shipped glyph rather than a hardcoded (and rot-prone)
@@ -247,5 +249,139 @@ describe("AlertInline message line-length cap", () => {
   it("leading-aligns row content so the status icon is not centered", () => {
     expect(cssSource).toMatch(/justifyContent:\s*"flex-start"/);
     expect(cssSource).not.toMatch(/justifyContent:\s*"center"/);
+  });
+});
+
+describe("alertInlineConstruction conformance", () => {
+  const statuses = ["informational", "success", "warning", "critical"] as const;
+  const emphases = ["low", "high"] as const;
+  const combos = statuses.flatMap(status =>
+    emphases.map(emphasis => ({ status, emphasis }))
+  );
+
+  it.each(combos)(
+    // Every combination below hits a compound-variant entry — `status` ×
+    // `emphasis` has no combination that isn't one.
+    "matches the rendered root for status=$status emphasis=$emphasis",
+    ({ status, emphasis }) => {
+      const { container } = render(
+        <AlertInline message="Message" status={status} emphasis={emphasis} />
+      );
+      // eslint-disable-next-line testing-library/no-node-access
+      expect(container.firstElementChild).toHaveAttribute(
+        "class",
+        alertInlineConstruction.root({ status, emphasis })
+      );
+    }
+  );
+
+  it.each(combos)(
+    "matches the rendered icon, title, and message for status=$status emphasis=$emphasis",
+    ({ status, emphasis }) => {
+      const { container } = render(
+        <AlertInline
+          title="Title"
+          message="Message"
+          status={status}
+          emphasis={emphasis}
+        />
+      );
+      expect(screen.getByText("Title")).toHaveAttribute(
+        "class",
+        alertInlineConstruction.title
+      );
+      expect(screen.getByText("Message")).toHaveAttribute(
+        "class",
+        alertInlineConstruction.message
+      );
+      expect(
+        // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+        container.querySelector("svg[data-eds-icon]")
+      ).toHaveAttribute("class", alertInlineConstruction.icon);
+    }
+  );
+
+  it.each(["low", "high"] as const)(
+    "matches the rendered dismiss button and its container for emphasis=%s",
+    emphasis => {
+      render(
+        <AlertInline
+          message="Message"
+          emphasis={emphasis}
+          isDismissable
+          onClose={jest.fn()}
+          closeLabel="Close"
+        />
+      );
+      const dismissButton = screen.getByLabelText("Close");
+      expect(dismissButton).toHaveAttribute(
+        "class",
+        xButtonConstruction.root({ size: "md", inverse: emphasis === "high" })
+      );
+      // eslint-disable-next-line testing-library/no-node-access
+      expect(dismissButton.parentElement).toHaveAttribute(
+        "class",
+        alertInlineConstruction.buttonContainer
+      );
+    }
+  );
+
+  it("matches the rendered contentContainer", () => {
+    const { container } = render(
+      <AlertInline title="Title" message="Message" />
+    );
+    // contentContainer is the icon's next sibling and wraps title, message,
+    // and links.
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    const icon = container.querySelector("svg[data-eds-icon]");
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(icon?.nextElementSibling).toHaveAttribute(
+      "class",
+      alertInlineConstruction.contentContainer
+    );
+  });
+
+  it("matches the rendered titleContainer and messageContainer", () => {
+    render(<AlertInline title="Title" message="Message" />);
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(screen.getByText("Title").parentElement).toHaveAttribute(
+      "class",
+      alertInlineConstruction.titleContainer
+    );
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(screen.getByText("Message").parentElement).toHaveAttribute(
+      "class",
+      alertInlineConstruction.messageContainer
+    );
+  });
+
+  it("matches the rendered linkContainer and link", () => {
+    render(
+      <AlertInline
+        message="Message"
+        links={<a href="https://example.com">Learn more</a>}
+      />
+    );
+    const linkEl = screen.getByText("Learn more");
+    // With no consumer className, AlertInline's own contribution is the
+    // complete value — see the `links` bullet in alertInlineConstruction's
+    // "DOM requirements" for composing with a real `Link` element.
+    expect(linkEl).toHaveAttribute("class", alertInlineConstruction.link);
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(linkEl.parentElement).toHaveAttribute(
+      "class",
+      alertInlineConstruction.linkContainer
+    );
+  });
+
+  it("declares the icon-size custom property AlertInline assigns", () => {
+    const { container } = render(<AlertInline message="Message" />);
+    const customProperty = /^var\((--[^)]+)\)$/.exec(
+      alertInlineConstruction.vars.iconSize
+    )?.[1];
+    expect(customProperty).toBeDefined();
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    const icon = container.querySelector<HTMLElement>("svg[data-eds-icon]");
+    expect(icon?.style.getPropertyValue(customProperty!)).not.toBe("");
   });
 });

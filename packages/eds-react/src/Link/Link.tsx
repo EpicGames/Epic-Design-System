@@ -12,11 +12,9 @@ import {
 import { VisuallyHidden } from "../base/VisuallyHidden";
 import { useLocalization } from "../internal/useLocalization";
 import { overrideProps } from "../internal/overrideProps";
-import { linkForPagination } from "../internal/specialCases.css";
 import { type IconProps } from "../Icon";
 import { themeVars } from "../theme/themeVars.css";
-import { linkClasses } from "./Link.css";
-import type { Variants } from "./Link.css";
+import { linkOwnClasses, type Variants } from "./linkConstruction";
 
 const _defaultElement = "a";
 type DefaultElement = typeof _defaultElement;
@@ -97,12 +95,12 @@ export const Link: <C extends React.ElementType = DefaultElement>(
       href={href}
       className={cx(
         !isPolymorphic &&
-          linkClasses({
+          linkOwnClasses.root({
             size,
             variant,
             visitedLinkColor,
           }),
-        linkForPagination,
+        linkOwnClasses.paginationHook,
         className
       )}
       ref={ref}

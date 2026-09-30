@@ -1,4 +1,5 @@
 import React from "react";
+import { cx } from "classix";
 import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
 import SearchInput from "@eds/react/SearchInput";
@@ -6,6 +7,8 @@ import {
   commonTests,
   renderControlled,
 } from "../../../../tests/common-test-utils";
+import { xButtonConstruction } from "../XButton/xButtonConstruction";
+import { searchInputConstruction } from "./searchInputConstruction";
 
 commonTests(<SearchInput label="Search" clearLabel="Clear" value="" />);
 
@@ -290,4 +293,56 @@ describe("size", () => {
     // eslint-disable-next-line testing-library/no-node-access
     expect(smClass).not.toBe((def.firstChild as HTMLElement).className);
   });
+});
+
+describe("searchInputConstruction conformance", () => {
+  const sizes = ["lg", "md", "sm"] as const;
+  const variants = ["highEmphasis", "lowEmphasis"] as const;
+  const combinations = sizes.flatMap(size =>
+    variants.map(variant => ({ size, variant }))
+  );
+
+  /* eslint-disable testing-library/no-node-access */
+  it.each(combinations)(
+    "matches the rendered root for size=$size variant=$variant",
+    ({ size, variant }) => {
+      const { container } = render(
+        <SearchInput
+          label="Search"
+          clearLabel="Clear"
+          value=""
+          size={size}
+          variant={variant}
+        />
+      );
+      expect(container.firstElementChild).toHaveAttribute(
+        "class",
+        searchInputConstruction.root({ size, variant })
+      );
+    }
+  );
+
+  it("matches the rendered input and search icon", () => {
+    render(<SearchInput label="Search" clearLabel="Clear" value="" />);
+    const input = screen.getByRole("searchbox");
+    expect(input).toHaveAttribute("class", searchInputConstruction.input);
+    const icon = input.nextElementSibling;
+    expect(icon).toHaveAttribute("class", searchInputConstruction.searchIcon);
+  });
+
+  it("matches the rendered clear button and its disabled attribute", () => {
+    render(
+      <SearchInput label="Search" clearLabel="Clear" value="text" disabled />
+    );
+    const clearButton = screen.getByLabelText("Clear");
+    expect(clearButton).toHaveAttribute(
+      "class",
+      cx(
+        searchInputConstruction.clearButton,
+        xButtonConstruction.root({ variant: "solid", size: "xs" })
+      )
+    );
+    expect(clearButton).toHaveAttribute("data-disabled", "true");
+  });
+  /* eslint-enable testing-library/no-node-access */
 });

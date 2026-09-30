@@ -2,8 +2,8 @@ import { screen } from "@testing-library/react";
 
 /**
  * Chip queries shared by the specs of every component built on this field —
- * `Select`, `ComboBox`, `ComboboxAsync`, `next/Select`. They encode `Chip`'s DOM
- * shape, so it needs updating in one place.
+ * `Select`, `ComboBox`, `ComboboxAsync`. They encode `Chip`'s DOM shape, so it
+ * needs updating in one place.
  */
 
 /** Accessible name is `${label}, ${removeLabel}`; pass a non-default label. */

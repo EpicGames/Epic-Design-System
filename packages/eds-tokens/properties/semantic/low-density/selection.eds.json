@@ -183,7 +183,7 @@
     },
     "adornmentNext": {
       "$value": "{size.dimension.20}",
-      "comment": "Width and height for a select component's adornment container; based on the area of the start and end adornment for next menu version items"
+      "comment": "Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items"
     },
     "icon": {
       "external": {

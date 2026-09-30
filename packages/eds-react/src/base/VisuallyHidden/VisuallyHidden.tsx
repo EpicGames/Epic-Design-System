@@ -1,7 +1,7 @@
 import { cx } from "classix";
 import React from "react";
 import type { PolymorphicProps } from "../Box";
-import * as styles from "./1-VisuallyHidden.css";
+import { visuallyHiddenOwnClasses } from "./visuallyHiddenConstruction";
 
 const defaultElement = "span";
 type DefaultElement = typeof defaultElement;
@@ -23,7 +23,7 @@ export const VisuallyHidden: <C extends React.ElementType = DefaultElement>(
     <Component
       {...props}
       ref={ref}
-      className={cx(styles.visuallyHidden, props.className)}
+      className={cx(visuallyHiddenOwnClasses.root, props.className)}
     />
   );
 });

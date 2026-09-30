@@ -6,6 +6,8 @@ import {
   commonTests,
   renderControlled,
 } from "../../../../tests/common-test-utils";
+import { radioConstruction } from "../Radio/radioConstruction";
+import { radioGroupConstruction } from "./radioGroupConstruction";
 
 commonTests(
   <RadioGroup value="default">
@@ -290,4 +292,166 @@ describe("Radio size", () => {
     );
     expect(screen.getByText("Desc")).toBeInTheDocument();
   });
+});
+
+describe("radioGroupConstruction conformance", () => {
+  const sizes = ["lg", "md", "sm"] as const;
+
+  it.each(sizes)("matches the rendered root for size=%s", size => {
+    render(
+      <RadioGroup value="default" label="Options" size={size}>
+        <Radio value="default" label="r1" />
+      </RadioGroup>
+    );
+    expect(screen.getByRole("radiogroup")).toHaveAttribute(
+      "class",
+      radioGroupConstruction.root({ size })
+    );
+  });
+
+  it("matches the rendered label for a given labelVariant", () => {
+    render(
+      <RadioGroup value="default" label="Options" labelVariant="headingXL">
+        <Radio value="default" label="r1" />
+      </RadioGroup>
+    );
+    expect(screen.getByText("Options")).toHaveAttribute(
+      "class",
+      radioGroupConstruction.label({ labelVariant: "headingXL" })
+    );
+  });
+
+  it("declares the Stack gap variable the root reads", () => {
+    render(
+      <RadioGroup value="default" label="Options">
+        <Radio value="default" label="r1" />
+      </RadioGroup>
+    );
+    // `vars.gap` is a `var(--name)` reference; the inline style sets `--name`.
+    const customProperty = /^var\((--[^)]+)\)$/.exec(
+      radioGroupConstruction.vars.gap
+    )?.[1];
+    expect(customProperty).toBeDefined();
+    expect(
+      screen.getByRole("radiogroup").style.getPropertyValue(customProperty!)
+    ).not.toBe("");
+  });
+});
+
+describe("radioConstruction conformance", () => {
+  const sizes = ["lg", "md", "sm"] as const;
+
+  /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+  it.each(sizes)(
+    "matches the rendered root, container, and control at size=%s",
+    size => {
+      const { container } = render(
+        <RadioGroup value="default" size={size}>
+          <Radio value="default" label="Option" />
+        </RadioGroup>
+      );
+      const control = screen.getByRole("radio");
+      expect(control).toHaveAttribute(
+        "class",
+        radioConstruction.control({ size, hasLabel: true })
+      );
+      expect(control.parentElement).toHaveAttribute(
+        "class",
+        radioConstruction.container
+      );
+      const root = container.querySelector("label")?.parentElement;
+      expect(root).toHaveAttribute("class", radioConstruction.root({ size }));
+    }
+  );
+
+  it("matches the control with no label", () => {
+    render(
+      <RadioGroup value="default">
+        <Radio value="default" aria-label="Option" />
+      </RadioGroup>
+    );
+    expect(screen.getByRole("radio")).toHaveAttribute(
+      "class",
+      radioConstruction.control({ hasLabel: false })
+    );
+  });
+
+  it("mounts the indicator only while checked, with data-state and data-disabled set", () => {
+    render(
+      <RadioGroup value="alt">
+        <Radio value="default" label="Option" />
+        <Radio value="alt" label="Option 2" />
+      </RadioGroup>
+    );
+    const [unchecked, checked] = screen.getAllByRole("radio");
+    expect(unchecked.firstElementChild).toBeNull();
+    expect(checked.firstElementChild).toHaveAttribute(
+      "class",
+      radioConstruction.indicator
+    );
+    expect(checked.firstElementChild).toHaveAttribute("data-state", "checked");
+    expect(checked.firstElementChild).toHaveAttribute("data-disabled", "false");
+  });
+
+  it("matches the composed label row, container, and text group", () => {
+    const { container } = render(
+      <RadioGroup value="default">
+        <Radio value="default" label="Option" description="Desc" />
+      </RadioGroup>
+    );
+    const labelWrapper = container.querySelector("label");
+    expect(labelWrapper).toHaveAttribute(
+      "class",
+      radioConstruction.labelWrapper
+    );
+    expect(
+      container.querySelector(`.${radioConstruction.container}`)
+    ).toBeInTheDocument();
+    expect(screen.getByText("Option").parentElement).toHaveAttribute(
+      "class",
+      radioConstruction.textGroup
+    );
+    expect(screen.getByText("Option")).toHaveAttribute(
+      "class",
+      radioConstruction.label()
+    );
+    expect(screen.getByText("Desc")).toHaveAttribute(
+      "class",
+      radioConstruction.description()
+    );
+  });
+
+  it("applies the disabled class to the label and description", () => {
+    render(
+      <RadioGroup value="default" disabled>
+        <Radio value="default" label="Option" description="Desc" />
+      </RadioGroup>
+    );
+    expect(screen.getByText("Option")).toHaveAttribute(
+      "class",
+      radioConstruction.label({ disabled: true })
+    );
+    expect(screen.getByText("Desc")).toHaveAttribute(
+      "class",
+      radioConstruction.description({ disabled: true })
+    );
+  });
+
+  it("declares the Stack gap variable the label row and text group read", () => {
+    const { container } = render(
+      <RadioGroup value="default">
+        <Radio value="default" label="Option" description="Desc" />
+      </RadioGroup>
+    );
+    const labelWrapper = container.querySelector("label");
+    const textGroup = screen.getByText("Option").parentElement;
+    // `vars.gap` is a `var(--name)` reference; the inline style sets `--name`.
+    const customProperty = /^var\((--[^)]+)\)$/.exec(
+      radioConstruction.vars.gap
+    )?.[1];
+    expect(customProperty).toBeDefined();
+    expect(labelWrapper?.style.getPropertyValue(customProperty!)).not.toBe("");
+    expect(textGroup?.style.getPropertyValue(customProperty!)).not.toBe("");
+  });
+  /* eslint-enable testing-library/no-container, testing-library/no-node-access */
 });

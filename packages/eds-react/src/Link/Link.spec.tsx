@@ -1,9 +1,11 @@
 /* eslint-disable jest-dom/prefer-to-have-attribute */
 import React from "react";
+import { cx } from "classix";
 import { act, render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
 import Link from "@eds/react/Link";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { visuallyHiddenConstruction } from "../base/VisuallyHidden/visuallyHiddenConstruction";
 import {
   Table,
   TableHead,
@@ -12,6 +14,7 @@ import {
   TableColumn,
   TableCell,
 } from "../Table";
+import { linkConstruction } from "./linkConstruction";
 
 commonTests(<Link href="">Link</Link>);
 
@@ -92,8 +95,10 @@ it("renders external label visually hidden when icon is present", () => {
       Link
     </Link>
   );
-  // The externalLabel should be in a VisuallyHidden component
-  expect(screen.getByText(/opens in a new tab/)).toBeInTheDocument();
+  expect(screen.getByText(/opens in a new tab/)).toHaveAttribute(
+    "class",
+    visuallyHiddenConstruction.root
+  );
 });
 
 it("renders external label inline when icon is null", () => {
@@ -197,5 +202,112 @@ describe("Visited link color", () => {
     render(<Link href="#">Link</Link>);
     const linkEl = screen.getByText("Link");
     expect(linkEl.getAttribute("class")).not.toContain("visitedLinkColor");
+  });
+});
+
+describe("linkConstruction conformance", () => {
+  const variants = ["primary", "secondary"] as const;
+  const sizes = ["lg", "md", "sm"] as const;
+  const visitedLinkColors = [true, false] as const;
+
+  it.each(variants)("matches the rendered root for variant=%s", variant => {
+    render(
+      <Link href="#" variant={variant}>
+        Link
+      </Link>
+    );
+    expect(screen.getByText("Link")).toHaveAttribute(
+      "class",
+      cx(
+        linkConstruction.root({ size: "md", variant }),
+        linkConstruction.paginationHook
+      )
+    );
+  });
+
+  it.each(sizes)("matches the rendered root for size=%s", size => {
+    render(
+      <Link href="#" size={size}>
+        Link
+      </Link>
+    );
+    expect(screen.getByText("Link")).toHaveAttribute(
+      "class",
+      cx(
+        linkConstruction.root({ size, variant: "primary" }),
+        linkConstruction.paginationHook
+      )
+    );
+  });
+
+  it.each(visitedLinkColors)(
+    "matches the rendered root for visitedLinkColor=%s",
+    visitedLinkColor => {
+      render(
+        <Link href="#" visitedLinkColor={visitedLinkColor}>
+          Link
+        </Link>
+      );
+      expect(screen.getByText("Link")).toHaveAttribute(
+        "class",
+        cx(
+          linkConstruction.root({
+            size: "md",
+            variant: "primary",
+            visitedLinkColor,
+          }),
+          linkConstruction.paginationHook
+        )
+      );
+    }
+  );
+
+  it.each([true, false] as const)(
+    "keeps the same classes regardless of external=%s",
+    external => {
+      render(
+        <Link href="#" external={external} externalLabel="opens in a new tab">
+          Link
+        </Link>
+      );
+      expect(screen.getByText("Link")).toHaveAttribute(
+        "class",
+        cx(
+          linkConstruction.root({ size: "md", variant: "primary" }),
+          linkConstruction.paginationHook
+        )
+      );
+    }
+  );
+
+  it("matches the rendered root for a combined non-default variant, size, and visitedLinkColor", () => {
+    render(
+      <Link href="#" variant="secondary" size="lg" visitedLinkColor={true}>
+        Link
+      </Link>
+    );
+    expect(screen.getByText("Link")).toHaveAttribute(
+      "class",
+      cx(
+        linkConstruction.root({
+          size: "lg",
+          variant: "secondary",
+          visitedLinkColor: true,
+        }),
+        linkConstruction.paginationHook
+      )
+    );
+  });
+
+  it("applies only the pagination hook when rendered polymorphically", () => {
+    render(
+      <Link href="#" data-polymorphic-component={true}>
+        Link
+      </Link>
+    );
+    expect(screen.getByText("Link")).toHaveAttribute(
+      "class",
+      linkConstruction.paginationHook
+    );
   });
 });

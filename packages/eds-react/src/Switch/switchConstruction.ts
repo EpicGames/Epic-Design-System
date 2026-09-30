@@ -88,10 +88,13 @@ export interface SwitchConstruction {
  *
  * ## DOM requirements
  *
- * - The track, container, icons, and label are sized by descendant selectors
- *   on the root's size class, and the `noLabel` target-area rules key off the
- *   root's `noLabel` class, so all of them must be real descendants of the
- *   root.
+ * - The container, icons, and label are sized by descendant selectors on the
+ *   root's size class, so each must be a real descendant of the root. The
+ *   track's own size dimensions (`gap`/`height`/`width`) come from the `size`
+ *   variant applied directly at the call site (`switchElement({size})`), not
+ *   from a root-size-keyed descendant selector — but the track must still be
+ *   a real descendant of the root, because its `noLabel` target-area
+ *   `::after` rule keys off the root's `noLabel` class.
  * - The thumb must be a child of the track.
  * - Without a label the `container` element is a direct child of the root;
  *   with one, a `<label>` carrying `labelWrapper` sits between them.
@@ -99,8 +102,10 @@ export interface SwitchConstruction {
  * ## ARIA
  *
  * - The track carries `role="switch"` and `aria-checked`.
- * - `aria-labelledby` points at the label element; `aria-label` on the track
- *   replaces it when there is no visible label.
+ * - `aria-labelledby` points at the label element when one is rendered (or at
+ *   the consumer's own `aria-labelledby`, if given). Passing `aria-label`
+ *   suppresses `aria-labelledby` outright, whether or not a visible label is
+ *   also rendered — the track then carries only `aria-label`.
  * - The root carries `aria-disabled`, which drives the disabled label colour and
  *   the `not-allowed` cursor on the label row.
  *
@@ -111,9 +116,13 @@ export interface SwitchConstruction {
  *   colour and its `flex-direction` — which is what moves the thumb — as well as
  *   the thumb's own colour. There is no class equivalent: the consumer must set
  *   the attribute on both elements and keep them in sync.
- * - `disabled` on the track, for the disabled fill, cursor, and opacity.
- *   `aria-disabled="true"` on the root covers the label instead; the two are not
- *   interchangeable.
+ * - `disabled` on the track, for its own disabled fill, cursor, and opacity,
+ *   and — via `:disabled`-keyed descendant selectors — for the thumb's
+ *   disabled colour when checked, and for the check/cross icon's disabled
+ *   colour. Setting `disabled` on the track is therefore also required for a
+ *   disabled+checked or disabled+`withIcon` switch to render its thumb and
+ *   icon correctly. `aria-disabled="true"` on the root covers the label
+ *   instead; the two are not interchangeable.
  *
  * ## Inline CSS custom properties
  *

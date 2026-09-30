@@ -10,48 +10,14 @@ import { DevConsole } from "../internal/devConsole";
 const logger = new DevConsole("Tag");
 import { overrideProps } from "../internal/overrideProps";
 import { type IconProps } from "../Icon";
-import { themeVars } from "../theme/themeVars.css";
-import * as styles from "./Tag.css";
-import type { Variants } from "./Tag.css";
+import { tagOwnClasses, tagIconSizes } from "./tagConstruction";
+import type { TagOwnProps } from "./TagOwnProps";
 
 const defaultElement = "div";
 type DefaultElement = typeof defaultElement;
 
 export type TagProps<C extends React.ElementType = DefaultElement> =
-  PolymorphicProps<
-    C,
-    {
-      /** The icon to display in the tag. */
-      icon?: React.ReactNode;
-      /** The label to display in the tag. */
-      label?: React.ReactNode;
-      /**
-       * The link hint to display in the tag.
-       * Displayed only if `interactive` is `true`.
-       */
-      showLinkHint?: boolean;
-      /**
-       * Interactive tag.
-       */
-      interactive?: boolean;
-      /**
-       * Size.
-       * @default "md"
-       */
-      size?: Variants["size"];
-      /**
-       * Color.
-       * @default "neutral"
-       */
-      color?: Variants["color"];
-      /**
-       * Emphasis.
-       * @default "low"
-       */
-      emphasis?: Variants["emphasis"];
-    },
-    "children"
-  >;
+  PolymorphicProps<C, TagOwnProps<React.ReactNode>, "children">;
 
 // @ts-ignore Type annotation needed for polymorphic props but incompatible with forwardRef return type
 export const Tag: <C extends React.ElementType = DefaultElement>(
@@ -85,22 +51,18 @@ export const Tag: <C extends React.ElementType = DefaultElement>(
     <Component
       {...props}
       className={cx(
-        styles.root({ emphasis, size, color, interactive }),
+        tagOwnClasses.root({ emphasis, size, color, interactive }),
         className
       )}
       ref={ref}
     >
       {icon &&
         overrideProps<IconProps>(icon, {
-          _sizeVar: {
-            lg: themeVars.status.icon.primary["2xl"],
-            md: themeVars.status.icon.primary.lg,
-            sm: themeVars.status.icon.primary.md,
-          }[size],
+          _sizeVar: tagIconSizes[size],
         })}
-      {label && <span className={styles.label}>{label}</span>}
+      {label && <span className={tagOwnClasses.label}>{label}</span>}
       {interactive && showLinkHint && (
-        <UiChevronRightIcon className={styles.linkHint} />
+        <UiChevronRightIcon className={tagOwnClasses.linkHint} />
       )}
     </Component>
   );

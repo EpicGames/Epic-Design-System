@@ -3,6 +3,8 @@ import { render, screen } from "@testing-library/react";
 import IconButton from "@eds/react/IconButton";
 import Counter from "@eds/react/Counter";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { visuallyHiddenConstruction } from "../base/VisuallyHidden/visuallyHiddenConstruction";
+import { counterConstruction } from "./counterConstruction";
 
 commonTests(<Counter value={3} />);
 const ThumbsUpIcon = jest.fn();
@@ -153,5 +155,71 @@ describe("with children - default position", () => {
     expect(customStyle ?? "").toContain("42");
     // Preserve the original container binding so lint doesn't trip.
     void custom;
+  });
+});
+
+describe("counterConstruction conformance", () => {
+  const sizes = ["lg", "md", "sm"] as const;
+  const variants = [
+    "primary",
+    "secondary",
+    "critical",
+    "warning",
+    "contrast",
+  ] as const;
+
+  it.each(sizes)("matches the rendered root for size=%s", size => {
+    render(<Counter value={3} size={size} data-testid="counter" />);
+    expect(screen.getByTestId("counter")).toHaveAttribute(
+      "class",
+      counterConstruction.root({ size })
+    );
+  });
+
+  it.each(variants)("matches the rendered root for variant=%s", variant => {
+    render(<Counter value={3} variant={variant} data-testid="counter" />);
+    expect(screen.getByTestId("counter")).toHaveAttribute(
+      "class",
+      counterConstruction.root({ variant })
+    );
+  });
+
+  it("matches the rendered root with shadow", () => {
+    render(<Counter value={3} shadow data-testid="counter" />);
+    expect(screen.getByTestId("counter")).toHaveAttribute(
+      "class",
+      counterConstruction.root({ shadow: true })
+    );
+  });
+
+  it("matches the rendered root for dot", () => {
+    render(
+      <Counter value={3} dot dotLabel="New activity" data-testid="counter" />
+    );
+    expect(screen.getByTestId("counter")).toHaveAttribute(
+      "class",
+      counterConstruction.root({ dot: true })
+    );
+  });
+
+  it("matches the rendered rootContainer when badging a child", () => {
+    render(
+      <Counter value={3}>
+        <span data-testid="child">Child</span>
+      </Counter>
+    );
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(screen.getByTestId("child").parentElement).toHaveAttribute(
+      "class",
+      counterConstruction.rootContainer
+    );
+  });
+
+  it("labels a dot counter with the visually-hidden dotLabel text", () => {
+    render(<Counter value={5} dot dotLabel="New activity" />);
+    expect(screen.getByText("New activity")).toHaveAttribute(
+      "class",
+      visuallyHiddenConstruction.root
+    );
   });
 });

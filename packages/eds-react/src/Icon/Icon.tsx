@@ -5,25 +5,16 @@ import React from "react";
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 import type { Props } from "../internal/htmlProps";
-import { type DimensionTokens, themeVars } from "../theme/themeVars.css";
-import { iconConstruction, type Color } from "./iconConstruction";
+import { themeVars } from "../theme/themeVars.css";
+import { iconConstruction } from "./iconConstruction";
+import type { IconOwnProps } from "./IconOwnProps";
 
-export type IconProps = Props<
-  "svg",
-  {
-    /**
-     * Size.
-     * @default 24
-     */
-    size?: DimensionTokens;
-    /** Color
-     * @default "inherit"
-     */
-    color?: Color;
-    /** @internal **/
-    _sizeVar?: string;
-  }
->;
+type IconInternalProps = {
+  /** @internal */
+  _sizeVar?: string;
+};
+
+export type IconProps = Props<"svg", IconOwnProps & IconInternalProps>;
 
 export const Icon = React.forwardRef<SVGSVGElement, IconProps>(function Icon(
   {
