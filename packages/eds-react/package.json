@@ -1,0 +1,158 @@
+{
+  "name": "@eds/react",
+  "version": "3.9.0",
+  "type": "module",
+  "description": "React components library for the Epic Design System",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./classes": {
+      "types": "./dist/classes/index.d.ts",
+      "import": "./dist/classes/index.js"
+    },
+    "./classes/*": {
+      "types": "./dist/classes/*.d.ts",
+      "import": "./dist/classes/*.js"
+    },
+    "./ownProps": {
+      "types": "./dist/ownProps/index.d.ts"
+    },
+    "./ownProps/*": {
+      "types": "./dist/ownProps/*.d.ts"
+    },
+    "./CodeSnippet/languages/*": {
+      "types": "./dist/CodeSnippet/languages/*.d.ts",
+      "import": "./dist/CodeSnippet/languages/*.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js"
+    },
+    "./theme-vars": {
+      "types": "./dist/theme-vars/theme-vars.d.ts",
+      "import": "./dist/theme-vars/theme-vars.js",
+      "require": "./dist/theme-vars/theme-vars.cjs"
+    },
+    "./theme-vars.scss": {
+      "sass": "./dist/theme-vars/theme-vars.scss"
+    },
+    "./button-classes.scss": {
+      "sass": "./dist/button-classes/button-classes.scss"
+    },
+    "./theme-classes.scss": {
+      "sass": "./dist/theme-classes/theme-classes.scss"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "import": "./dist/*/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EpicGames/Epic-Design-System.git"
+  },
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "src/**/!(*.spec|*.stories|*.figma*).{ts,tsx}"
+  ],
+  "dependencies": {
+    "@floating-ui/react": "0.27.20",
+    "@internationalized/date": "3.12.2",
+    "@radix-ui/react-checkbox": "1.3.11",
+    "@radix-ui/react-direction": "1.1.4",
+    "@radix-ui/react-radio-group": "1.4.7",
+    "@radix-ui/react-slider": "1.4.7",
+    "@radix-ui/react-switch": "1.3.7",
+    "@radix-ui/react-tabs": "1.1.21",
+    "@radix-ui/react-toast": "1.2.23",
+    "@radix-ui/react-toggle": "1.1.18",
+    "@radix-ui/react-toggle-group": "1.1.19",
+    "@radix-ui/react-tooltip": "1.2.16",
+    "@react-aria/utils": "3.34.1",
+    "@tanstack/react-virtual": "3.14.13",
+    "@vanilla-extract/dynamic": "2.1.5",
+    "@vanilla-extract/recipes": "0.5.7",
+    "classix": "2.2.19",
+    "csstype": "3.2.3",
+    "react-aria": "3.49.0",
+    "react-aria-components": "1.18.0",
+    "react-compiler-runtime": "1.0.0",
+    "react-keyed-flatten-children": "5.1.2",
+    "react-syntax-highlighter": "16.1.1",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.0.0",
+    "@epic-tokens/eds": "workspace:*",
+    "@jest/globals": "30.4.1",
+    "@rollup/plugin-babel": "^7.0.0",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-typescript": "12.1.2",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@tsd/typescript": "6.0.3",
+    "@types/jest": "30.0.0",
+    "@types/jest-axe": "3.5.9",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/react-syntax-highlighter": "15.5.13",
+    "@vanilla-extract/css": "1.20.1",
+    "@vanilla-extract/css-utils": "0.1.6",
+    "@vanilla-extract/jest-transform": "1.1.22",
+    "@vanilla-extract/rollup-plugin": "1.5.3",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "cross-env": "10.1.0",
+    "glob": "13.0.6",
+    "jest": "30.4.2",
+    "jest-axe": "11.0.0",
+    "jest-runner-tsd": "6.0.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-is": "19.2.8",
+    "resize-observer-polyfill": "1.5.1",
+    "rimraf": "5.0.10",
+    "rollup": "4.60.2",
+    "rollup-plugin-component-classes": "workspace:*",
+    "rollup-plugin-fix-css-imports": "workspace:*",
+    "rollup-plugin-preserve-directives": "0.4.0",
+    "rollup-plugin-theme-vars": "workspace:*",
+    "ts-jest": "29.0.5",
+    "tsd-lite": "0.8.2",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "react-is": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@mona-health/react-input-mask": {
+      "optional": true
+    }
+  },
+  "optionalDependencies": {
+    "@mona-health/react-input-mask": "3.0.3"
+  },
+  "scripts": {
+    "start": "pnpm run build -w",
+    "clean": "rimraf dist .rollup.cache tsconfig.tsbuildinfo",
+    "build": "rollup -c --silent",
+    "postbuild": "pnpm run verify:class-contracts",
+    "verify:class-contracts": "node scripts/verify-class-contracts.mjs",
+    "pretest": "pnpm --filter @epic-tokens/eds build",
+    "test": "jest && pnpm test:types",
+    "test:types": "node scripts/setupTypeTests.js && jest --config jest.config.typetest.ts",
+    "test:update": "pnpm test -- -u",
+    "generate:languages": "node scripts/generateLanguages.js"
+  }
+}

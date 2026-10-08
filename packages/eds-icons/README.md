@@ -1,0 +1,41 @@
+# @epic-tokens/eds-icons
+
+The SVG icon library that backs `@eds/react`.
+
+## Contents
+
+- `assets/<kebab-name>.svg` — one file per icon, normalized to `viewBox="0 0 24 24"`
+  and drawn with `fill="currentColor"` so an icon takes the colour of its surroundings.
+- `assets/metadata.json` — `{ name, filename }[]`, pairing each icon's display name with
+  its on-disk file.
+
+`metadata.json` is the join between this package and the React components: `@eds/react`
+generates one `<Name>Icon` component per entry, so the display name — not the filename —
+determines the exported component name.
+
+## Usage
+
+The published package flattens `assets/` to its root:
+
+```ts
+import checkUrl from "@epic-tokens/eds-icons/check.svg";
+```
+
+Most consumers should use the React components instead, which handle sizing and colour:
+
+```tsx
+import { CheckIcon } from "@eds/react/icons";
+```
+
+## Adding an icon
+
+Drop the SVG into `assets/` using a kebab-cased filename, then add its
+`{ name, filename }` entry to `metadata.json` in alphabetical order. Match the existing
+assets: a `0 0 24 24` viewBox, `currentColor` fills, and no hard-coded width or height.
+
+The React components in `@eds/react/icons` are generated from `metadata.json` by a
+pipeline that is not part of this repository, so a new asset will not have a component
+until that pipeline is run. Open an issue if you need one generated.
+
+Some third-party marks are deliberately absent from this repository for trademark
+reasons; the icon set here is not identical to the one used internally at Epic.

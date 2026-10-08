@@ -1,0 +1,26 @@
+{
+  "opacity": {
+    "$type": "number",
+    "highlight": {
+      "$value": "0.2",
+      "comment": "Use on highlighted text (e.g. search queries). Pair with accent/yellow200 color."
+    },
+    "disabled": {
+      "$value": "0.5",
+      "comment": "Use on disabled components."
+    },
+    "loading": {
+      "$value": "0.8",
+      "comment": "Use on components with a loading attribute."
+    },
+    "readOnly": {
+      "$value": "0.8",
+      "comment": "Use on components with a read only state."
+    },
+    "imageHover": {
+      "$value": "0.8",
+      "deprecated": true,
+      "comment": "Deprecated. Use on images within interactive components (e.g. avatar)."
+    }
+  }
+}

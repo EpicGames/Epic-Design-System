@@ -1,0 +1,91 @@
+{
+  "color": {
+    "foreground": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.transparent.light.095}",
+        "comment": "Default foreground color against more neutral backgrounds."
+      },
+      "secondary": {
+        "$value": "{color.transparent.light.065}",
+        "comment": "For elements with a secondary prominence, against more neutral backgrounds."
+      },
+      "inverse": {
+        "primary": {
+          "$value": "{color.transparent.dark.095}",
+          "comment": "For elements that require a high contrast against stronger, more neutral backgrounds."
+        },
+        "secondary": {
+          "$value": "{color.transparent.dark.065}",
+          "comment": "For inverse elements with a secondary prominence, against stronger, more neutral backgrounds."
+        }
+      },
+      "accent": {
+        "$value": "{color.palette.blue.400}",
+        "comment": "For elements related to important information or actions, and presented on more neutral backgrounds."
+      },
+      "onAccent": {
+        "primary": {
+          "$value": "{color.palette.blue.100}",
+          "comment": "For elements related to important information or actions, and associated with informational components of higher prominence."
+        },
+        "secondary": {
+          "$value": "{color.palette.blue.500}",
+          "comment": "For elements associated with informational components, and with a secondary level of prominence."
+        }
+      },
+      "success": {
+        "$value": "{color.palette.green.400}",
+        "comment": "For elements related to a positive status and presented on more neutral backgrounds."
+      },
+      "onSuccess": {
+        "primary": {
+          "$value": "{color.palette.green.100}",
+          "comment": "For elements related to a positive status, and associated with positive components of higher prominence."
+        },
+        "secondary": {
+          "$value": "{color.palette.green.500}",
+          "comment": "For elements related to a positive status, and with a secondary level of prominence."
+        }
+      },
+      "warning": {
+        "$value": "{color.palette.yellow.400}",
+        "comment": "For elements related to a cautionary status and presented on more neutral backgrounds."
+      },
+      "onWarning": {
+        "primary": {
+          "$value": "{color.palette.yellow.100}",
+          "comment": "For elements related to a cautionary status, and associated with cautionary components of higher prominence."
+        },
+        "secondary": {
+          "$value": "{color.palette.yellow.500}",
+          "comment": "For elements related to a cautionary status, and with a secondary level of prominence."
+        }
+      },
+      "critical": {
+        "$value": "{color.palette.red.400}",
+        "comment": "For elements related to a critical status and presented on more neutral backgrounds."
+      },
+      "onCritical": {
+        "primary": {
+          "$value": "{color.palette.red.100}",
+          "comment": "For elements related to a critical status, and associated with critical components of higher prominence."
+        },
+        "secondary": {
+          "$value": "{color.palette.red.500}",
+          "comment": "For elements related to a critical status, and with a secondary level of prominence."
+        }
+      },
+      "disabled": {
+        "default": {
+          "$value": "{color.transparent.light.065}",
+          "comment": "For external text on disabled components with a filled layout. For all text on disabled components with an outlined layout. Must be paired with opacity.disabled token on entire component."
+        },
+        "inverse": {
+          "$value": "{color.transparent.dark.100}",
+          "comment": "For internal text on disabled components with a filled layout. Must be paired with opacity.disabled token on entire component."
+        }
+      }
+    }
+  }
+}

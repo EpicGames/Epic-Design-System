@@ -1,0 +1,48 @@
+{
+  "color": {
+    "material": {
+      "$type": "color",
+      "default": {
+        "strong": {
+          "$value": "rgba(16, 16, 20, 0.7)",
+          "description": "For blurred surfaces at the base/default level. Combine with the effect.material.blur effect token."
+        },
+        "weak": {
+          "$value": "rgba(16, 16, 20, 0.4)",
+          "description": "For blurred surfaces at the base/default level. Combine with the effect.material.blur effect token."
+        }
+      },
+      "elevated": {
+        "low": {
+          "strong": {
+            "$value": "rgba(32, 32, 36, 0.7)",
+            "description": "For elevated and blurred surfaces directly above the default background. Combine with the effect.material.blur effect token."
+          },
+          "weak": {
+            "$value": "rgba(32, 32, 36, 0.4)",
+            "description": "For elevated and blurred surfaces directly above the default background. Combine with the effect.material.blur effect token."
+          }
+        },
+        "high": {
+          "strong": {
+            "$value": "rgba(48, 48, 52, 0.7)",
+            "description": "For elevated and blurred surfaces with a higher visual hierarchy. Combine with the effect.material.blur effect token."
+          },
+          "weak": {
+            "$value": "rgba(48, 48, 52, 0.4)",
+            "description": "For elevated and blurred surfaces with a higher visual hierarchy.. Combine with the effect.material.blur effect token."
+          }
+        }
+      },
+      "100": {
+        "$value": "rgba(16, 16, 20, 0.85)"
+      },
+      "200": {
+        "$value": "rgba(32, 32, 36, 0.7)"
+      },
+      "300": {
+        "$value": "rgba(48, 48, 52, 0.7)"
+      }
+    }
+  }
+}

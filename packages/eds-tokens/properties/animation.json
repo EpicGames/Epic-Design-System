@@ -1,0 +1,57 @@
+{
+  "animation": {
+    "duration": {
+      "$type": "duration",
+      "75": {
+        "$value": "75ms"
+      },
+      "125": {
+        "$value": "125ms"
+      },
+      "150": {
+        "$value": "150ms"
+      },
+      "625": {
+        "$value": "625ms"
+      },
+      "750": {
+        "$value": "750ms"
+      },
+      "1000": {
+        "$value": "1000ms"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "linear": {
+        "$value": [0, 0, 1, 1],
+        "comment": "Use for short and continuous animations such as loading spinners."
+      },
+      "easeInOutQuad": {
+        "$value": [0.45, 0, 0.55, 1],
+        "comment": "Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed."
+      },
+      "easeOutQuart": {
+        "$value": [0.25, 1, 0.5, 1],
+        "comment": "Use on components entering the screen. Starts quickly and finishes with slower speed."
+      }
+    },
+    "delay": {
+      "$type": "duration",
+      "300": {
+        "$value": "300ms"
+      }
+    },
+    "hover": {
+      "$type": "duration",
+      "sm": {
+        "$value": "{animation.duration.75}",
+        "comment": "Duration for a smaller-sized component's hover state"
+      },
+      "lg": {
+        "$value": "{animation.duration.150}",
+        "comment": "Duration for a larger-sized component's hover state"
+      }
+    }
+  }
+}
