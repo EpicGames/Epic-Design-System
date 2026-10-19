@@ -29,9 +29,13 @@ pnpm test
 
 ## Using the packages
 
-The packages are not published to the npm registry, so build them from source as above
-and consume the built output — with a workspace dependency, `pnpm pack`, or your
-package manager's file protocol.
+All three packages will be published to the public npm registry under the MIT
+license. Once released, install the packages you need with npm, pnpm or Yarn;
+building EDS from source will be optional.
+
+Until then, or to build locally, follow the steps above and consume the built
+output — with a workspace dependency, `pnpm pack`, or your package manager's
+file protocol.
 
 `@eds/react` ships as ESM with TypeScript types, and expects `react` and `react-dom`
 as peer dependencies. Components are styled with [Vanilla Extract](https://vanilla-extract.style/),
