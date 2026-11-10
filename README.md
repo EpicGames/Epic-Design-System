@@ -11,9 +11,32 @@ v3.9.0 release. It carries the source, tests and build pipeline for three packag
 | [`@epic-tokens/eds`](./packages/eds-tokens) | Design tokens, emitted as JS, CSS, Sass and JSON |
 | [`@epic-tokens/eds-icons`](./packages/eds-icons) | SVG icon library backing `@eds/react` |
 
+## Installing
+
+All three packages are published to the public npm registry under the MIT license.
+For the component library:
+
+```sh
+npm install @eds/react
+```
+
+`@eds/react` expects `react`, `react-dom` and `react-is` (18 or 19) as peer
+dependencies. Tokens and icons are built into the package; icons are exported from
+`@eds/react/icons/*`. Install `@epic-tokens/eds` or `@epic-tokens/eds-icons` only to
+use the tokens or SVGs on their own.
+
+## Using the packages
+
+`@eds/react` ships as ESM with TypeScript types. Components are styled with
+[Vanilla Extract](https://vanilla-extract.style/), so the theme is a set of CSS custom
+properties: apply a density theme class from `@eds/react` to a root element and the
+component styles resolve against it.
+
+See each package's README for its own exports and usage.
+
 ## Building from source
 
-Requires Node 24+ and pnpm 11.
+Requires Node 24+ and pnpm 12.
 
 ```sh
 pnpm install
@@ -27,22 +50,8 @@ component library, which consumes the generated token output. To run the test su
 pnpm test
 ```
 
-## Using the packages
-
-All three packages will be published to the public npm registry under the MIT
-license. Once released, install the packages you need with npm, pnpm or Yarn;
-building EDS from source will be optional.
-
-Until then, or to build locally, follow the steps above and consume the built
-output — with a workspace dependency, `pnpm pack`, or your package manager's
-file protocol.
-
-`@eds/react` ships as ESM with TypeScript types, and expects `react` and `react-dom`
-as peer dependencies. Components are styled with [Vanilla Extract](https://vanilla-extract.style/),
-so the theme is a set of CSS custom properties: apply a density theme class from
-`@eds/react` to a root element and the component styles resolve against it.
-
-See each package's README for its own exports and usage.
+To use a local build instead of the published packages, consume the built output
+with a workspace dependency, `pnpm pack`, or your package manager's file protocol.
 
 ## Fonts
 
