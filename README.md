@@ -55,47 +55,84 @@ with a workspace dependency, `pnpm pack`, or your package manager's file protoco
 
 ## Fonts
 
-No fonts are bundled. The tokens name two families — `Inter` and `Recursive Mono` —
-and expect them to be available to the browser. Both are licensed under the SIL Open
-Font License, so host them any way you like, as long as the family names match. The
-sources below have the same font files the design system is built with.
+No fonts are bundled, and installing the packages installs none. The tokens name two
+families — `Inter` and `Recursive Mono` — and expect them to be available to the
+browser. Both are licensed under the SIL Open Font License, so host them any way you
+like, as long as the family names match. The sources below have the same font files the
+design system is built with.
 
 **Inter** 3.19 is on npm as [`inter-ui`](https://www.npmjs.com/package/inter-ui) 3.19.3,
-which registers the family as `Inter`. Pin that version: later releases ship Inter 4,
-which has different glyph widths.
+which registers the family as `Inter`. Keep it on that version: 4.x ships Inter 4, which
+has different glyph widths.
 
 ```sh
-npm install inter-ui@3.19.3
+npm install --save-exact inter-ui@3.19.3
 ```
 
 ```js
 import "inter-ui/inter.css";
 ```
 
-**Recursive Mono** is not on npm as a monospaced font: the npm packages ship Recursive's
-proportional styles. Take
-`RecursiveMonoLnrSt-Regular.woff2` and `RecursiveMonoLnrSt-Bold.woff2` from the
-`Recursive_Web/woff2_static` folder of the
+**Recursive Mono**: take `RecursiveMonoLnrSt-Regular.woff2` and
+`RecursiveMonoLnrSt-Bold.woff2` from the `Recursive_Web/woff2_static` folder of the
 [Recursive 1.085 release](https://github.com/arrowtype/recursive/releases/tag/v1.085),
-serve them with your app and declare the family:
+put them in a `fonts` folder next to your global CSS file and declare the family in that
+file:
 
 ```css
 @font-face {
   font-family: "Recursive Mono";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/RecursiveMonoLnrSt-Regular.woff2") format("woff2");
+  src: url("./fonts/RecursiveMonoLnrSt-Regular.woff2") format("woff2");
 }
 
 @font-face {
   font-family: "Recursive Mono";
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/RecursiveMonoLnrSt-Bold.woff2") format("woff2");
+  src: url("./fonts/RecursiveMonoLnrSt-Bold.woff2") format("woff2");
 }
 ```
 
-Nothing breaks without them; text falls back to the next family in the stack.
+The relative URLs let your bundler pick the files up. If you serve the files yourself,
+use the URL they are served at.
+
+Recursive is also on npm as
+[`@fontsource-variable/recursive`](https://www.npmjs.com/package/@fontsource-variable/recursive).
+Use it only if your code text stays within ASCII and Latin-1: its files leave out arrows,
+math symbols, Greek and box-drawing characters, which then render in another font and
+break the character grid. The font is proportional until its `MONO` axis is set, so it
+needs two rules:
+
+```sh
+npm install --save-exact @fontsource-variable/recursive
+```
+
+```css
+@font-face {
+  font-family: "Recursive Mono";
+  font-weight: 300 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/recursive/files/recursive-latin-mono-normal.woff2")
+    format("woff2");
+}
+
+:root,
+code,
+pre,
+kbd,
+samp {
+  font-variation-settings: "MONO" 1;
+}
+```
+
+Any other element that shows code and sets the `font` shorthand, and any form control,
+needs that `font-variation-settings` line as well. With Next.js on webpack, start the URL
+with `~`.
+
+Without the fonts nothing breaks, but text falls back: body text to the browser's
+sans-serif font, code to its default font.
 
 ## Contributing
 
