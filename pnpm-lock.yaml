@@ -286,7 +286,7 @@ importers:
       '@babel/core':
         specifier: ^8.0.0
         version: 8.0.5
-      '@epic-tokens/eds':
+      '@epicgames/eds-tokens':
         specifier: workspace:*
         version: link:../eds-tokens
       '@jest/globals':

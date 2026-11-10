@@ -1,11 +1,11 @@
-# @eds/react
+# @epicgames/eds-react
 
 React components for the web library of the Epic Design System.
 
 ## Usage
 
 ```tsx
-import { Button, lowDensityThemeClass } from "@eds/react";
+import { Button, lowDensityThemeClass } from "@epicgames/eds-react";
 
 const App = () => (
   <div className={lowDensityThemeClass}>
@@ -25,7 +25,7 @@ values:
 
 ```ts
 import { style } from "@vanilla-extract/css";
-import { themeVars } from "@eds/react";
+import { themeVars } from "@epicgames/eds-react";
 
 export const panel = style({
   background: themeVars.color.background.primary,
@@ -40,9 +40,9 @@ export const panel = style({
 The package can be imported from the root or by subpath:
 
 ```ts
-import { Button } from "@eds/react";
-import { Button } from "@eds/react/Button";
-import { CheckIcon } from "@eds/react/icons";
+import { Button } from "@epicgames/eds-react";
+import { Button } from "@epicgames/eds-react/Button";
+import { CheckIcon } from "@epicgames/eds-react/icons";
 ```
 
 Subpath imports let a bundler drop the rest of the library. The `exports` field maps

@@ -1,11 +1,11 @@
-import type tokensLowDensity from "@epic-tokens/eds/low-density/tokens";
+import type tokensLowDensity from "@epicgames/eds-tokens/low-density/tokens";
 
 type Tokens = typeof tokensLowDensity;
 
 /**
  * TODO(v4): remove this compatibility shim.
  *
- * `@epic-tokens/eds` restructured `color.transparent.palette.<color>` from a
+ * `@epicgames/eds-tokens` restructured `color.transparent.palette.<color>` from a
  * single opaque leaf into nested alpha steps `{ "010", "020", "040" }`.
  * Surfacing that shape directly on the public `themeVars` contract would be a
  * breaking change, because `themeVars.color.transparent.palette.<color>` has

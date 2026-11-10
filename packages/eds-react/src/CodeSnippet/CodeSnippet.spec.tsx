@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import React from "react";
-import CodeSnippet from "@eds/react/CodeSnippet";
+import CodeSnippet from "@epicgames/eds-react/CodeSnippet";
 import { commonTests } from "../../../../tests/common-test-utils";
 import javascript from "./languages/javascript";
 

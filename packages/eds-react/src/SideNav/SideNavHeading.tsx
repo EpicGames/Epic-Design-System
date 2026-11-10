@@ -2,7 +2,7 @@
 
 import React from "react";
 import { cx } from "classix";
-import Text from "@eds/react/Text";
+import Text from "@epicgames/eds-react/Text";
 import type { PolymorphicProps } from "../internal/htmlProps";
 import * as styles from "./SideNavHeading.css";
 

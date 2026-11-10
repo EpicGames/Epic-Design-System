@@ -1,5 +1,5 @@
 {
-  "name": "@epic-tokens/eds",
+  "name": "@epicgames/eds-tokens",
   "version": "2.1.0",
   "main": "dist/low-density/tokens.js",
   "types": "dist/low-density/tokens.d.ts",

@@ -15,7 +15,7 @@
  *   into its base, the flat value carries only the recipe's own class; the slot's
  *   JSDoc says so and points at the construction.
  *
- * Prefer the per-component subpath (`@eds/react/classes/Switch`) over this
+ * Prefer the per-component subpath (`@epicgames/eds-react/classes/Switch`) over this
  * barrel, so you import only the stylesheet you need.
  *
  * ## Reproducing an element

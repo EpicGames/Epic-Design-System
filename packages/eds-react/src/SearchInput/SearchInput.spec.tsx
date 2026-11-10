@@ -2,7 +2,7 @@ import React from "react";
 import { cx } from "classix";
 import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
-import SearchInput from "@eds/react/SearchInput";
+import SearchInput from "@epicgames/eds-react/SearchInput";
 import {
   commonTests,
   renderControlled,

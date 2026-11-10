@@ -7,8 +7,8 @@ import {
   type SyntaxHighlighterProps,
 } from "react-syntax-highlighter";
 
-import StackedSquaresIcon from "@eds/react/icons/StackedSquaresIcon";
-import CheckIcon from "@eds/react/icons/CheckIcon";
+import StackedSquaresIcon from "@epicgames/eds-react/icons/StackedSquaresIcon";
+import CheckIcon from "@epicgames/eds-react/icons/CheckIcon";
 import { type Props } from "../internal/htmlProps";
 import { useLocalization } from "../internal/useLocalization";
 import { useCopyToClipboard } from "../internal/useCopyToClipboard";
@@ -24,7 +24,7 @@ export type CodeSnippetProps = Props<
   "div",
   {
     /**
-     * The language pack for syntax highlighting. Import it from `@eds/react/CodeSnippet/languages/{language}`.
+     * The language pack for syntax highlighting. Import it from `@epicgames/eds-react/CodeSnippet/languages/{language}`.
      * Leave empty for plain text.
      */
     language?: CodeSnippetLanguagePack;

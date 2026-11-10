@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import Tag from "@eds/react/Tag";
-import { Icon } from "@eds/react/Icon";
+import Tag from "@epicgames/eds-react/Tag";
+import { Icon } from "@epicgames/eds-react/Icon";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { tagConstruction, type Variants } from "./tagConstruction";
 import { tagClasses } from "./tagClasses.css";

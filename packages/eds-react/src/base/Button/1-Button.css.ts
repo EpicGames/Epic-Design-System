@@ -258,5 +258,5 @@ globalStyle(
 // Exported types
 export type Variants = NonNullable<RecipeVariants<typeof baseButtonClasses>>;
 
-/** @deprecated Use `buttonClasses.size` from `@eds/react` instead */
+/** @deprecated Use `buttonClasses.size` from `@epicgames/eds-react` instead */
 export const buttonSizeClasses = baseButtonClasses.classNames.variants.size;

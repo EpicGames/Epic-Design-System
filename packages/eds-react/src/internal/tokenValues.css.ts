@@ -1,11 +1,11 @@
-import tokensLd from "@epic-tokens/eds/low-density/tokens";
-import tokensHd from "@epic-tokens/eds/high-density/tokens";
+import tokensLd from "@epicgames/eds-tokens/low-density/tokens";
+import tokensHd from "@epicgames/eds-tokens/high-density/tokens";
 
 /*
  * ⚠️ These are for the exceptional cases where we need a value from the tokens. Always favour using the themeVars.
  *
  * This is a `.css.ts` file, so it is processed on build-time and only exposes the cherry-picked values.
- * This way, we can keep `@epic-tokens/eds` as a devDependency and avoid it being included in the user's bundle.
+ * This way, we can keep `@epicgames/eds-tokens` as a devDependency and avoid it being included in the user's bundle.
  *
  * Be mindful of what you export here, as it can bloat the user bundle size.
  * */

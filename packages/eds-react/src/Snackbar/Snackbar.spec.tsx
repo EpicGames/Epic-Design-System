@@ -1,9 +1,9 @@
 import React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Snackbar from "@eds/react/Snackbar";
-import XMarkCircleFilledIcon from "@eds/react/icons/XMarkCircleFilledIcon";
-import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
+import Snackbar from "@epicgames/eds-react/Snackbar";
+import XMarkCircleFilledIcon from "@epicgames/eds-react/icons/XMarkCircleFilledIcon";
+import ExclamationTriangleFilledIcon from "@epicgames/eds-react/icons/ExclamationTriangleFilledIcon";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { EDSProvider } from "../EDSProvider";
 import { buildContainerProps } from "../Modal/utils/buildContainerProps";

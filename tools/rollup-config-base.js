@@ -86,20 +86,20 @@ export function suppressUseClientWarning(warning, warn) {
 export const baseExternal = [/node_modules/, "tslib"];
 
 /**
- * Esbuild plugin that redirects @eds/react to the standalone CJS theme-vars
+ * Esbuild plugin that redirects @epicgames/eds-react to the standalone CJS theme-vars
  * module during Vanilla Extract's build-time evaluation.
  *
- * VE evaluates .css.ts files at build time via esbuild. @eds/react's main
+ * VE evaluates .css.ts files at build time via esbuild. @epicgames/eds-react's main
  * entry pulls in all components and fails in Node.js. This redirect points
  * to the lightweight CJS module that only exports themeVars.
  *
- * Matches `@eds/react` (barrel) and `@eds/react/theme` (direct import
+ * Matches `@epicgames/eds-react` (barrel) and `@epicgames/eds-react/theme` (direct import
  * used by eds-charts .css.ts files).
  */
 export const edsReactThemeVarsRedirectPlugin = {
   name: "eds-react-theme-vars-redirect",
   setup(build) {
-    build.onResolve({ filter: /^@eds\/react(\/theme)?$/ }, () => ({
+    build.onResolve({ filter: /^@epicgames\/eds-react(\/theme)?$/ }, () => ({
       path: path.resolve("../eds-react/dist/theme-vars/theme-vars.cjs"),
     }));
   },

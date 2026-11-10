@@ -2,10 +2,10 @@
 
 import { cx } from "classix";
 import React from "react";
-import InfoCircleFilledIcon from "@eds/react/icons/InfoCircleFilledIcon";
-import CheckCircleFilledIcon from "@eds/react/icons/CheckCircleFilledIcon";
-import ExclamationCircleFilledIcon from "@eds/react/icons/ExclamationCircleFilledIcon";
-import XMarkCircleFilledIcon from "@eds/react/icons/XMarkCircleFilledIcon";
+import InfoCircleFilledIcon from "@epicgames/eds-react/icons/InfoCircleFilledIcon";
+import CheckCircleFilledIcon from "@epicgames/eds-react/icons/CheckCircleFilledIcon";
+import ExclamationCircleFilledIcon from "@epicgames/eds-react/icons/ExclamationCircleFilledIcon";
+import XMarkCircleFilledIcon from "@epicgames/eds-react/icons/XMarkCircleFilledIcon";
 import { type PolymorphicProps } from "../base/Box";
 import { type LinkProps } from "../Link";
 import { Text } from "../Text";

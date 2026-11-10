@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import Counter from "@eds/react/Counter";
+import Counter from "@epicgames/eds-react/Counter";
 import { Icon } from "../Icon";
 import { SideNavItemContent } from "./SideNavItemContent";
 

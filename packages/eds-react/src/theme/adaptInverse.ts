@@ -1,7 +1,7 @@
 /**
  * TODO(v4): remove this compatibility shim.
  *
- * `@epic-tokens/eds` exposes `color.foreground.inverse` as a nested
+ * `@epicgames/eds-tokens` exposes `color.foreground.inverse` as a nested
  * `{ primary, secondary }` group. Surfacing that shape directly on the public
  * `themeVars` contract would be a breaking change, because
  * `themeVars.color.foreground.inverse` has always been a (string) leaf.

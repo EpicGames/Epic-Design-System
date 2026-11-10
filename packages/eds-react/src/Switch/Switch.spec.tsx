@@ -1,7 +1,7 @@
 import userEvent from "@testing-library/user-event";
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import Switch from "@eds/react/Switch";
+import Switch from "@epicgames/eds-react/Switch";
 import {
   commonTests,
   renderControlled,

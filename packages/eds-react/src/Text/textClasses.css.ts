@@ -55,7 +55,7 @@ const { color, marginBlockEnd, noWrap, overflow } =
  * `textConstruction.root({ variant })`, which also carries the composed base
  * (family, weight, antialiasing) these single names cannot.
  *
- * Resolve every value from the `@eds/react` you have installed. The names are
+ * Resolve every value from the `@epicgames/eds-react` you have installed. The names are
  * generated at build time and carry a version-derived prefix, so a literal is
  * build- and version-scoped and may not survive an upgrade. The key is the
  * stable part: copying a resolved literal into a stylesheet, a test, or a

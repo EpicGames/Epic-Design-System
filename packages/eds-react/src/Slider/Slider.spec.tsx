@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import React from "react";
-import Slider from "@eds/react/Slider";
+import Slider from "@epicgames/eds-react/Slider";
 import { commonTests } from "../../../../tests/common-test-utils";
 
 window.ResizeObserver = jest.fn();

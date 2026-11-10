@@ -2,7 +2,7 @@
 
 import * as RadixCheckbox from "@radix-ui/react-checkbox";
 import React from "react";
-import { useControlled } from "@eds/react/internal/useControlled";
+import { useControlled } from "@epicgames/eds-react/internal/useControlled";
 import { baseCheckboxConstruction } from "./baseCheckboxConstruction";
 
 type CheckboxOwnProps = Pick<

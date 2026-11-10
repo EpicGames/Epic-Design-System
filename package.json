@@ -15,13 +15,13 @@
   },
   "scripts": {
     "build": "pnpm build:tokens && pnpm build:icons && pnpm build:react",
-    "build:tokens": "pnpm --filter @epic-tokens/eds build",
-    "build:icons": "pnpm --filter @epic-tokens/eds-icons build",
-    "build:react": "pnpm --filter @eds/react build",
+    "build:tokens": "pnpm --filter @epicgames/eds-tokens build",
+    "build:icons": "pnpm --filter @epicgames/eds-icons build",
+    "build:react": "pnpm --filter @epicgames/eds-react build",
     "clean": "pnpm -r clean",
     "pretest": "pnpm build:tokens",
     "test": "jest --projects packages/eds-react",
-    "test:types": "pnpm --filter @eds/react test:types"
+    "test:types": "pnpm --filter @epicgames/eds-react test:types"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",

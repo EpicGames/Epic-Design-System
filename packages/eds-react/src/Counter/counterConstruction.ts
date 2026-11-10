@@ -60,7 +60,7 @@ export interface CounterConstruction {
  *   badged child, the badge is a plain in-flow element and `rootContainer` is
  *   omitted entirely.
  * - When `dot` is set, the badge's only content must be a `VisuallyHidden`
- *   element (`@eds/react/classes/VisuallyHidden`) holding the dot's label,
+ *   element (`@epicgames/eds-react/classes/VisuallyHidden`) holding the dot's label,
  *   carrying no class of `Counter`'s own — a dot badge renders no visible
  *   value text, so that element is what gives it an accessible name.
  *

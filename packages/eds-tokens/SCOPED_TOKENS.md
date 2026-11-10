@@ -1,6 +1,6 @@
 # Class-Scoped Design Tokens
 
-In addition to the standard `:root`-scoped CSS custom properties (`tokens.css`), the `@epic-tokens/eds` package now provides class-scoped versions (`tokens.scoped.css`) that allow you to target specific themes using CSS class selectors.
+In addition to the standard `:root`-scoped CSS custom properties (`tokens.css`), the `@epicgames/eds-tokens` package now provides class-scoped versions (`tokens.scoped.css`) that allow you to target specific themes using CSS class selectors.
 
 ## Purpose
 
@@ -8,8 +8,8 @@ Class-scoped tokens solve a key challenge in incremental migrations and multi-th
 
 ## Available Files
 
-- `@epic-tokens/eds/low-density/tokens.scoped.css` - Low density theme scoped to `.eds-low-density-theme`
-- `@epic-tokens/eds/high-density/tokens.scoped.css` - High density theme scoped to `.eds-high-density-theme`
+- `@epicgames/eds-tokens/low-density/tokens.scoped.css` - Low density theme scoped to `.eds-low-density-theme`
+- `@epicgames/eds-tokens/high-density/tokens.scoped.css` - High density theme scoped to `.eds-high-density-theme`
 
 ## Usage
 
@@ -17,7 +17,7 @@ Class-scoped tokens solve a key challenge in incremental migrations and multi-th
 
 ```css
 /* Import the class-scoped tokens */
-@import '@epic-tokens/eds/low-density/tokens.scoped.css';
+@import '@epicgames/eds-tokens/low-density/tokens.scoped.css';
 ```
 
 ### Apply Theme to Container
@@ -50,7 +50,7 @@ During an incremental migration, you can use class-scoped tokens for specific co
 ### Custom Theme Targeting in SASS
 
 ```scss
-@use "@epic-tokens/eds/low-density/tokens.scoped.css";
+@use "@epicgames/eds-tokens/low-density/tokens.scoped.css";
 
 .my-custom-component {
   // Target elements within the low-density theme
@@ -103,15 +103,15 @@ During an incremental migration, you can use class-scoped tokens for specific co
 
 **Use case**: Targeted theme applied to specific containers or during incremental migrations
 
-## Relationship to `@eds/react`
+## Relationship to `@epicgames/eds-react`
 
-Note that `@eds/react` uses Vanilla Extract's `createTheme()` which generates its own scoped class names (like `lowDensityThemeClass`). These class-scoped raw tokens are intended for:
+Note that `@epicgames/eds-react` uses Vanilla Extract's `createTheme()` which generates its own scoped class names (like `lowDensityThemeClass`). These class-scoped raw tokens are intended for:
 
 1. **Non-React consumers** who want class-scoped tokens without Vanilla Extract
 2. **Incremental migrations** where you're adopting EDS tokens gradually
 3. **Custom styling** outside of React components
 
-If you're using `@eds/react` components, prefer using the React package's theme classes via `EDSProvider`.
+If you're using `@epicgames/eds-react` components, prefer using the React package's theme classes via `EDSProvider`.
 
 ## Technical Details
 

@@ -1,4 +1,4 @@
-# @epic-tokens/eds
+# @epicgames/eds-tokens
 
 The design tokens behind the Epic Design System, built with
 [Style Dictionary](https://styledictionary.com/) from the JSON sources in `properties/`.
@@ -21,7 +21,7 @@ change propagates through semantics to components without any of them being edit
 The library builds two complete sets, `low-density` and `high-density`. They share the
 primitive palette and differ in the dimension, spacing and typography scales, so the
 same interface can be rendered compactly or comfortably without changing component
-code. `@eds/react` exposes each as a theme class.
+code. `@epicgames/eds-react` exposes each as a theme class.
 
 ## Consuming the output
 
@@ -29,15 +29,15 @@ Each density is emitted as JavaScript, ESM, TypeScript declarations, CSS custom
 properties, Sass and nested JSON:
 
 ```ts
-import tokens from "@epic-tokens/eds/low-density/tokens";
+import tokens from "@epicgames/eds-tokens/low-density/tokens";
 ```
 
 ```css
-@import "@epic-tokens/eds/low-density/tokens.css";
+@import "@epicgames/eds-tokens/low-density/tokens.css";
 ```
 
 ```scss
-@use "@epic-tokens/eds/low-density/tokens.scss";
+@use "@epicgames/eds-tokens/low-density/tokens.scss";
 ```
 
 The plain `tokens.css` declares its custom properties on `:root`. The `tokens.scoped.css`

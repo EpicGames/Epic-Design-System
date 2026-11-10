@@ -52,7 +52,7 @@ export interface LinkConstruction {
  * - The external-link accessible label (`externalLabel`) follows the same
  *   split: with `icon` explicitly `null`, it renders as plain, visible text
  *   with no class of its own; otherwise (no `icon`, or an `icon` provided)
- *   it uses `@eds/react/classes/VisuallyHidden`'s `root` class with no class
+ *   it uses `@epicgames/eds-react/classes/VisuallyHidden`'s `root` class with no class
  *   layered on top by `Link` — see that contract for its shape.
  * - Default `:visited` styling depends on ancestor nesting — see Runtime-set
  *   attributes.
@@ -70,7 +70,7 @@ export interface LinkConstruction {
  *
  * - `visitedLinkColor` left unset relies on ancestor nesting rather than a
  *   class or attribute: nested under `h1`–`h6`, `p`, `span`, `ul`, `ol`, `dl`,
- *   `code`, or an element carrying `@eds/react/classes/Text`'s `root` class,
+ *   `code`, or an element carrying `@epicgames/eds-react/classes/Text`'s `root` class,
  *   the default matches `visitedLinkColor: true`; outside all of those, the
  *   default is unstyled (inherits color). Browsers additionally restrict
  *   `:visited` to the `color` property and never expose its matched state to

@@ -1,7 +1,7 @@
 import React from "react";
 import { cx } from "classix";
 import { render, screen } from "@testing-library/react";
-import IconButton from "@eds/react/IconButton";
+import IconButton from "@epicgames/eds-react/IconButton";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { progressIndicatorConstruction } from "../ProgressIndicator/progressIndicatorConstruction";
 import { iconButtonConstruction } from "./iconButtonConstruction";

@@ -1,4 +1,4 @@
-import TextField from "@eds/react/TextField";
+import TextField from "@epicgames/eds-react/TextField";
 import React from "react";
 import { expectError, expectType } from "tsd-lite";
 

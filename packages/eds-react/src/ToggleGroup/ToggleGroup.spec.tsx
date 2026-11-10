@@ -1,10 +1,10 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import BulletListIcon from "@eds/react/icons/BulletListIcon";
-import CalendarIcon from "@eds/react/icons/CalendarIcon";
-import Toggle from "@eds/react/Toggle";
-import ToggleGroup from "@eds/react/ToggleGroup";
+import BulletListIcon from "@epicgames/eds-react/icons/BulletListIcon";
+import CalendarIcon from "@epicgames/eds-react/icons/CalendarIcon";
+import Toggle from "@epicgames/eds-react/Toggle";
+import ToggleGroup from "@epicgames/eds-react/ToggleGroup";
 import { commonTests } from "../../../../tests/common-test-utils";
 
 commonTests(

@@ -2,7 +2,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Button from "@eds/react/Button";
+import Button from "@epicgames/eds-react/Button";
 import { commonTests } from "../../../../tests/common-test-utils";
 import {
   buttonConstruction,

@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import Stack from "@eds/react/Stack";
+import Stack from "@epicgames/eds-react/Stack";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { stackConstruction } from "./stackConstruction";
 

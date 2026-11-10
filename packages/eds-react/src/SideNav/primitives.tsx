@@ -3,7 +3,7 @@
 
 import { cx } from "classix";
 import React from "react";
-import type { IconProps } from "@eds/react/Icon";
+import type { IconProps } from "@epicgames/eds-react/Icon";
 import type { PolymorphicProps } from "../internal/htmlProps";
 import { mergeRefs } from "../internal/mergeRefs";
 import { getDisabledClickHandlers } from "../internal/disabledClickHandlers";

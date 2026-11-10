@@ -1,8 +1,8 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import CalendarIcon from "@eds/react/icons/CalendarIcon";
-import SegmentedControl from "@eds/react/SegmentedControl";
+import CalendarIcon from "@epicgames/eds-react/icons/CalendarIcon";
+import SegmentedControl from "@epicgames/eds-react/SegmentedControl";
 import { Segment } from "./Segment";
 
 describe("Segment branch coverage", () => {

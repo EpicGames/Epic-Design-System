@@ -20,7 +20,7 @@ const jestConfig: JestConfigWithTsJest = {
       "@vanilla-extract/jest-transform",
       {
         esbuildOptions: {
-          external: ["@epic-tokens/eds/*"],
+          external: ["@epicgames/eds-tokens/*"],
         },
       },
     ],

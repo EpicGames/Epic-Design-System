@@ -1,7 +1,7 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { createVar } from "@vanilla-extract/css";
 import type { RecipeVariants } from "@vanilla-extract/recipes";
-import tokens from "@epic-tokens/eds";
+import tokens from "@epicgames/eds-tokens";
 import { themeVars } from "../theme";
 import { textVariants as textVariantsClasses } from "../Text/variant-styles";
 import { linkClasses, linkFontSizes } from "../Link/Link.css";

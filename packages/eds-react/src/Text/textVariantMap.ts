@@ -1,4 +1,4 @@
-import type { TextVariantType } from "@eds/react/classes";
+import type { TextVariantType } from "@epicgames/eds-react/classes";
 
 export const TextVariantMap: Record<
   TextVariantType,

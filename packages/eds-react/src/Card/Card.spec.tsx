@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import Card from "@eds/react/Card";
+import Card from "@epicgames/eds-react/Card";
 import { commonTests } from "../../../../tests/common-test-utils";
 
 const template = (

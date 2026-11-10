@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import MinusIcon from "@eds/react/icons/MinusIcon";
-import PlusIcon from "@eds/react/icons/PlusIcon";
+import MinusIcon from "@epicgames/eds-react/icons/MinusIcon";
+import PlusIcon from "@epicgames/eds-react/icons/PlusIcon";
 import { Stack } from "../Stack";
 import { Divider } from "../Divider";
 import { IconButton } from "../IconButton";

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import React from "react";
-import Radio from "@eds/react/Radio";
-import RadioGroup from "@eds/react/RadioGroup";
+import Radio from "@epicgames/eds-react/Radio";
+import RadioGroup from "@epicgames/eds-react/RadioGroup";
 import {
   commonTests,
   renderControlled,

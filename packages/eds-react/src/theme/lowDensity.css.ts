@@ -1,4 +1,4 @@
-import tokensLowDensity from "@epic-tokens/eds/low-density/tokens";
+import tokensLowDensity from "@epicgames/eds-tokens/low-density/tokens";
 import { assignVars, style } from "@vanilla-extract/css";
 import { themeVars } from "./themeVars.css";
 import internalTokens from "./internalTokens.css";

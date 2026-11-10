@@ -19,10 +19,10 @@ const jestConfig: JestConfigWithTsJest = {
     ],
   },
   moduleNameMapper: {
-    "^@eds/react(.*)$": "<rootDir>/../../packages/eds-react/src$1",
-    "^@epic-tokens/eds/primitive-tokens-metadata.json$":
+    "^@epicgames/eds-react(.*)$": "<rootDir>/../../packages/eds-react/src$1",
+    "^@epicgames/eds-tokens/primitive-tokens-metadata.json$":
       "<rootDir>/../../packages/eds-tokens/dist/primitive-tokens-metadata.json",
-    "^@epic-tokens/eds/semantic-tokens-metadata.json$":
+    "^@epicgames/eds-tokens/semantic-tokens-metadata.json$":
       "<rootDir>/../../packages/eds-tokens/dist/semantic-tokens-metadata.json",
   },
   extensionsToTreatAsEsm: [".ts", ".tsx"],

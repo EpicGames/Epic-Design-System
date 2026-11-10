@@ -2,14 +2,14 @@
 
 The web component libraries of the Epic Design System.
 
-This repository is a snapshot of the EDS v3 web packages, cut from the `@eds/react`
-v3.9.0 release. It carries the source, tests and build pipeline for three packages:
+This repository is a snapshot of the EDS v3 web packages, cut from the EDS v3.9.0
+release. It carries the source, tests and build pipeline for three packages:
 
 | Package | Description |
 | --- | --- |
-| [`@eds/react`](./packages/eds-react) | React component library |
-| [`@epic-tokens/eds`](./packages/eds-tokens) | Design tokens, emitted as JS, CSS, Sass and JSON |
-| [`@epic-tokens/eds-icons`](./packages/eds-icons) | SVG icon library backing `@eds/react` |
+| [`@epicgames/eds-react`](./packages/eds-react) | React component library |
+| [`@epicgames/eds-tokens`](./packages/eds-tokens) | Design tokens, emitted as JS, CSS, Sass and JSON |
+| [`@epicgames/eds-icons`](./packages/eds-icons) | SVG icon library backing `@epicgames/eds-react` |
 
 ## Installing
 
@@ -17,19 +17,19 @@ All three packages are published to the public npm registry under the MIT licens
 For the component library:
 
 ```sh
-npm install @eds/react
+npm install @epicgames/eds-react
 ```
 
-`@eds/react` expects `react`, `react-dom` and `react-is` (18 or 19) as peer
+`@epicgames/eds-react` expects `react`, `react-dom` and `react-is` (18 or 19) as peer
 dependencies. Tokens and icons are built into the package; icons are exported from
-`@eds/react/icons/*`. Install `@epic-tokens/eds` or `@epic-tokens/eds-icons` only to
+`@epicgames/eds-react/icons/*`. Install `@epicgames/eds-tokens` or `@epicgames/eds-icons` only to
 use the tokens or SVGs on their own.
 
 ## Using the packages
 
-`@eds/react` ships as ESM with TypeScript types. Components are styled with
+`@epicgames/eds-react` ships as ESM with TypeScript types. Components are styled with
 [Vanilla Extract](https://vanilla-extract.style/), so the theme is a set of CSS custom
-properties: apply a density theme class from `@eds/react` to a root element and the
+properties: apply a density theme class from `@epicgames/eds-react` to a root element and the
 component styles resolve against it.
 
 See each package's README for its own exports and usage.

@@ -44,10 +44,10 @@ import {
   type CalendarProps,
 } from "react-aria-components";
 import { type DateValue, useButton } from "react-aria";
-import CalendarIcon from "@eds/react/icons/CalendarIcon";
-import ChevronLeftIcon from "@eds/react/icons/ChevronLeftIcon";
-import ChevronRightIcon from "@eds/react/icons/ChevronRightIcon";
-import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
+import CalendarIcon from "@epicgames/eds-react/icons/CalendarIcon";
+import ChevronLeftIcon from "@epicgames/eds-react/icons/ChevronLeftIcon";
+import ChevronRightIcon from "@epicgames/eds-react/icons/ChevronRightIcon";
+import ExclamationTriangleFilledIcon from "@epicgames/eds-react/icons/ExclamationTriangleFilledIcon";
 import { IconButton, type IconButtonProps } from "../IconButton";
 import { HelperText } from "../HelperText";
 import { type Props } from "../internal/htmlProps";

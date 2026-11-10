@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Pagination from "@eds/react/Pagination";
+import Pagination from "@epicgames/eds-react/Pagination";
 import { commonTests } from "../../../../tests/common-test-utils";
 
 commonTests(

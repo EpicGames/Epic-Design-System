@@ -110,12 +110,12 @@ export interface AlertInlineConstruction {
  *   is `Icon` under the hood, which is why `icon` composes
  *   `iconConstruction.root()`.
  * - `AlertInline` renders `XButton` for the dismiss button — see
- *   `@eds/react/classes/XButton`. It passes `size="md"` and `inverse` equal to
+ *   `@epicgames/eds-react/classes/XButton`. It passes `size="md"` and `inverse` equal to
  *   `emphasis === "high"`, with no additional class layered on top, so
  *   `xButtonConstruction.root({ size: "md", inverse })` alone is the complete
  *   value; `buttonContainer` above is only the wrapper around it.
  * - A `links` element is supplied by the consumer, not rendered by
- *   `AlertInline` itself — see `@eds/react/classes/Link`. `AlertInline` sets
+ *   `AlertInline` itself — see `@epicgames/eds-react/classes/Link`. `AlertInline` sets
  *   `size="sm"` as a prop on the consumer's element (not as a class) and
  *   merges `link` into its `className`; `variant` and `visitedLinkColor`
  *   stay whatever the consumer's own `Link` props already resolve to. The

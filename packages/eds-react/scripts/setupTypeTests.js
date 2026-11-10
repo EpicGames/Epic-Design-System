@@ -90,7 +90,7 @@ for (const component of components) {
     ? genericArgsForComponents[component] || `<"div">`
     : "";
   const propsType = `${component}Props${genericArgs}`;
-  lines.push(`import type { ${component}Props } from "@eds/react";`);
+  lines.push(`import type { ${component}Props } from "@epicgames/eds-react";`);
 
   if (!providerComponents.includes(component)) {
     lines.push(`expectType<string | undefined>(({} as ${propsType}).id);`);

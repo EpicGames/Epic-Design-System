@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import Stepper from "@eds/react/Stepper";
+import Stepper from "@epicgames/eds-react/Stepper";
 import { commonTests } from "../../../../tests/common-test-utils";
 
 window.ResizeObserver = jest.fn();
