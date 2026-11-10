@@ -10,9 +10,9 @@ const InputMask = React.lazy(
     }>
 );
 /* eslint-enable @typescript-eslint/no-explicit-any */
-import EyeIcon from "@eds/react/icons/EyeIcon";
-import EyeSlashIcon from "@eds/react/icons/EyeSlashIcon";
-import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
+import EyeIcon from "@epicgames/eds-react/icons/EyeIcon";
+import EyeSlashIcon from "@epicgames/eds-react/icons/EyeSlashIcon";
+import ExclamationTriangleFilledIcon from "@epicgames/eds-react/icons/ExclamationTriangleFilledIcon";
 import { mergeRefs } from "../internal/mergeRefs";
 import { DevConsole } from "../internal/devConsole";
 import { Label } from "../internal/Label";

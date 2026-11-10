@@ -2,7 +2,7 @@
 
 import React from "react";
 import { cx } from "classix";
-import { themeVars } from "@eds/react/theme";
+import { themeVars } from "@epicgames/eds-react/theme";
 import { mergeRefs } from "../internal/mergeRefs";
 import { useFocusScope } from "../internal/FocusScope";
 import { Skeleton } from "../Skeleton";

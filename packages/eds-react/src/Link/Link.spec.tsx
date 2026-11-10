@@ -3,7 +3,7 @@ import React from "react";
 import { cx } from "classix";
 import { act, render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
-import Link from "@eds/react/Link";
+import Link from "@epicgames/eds-react/Link";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { visuallyHiddenConstruction } from "../base/VisuallyHidden/visuallyHiddenConstruction";
 import {

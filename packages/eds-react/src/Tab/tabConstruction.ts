@@ -63,7 +63,7 @@ export interface TabConstruction {
  *   — reproduced automatically as long as the root is not a `<button>`.
  * - The active-tab underline is a `::before` pseudo-element on the root, not
  *   a real child — it needs no slot of its own, but see `Tabs`'
- *   `@eds/react/classes/Tabs` contract for the animated indicator it is
+ *   `@epicgames/eds-react/classes/Tabs` contract for the animated indicator it is
  *   paired with.
  *
  * ## ARIA

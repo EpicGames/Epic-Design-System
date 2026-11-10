@@ -1,9 +1,9 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import AlertBanner from "@eds/react/AlertBanner";
-import XMarkCircleFilledIcon from "@eds/react/icons/XMarkCircleFilledIcon";
-import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
+import AlertBanner from "@epicgames/eds-react/AlertBanner";
+import XMarkCircleFilledIcon from "@epicgames/eds-react/icons/XMarkCircleFilledIcon";
+import ExclamationTriangleFilledIcon from "@epicgames/eds-react/icons/ExclamationTriangleFilledIcon";
 import { commonTests } from "../../../../tests/common-test-utils";
 
 // Extract the canonical `d` path data for an icon component so icon assertions

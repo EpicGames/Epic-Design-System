@@ -1,5 +1,5 @@
-import tokensLowDensity from "@epic-tokens/eds/low-density/tokens";
-import tokensHighDensity from "@epic-tokens/eds/high-density/tokens";
+import tokensLowDensity from "@epicgames/eds-tokens/low-density/tokens";
+import tokensHighDensity from "@epicgames/eds-tokens/high-density/tokens";
 
 const tokens = {
   lowDensity: {

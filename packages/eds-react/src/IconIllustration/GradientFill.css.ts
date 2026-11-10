@@ -1,4 +1,4 @@
-import tokens from "@epic-tokens/eds";
+import tokens from "@epicgames/eds-tokens";
 
 export type GradientKey = keyof typeof tokens.gradientComponents;
 type GradientToken = {

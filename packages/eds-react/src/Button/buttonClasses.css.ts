@@ -52,7 +52,7 @@ const { size, fullWidth, loading } = baseButtonClasses.classNames.variants;
  * Single class names for targeting `Button` from a consumer's own stylesheets.
  *
  * This object is read by the SCSS extractor (`rollup.config.js`) and published
- * as `@eds/react/button-classes.scss`, so it must stay a plain object literal
+ * as `@epicgames/eds-react/button-classes.scss`, so it must stay a plain object literal
  * whose leaf values are single class names. The extractor `eval()`s the
  * declaration and interpolates each leaf into SCSS without invoking it, so a
  * callable value here would ship its own source text as a `$var` value with no

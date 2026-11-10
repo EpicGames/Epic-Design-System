@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Chip from "@eds/react/Chip";
+import Chip from "@epicgames/eds-react/Chip";
 import { commonTests } from "../../../../tests/common-test-utils";
 
 commonTests(<Chip removeLabel="Remove label" label="Label" />);

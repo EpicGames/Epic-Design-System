@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import TextField from "@eds/react/TextField";
+import TextField from "@epicgames/eds-react/TextField";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { type TextFieldProps } from "./TextField";
 import { textFieldClasses } from "./textFieldClasses.css";

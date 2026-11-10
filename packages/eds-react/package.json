@@ -1,5 +1,5 @@
 {
-  "name": "@eds/react",
+  "name": "@epicgames/eds-react",
   "version": "3.9.0",
   "type": "module",
   "description": "React components library for the Epic Design System",
@@ -91,7 +91,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.0.0",
-    "@epic-tokens/eds": "workspace:*",
+    "@epicgames/eds-tokens": "workspace:*",
     "@jest/globals": "30.4.1",
     "@rollup/plugin-babel": "^7.0.0",
     "@rollup/plugin-node-resolve": "16.0.3",
@@ -149,7 +149,7 @@
     "build": "rollup -c --silent",
     "postbuild": "pnpm run verify:class-contracts",
     "verify:class-contracts": "node scripts/verify-class-contracts.mjs",
-    "pretest": "pnpm --filter @epic-tokens/eds build",
+    "pretest": "pnpm --filter @epicgames/eds-tokens build",
     "test": "jest && pnpm test:types",
     "test:types": "node scripts/setupTypeTests.js && jest --config jest.config.typetest.ts",
     "test:update": "pnpm test -- -u",

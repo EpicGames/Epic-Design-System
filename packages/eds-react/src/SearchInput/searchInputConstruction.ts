@@ -1,6 +1,6 @@
 // SearchInput composes no other published component's construction: the
 // clear button is a separate `XButton` element with its own contract
-// (`@eds/react/classes/XButton`), reached by JSDoc reference below rather
+// (`@epicgames/eds-react/classes/XButton`), reached by JSDoc reference below rather
 // than by importing `xButtonConstruction` here (its slots are already
 // published, so this change's "sub-component with its own contract" rule
 // says to point at it and stop, not duplicate it). `./SearchInput.css` is
@@ -50,7 +50,7 @@ export interface SearchInputConstruction {
    * The positioning class applied directly to the clear button's `className`.
    * This is only `SearchInput`'s own class for that element — the button's
    * visual styling comes from `XButton`'s own root class, composed onto the
-   * same element by `XButton` itself. See `@eds/react/classes/XButton` for
+   * same element by `XButton` itself. See `@epicgames/eds-react/classes/XButton` for
    * that construction; `SearchInput` renders it with `variant="solid"`,
    * `size="xs"`.
    */
@@ -89,7 +89,7 @@ export interface SearchInputConstruction {
  *
  * - `disabled`, `required`, and `value` on `input`, managed natively by React.
  * - The clear button's disabled visual state is entirely
- *   `data-disabled="true"`-driven, per `@eds/react/classes/XButton`'s
+ *   `data-disabled="true"`-driven, per `@epicgames/eds-react/classes/XButton`'s
  *   contract — its stylesheet's disabled and hover selectors never match
  *   `:disabled`. `SearchInput` passes its own `disabled` prop through to both
  *   `input`'s native `disabled` attribute and the clear button's

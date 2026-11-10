@@ -21,8 +21,8 @@
     "outDir": "dist",
     "baseUrl": ".",
     "paths": {
-      "@eds/react": ["./src"],
-      "@eds/react/*": ["./src/*"]
+      "@epicgames/eds-react": ["./src"],
+      "@epicgames/eds-react/*": ["./src/*"]
     },
     "types": ["react", "react-dom", "node"]
   }

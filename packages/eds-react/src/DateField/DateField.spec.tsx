@@ -1,8 +1,8 @@
 import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import DateField from "@eds/react/DateField";
-import Modal, { ModalContent } from "@eds/react/Modal";
+import DateField from "@epicgames/eds-react/DateField";
+import Modal, { ModalContent } from "@epicgames/eds-react/Modal";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { EDSProvider } from "../EDSProvider";
 import { lowDensityThemeClass } from "../theme";

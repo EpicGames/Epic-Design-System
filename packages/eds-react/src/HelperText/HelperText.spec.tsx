@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import HelperText from "@eds/react/HelperText";
+import HelperText from "@epicgames/eds-react/HelperText";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { helperTextConstruction } from "./helperTextConstruction";
 

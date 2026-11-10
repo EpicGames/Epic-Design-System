@@ -13,7 +13,7 @@ import {
   DateSegment,
 } from "react-aria-components";
 import { type ZonedDateTime, type Time } from "@internationalized/date";
-import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
+import ExclamationTriangleFilledIcon from "@epicgames/eds-react/icons/ExclamationTriangleFilledIcon";
 import type { Props } from "../internal/htmlProps";
 import { DevConsole } from "../internal/devConsole";
 

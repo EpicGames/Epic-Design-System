@@ -2,8 +2,8 @@
 
 import React from "react";
 import { cx } from "classix";
-import ChevronLeftIcon from "@eds/react/icons/ChevronLeftIcon";
-import ChevronRightIcon from "@eds/react/icons/ChevronRightIcon";
+import ChevronLeftIcon from "@epicgames/eds-react/icons/ChevronLeftIcon";
+import ChevronRightIcon from "@epicgames/eds-react/icons/ChevronRightIcon";
 import { type PolymorphicProps } from "../internal/htmlProps";
 import {
   noInlineLink,

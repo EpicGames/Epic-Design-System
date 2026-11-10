@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import AccordionGroup from "@eds/react/AccordionGroup";
-import { Accordion } from "@eds/react/Accordion";
+import AccordionGroup from "@epicgames/eds-react/AccordionGroup";
+import { Accordion } from "@epicgames/eds-react/Accordion";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { stackConstruction } from "../Stack/stackConstruction";
 import { accordionGroupConstruction } from "./accordionGroupConstruction";

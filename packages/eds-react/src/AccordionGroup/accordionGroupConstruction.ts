@@ -21,7 +21,7 @@ export interface AccordionGroupConstruction {
   /**
    * Complete class string for the root element, composed entirely from
    * `Stack` — `AccordionGroup` adds no class of its own here. See
-   * `@eds/react/classes/Stack`.
+   * `@epicgames/eds-react/classes/Stack`.
    */
   root: (variants?: AccordionGroupRootVariants) => string;
   /**

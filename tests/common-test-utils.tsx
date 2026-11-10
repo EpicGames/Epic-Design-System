@@ -4,7 +4,7 @@ import fs from "fs";
 import { render } from "@testing-library/react";
 import { axe } from "jest-axe";
 import React from "react";
-import { lowDensityThemeClass } from "@eds/react/theme";
+import { lowDensityThemeClass } from "@epicgames/eds-react/theme";
 import { EDSProvider } from "../packages/eds-react/src/EDSProvider";
 import { SnackbarProvider } from "../packages/eds-react/src/Snackbar";
 

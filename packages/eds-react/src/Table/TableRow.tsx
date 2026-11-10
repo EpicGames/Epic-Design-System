@@ -3,8 +3,8 @@
 
 import React, { useId } from "react";
 import { cx } from "classix";
-import ChevronDownIcon from "@eds/react/icons/ChevronDownIcon";
-import ChevronUpIcon from "@eds/react/icons/ChevronUpIcon";
+import ChevronDownIcon from "@epicgames/eds-react/icons/ChevronDownIcon";
+import ChevronUpIcon from "@epicgames/eds-react/icons/ChevronUpIcon";
 import { mergeRefs } from "../internal/mergeRefs";
 import { getValidChildren } from "../internal/getValidChildren";
 import {

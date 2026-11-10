@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { IconProps } from "@eds/react/Icon";
+import type { IconProps } from "@epicgames/eds-react/Icon";
 import Text from "../Text";
 import { isIcon } from "../internal/isIcon";
 import { isCounter } from "../internal/isCounter";

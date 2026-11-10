@@ -2,8 +2,8 @@
 
 import React, { useId } from "react";
 import { cx } from "classix";
-import MinusIcon from "@eds/react/icons/MinusIcon";
-import PlusIcon from "@eds/react/icons/PlusIcon";
+import MinusIcon from "@epicgames/eds-react/icons/MinusIcon";
+import PlusIcon from "@epicgames/eds-react/icons/PlusIcon";
 import { type Props } from "../internal/htmlProps";
 import { IconButton } from "../IconButton";
 import { Stack } from "../Stack";

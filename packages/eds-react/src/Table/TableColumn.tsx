@@ -2,9 +2,9 @@
 
 import React, { useId } from "react";
 import { cx } from "classix";
-import ArrowUpArrowDownVerticalIcon from "@eds/react/icons/ArrowUpArrowDownVerticalIcon";
-import ArrowUpIcon from "@eds/react/icons/ArrowUpIcon";
-import ArrowDownIcon from "@eds/react/icons/ArrowDownIcon";
+import ArrowUpArrowDownVerticalIcon from "@epicgames/eds-react/icons/ArrowUpArrowDownVerticalIcon";
+import ArrowUpIcon from "@epicgames/eds-react/icons/ArrowUpIcon";
+import ArrowDownIcon from "@epicgames/eds-react/icons/ArrowDownIcon";
 import {
   type Sortable,
   type BaseOrder,

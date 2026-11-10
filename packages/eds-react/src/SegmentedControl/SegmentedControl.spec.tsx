@@ -1,9 +1,9 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import BulletListIcon from "@eds/react/icons/BulletListIcon";
-import CalendarIcon from "@eds/react/icons/CalendarIcon";
-import SegmentedControl from "@eds/react/SegmentedControl";
+import BulletListIcon from "@epicgames/eds-react/icons/BulletListIcon";
+import CalendarIcon from "@epicgames/eds-react/icons/CalendarIcon";
+import SegmentedControl from "@epicgames/eds-react/SegmentedControl";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { group as segmentedControlGroup } from "./SegmentedControl.css";
 import { item as segmentItem } from "./Segment.css";

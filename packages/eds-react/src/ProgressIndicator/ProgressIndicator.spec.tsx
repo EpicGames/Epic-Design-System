@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import ProgressIndicator from "@eds/react/ProgressIndicator";
+import ProgressIndicator from "@epicgames/eds-react/ProgressIndicator";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { progressIndicatorConstruction } from "./progressIndicatorConstruction";
 

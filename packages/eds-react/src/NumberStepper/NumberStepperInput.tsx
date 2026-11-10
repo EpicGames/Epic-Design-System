@@ -2,7 +2,7 @@
 
 import React from "react";
 import { cx } from "classix";
-import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
+import ExclamationTriangleFilledIcon from "@epicgames/eds-react/icons/ExclamationTriangleFilledIcon";
 import { type Props } from "../internal/htmlProps";
 import { Stack } from "../Stack";
 import { themeVars } from "../theme/themeVars.css";

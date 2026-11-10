@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import React from "react";
-import SlidersHorizontalIcon from "@eds/react/icons/SlidersHorizontalIcon";
-import EllipsisHorizontalIcon from "@eds/react/icons/EllipsisHorizontalIcon";
-import PencilIcon from "@eds/react/icons/PencilIcon";
-import SlashCircleIcon from "@eds/react/icons/SlashCircleIcon";
-import Button from "@eds/react/Button";
+import SlidersHorizontalIcon from "@epicgames/eds-react/icons/SlidersHorizontalIcon";
+import EllipsisHorizontalIcon from "@epicgames/eds-react/icons/EllipsisHorizontalIcon";
+import PencilIcon from "@epicgames/eds-react/icons/PencilIcon";
+import SlashCircleIcon from "@epicgames/eds-react/icons/SlashCircleIcon";
+import Button from "@epicgames/eds-react/Button";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { Menu } from "./Menu";
 import { MenuItem } from "./MenuItem";

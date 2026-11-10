@@ -1,6 +1,6 @@
 import React from "react";
 import { cx } from "classix";
-import ExclamationTriangleFilledIcon from "@eds/react/icons/ExclamationTriangleFilledIcon";
+import ExclamationTriangleFilledIcon from "@epicgames/eds-react/icons/ExclamationTriangleFilledIcon";
 import { Text, type TextProps } from "../Text";
 import { helperTextOwnClasses, type Variants } from "./helperTextConstruction";
 

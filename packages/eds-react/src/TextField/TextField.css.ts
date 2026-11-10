@@ -6,7 +6,7 @@ import {
   style,
   globalStyle,
 } from "@vanilla-extract/css";
-import tokens from "@epic-tokens/eds";
+import tokens from "@epicgames/eds-tokens";
 import { themeVars } from "../theme";
 import { baseStyles, resetStyles } from "../internal/0-baseStyles.css";
 import { uiMD } from "../Text/variant-styles/ui.css";

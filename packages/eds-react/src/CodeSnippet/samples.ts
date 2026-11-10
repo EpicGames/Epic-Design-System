@@ -1,5 +1,5 @@
 export const sampleReact = `import React, { useState } from 'react';
-import { Button, Text, Card } from '@eds/react';
+import { Button, Text, Card } from '@epicgames/eds-react';
 
 interface User {
   id: string;
@@ -80,11 +80,11 @@ A **design system** for consistent user interfaces.
 ## Quick Start
 
 \`\`\`bash
-npm install @eds/react
+npm install @epicgames/eds-react
 \`\`\`
 
 \`\`\`tsx
-import { Button, Card } from '@eds/react';
+import { Button, Card } from '@epicgames/eds-react';
 
 function App() {
   return (

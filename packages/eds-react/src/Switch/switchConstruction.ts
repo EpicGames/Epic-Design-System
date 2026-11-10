@@ -151,7 +151,7 @@ export interface SwitchConstruction {
  * still render, at the default size's artwork, for you to scale.
  *
  * To reapply an EDS type ramp to an element you render yourself, use
- * `textConstruction.root({ variant })` from `@eds/react/classes/Text` — it
+ * `textConstruction.root({ variant })` from `@epicgames/eds-react/classes/Text` — it
  * carries the ramp's composed base (family, weight, antialiasing) that
  * hand-picked tokens or a single ramp class would miss.
  */

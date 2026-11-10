@@ -110,7 +110,7 @@ export interface TabsConstruction {
   /**
    * Complete class string for the element wrapping `list` and the tab
    * panels, present only when at least one `Tab` has `content`. See
-   * `@eds/react/classes/Stack` for the layer this composes.
+   * `@epicgames/eds-react/classes/Stack` for the layer this composes.
    */
   outerContainer: (variants?: TabsOuterContainerVariants) => string;
   /** Complete class string for the element positioning one scroll button. */
@@ -119,7 +119,7 @@ export interface TabsConstruction {
   ) => string;
   /**
    * Complete class string for a scroll button. Composes
-   * `@eds/react/classes/IconButton`'s `root` at the exact variant selection
+   * `@epicgames/eds-react/classes/IconButton`'s `root` at the exact variant selection
    * `Tabs.tsx` passes: `{ size: "sm", round: true }`, with `variant` and
    * `iconColor` left at `IconButton`'s own defaults (`"solid"` and
    * `"primary"`). `IconButton`'s `icon` and `loadingIndicator` slots are not
@@ -153,7 +153,7 @@ export interface TabsConstruction {
  * Callable slots return multi-class strings — apply them to `className`,
  * never use them as CSS selectors.
  *
- * `Tabs` renders `Tab` — see `@eds/react/classes/Tab` for its slots, not
+ * `Tabs` renders `Tab` — see `@epicgames/eds-react/classes/Tab` for its slots, not
  * restated here.
  *
  * ## DOM requirements
@@ -198,7 +198,7 @@ export interface TabsConstruction {
  *     visible and different from each other (skipped on first render), and
  *     returns to `false` when `indicator`'s `transitionend` fires.
  *   - While `animating` is `false`, each selected `Tab`'s own `::before`
- *     underline (from `@eds/react/classes/Tab`) is the visible indicator,
+ *     underline (from `@epicgames/eds-react/classes/Tab`) is the visible indicator,
  *     and `indicator` is transparent.
  *   - While `animating` is `true`, `indicator` becomes visible and animates
  *     via **inline `style`** — not a CSS custom property — set to

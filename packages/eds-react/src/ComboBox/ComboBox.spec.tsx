@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ComboBox from "@eds/react/ComboBox";
+import ComboBox from "@epicgames/eds-react/ComboBox";
 import { commonTests } from "../../../../tests/common-test-utils";
 import {
   chipBody,

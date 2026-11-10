@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import React from "react";
-import Text from "@eds/react/Text";
+import Text from "@epicgames/eds-react/Text";
 import { text } from "../internal/testData";
 import { lastFontWeightRule } from "../internal/lastFontWeightRule";
 import { commonTests } from "../../../../tests/common-test-utils";

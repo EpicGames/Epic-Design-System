@@ -1,8 +1,8 @@
 import React from "react";
 import { render, screen, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ComboboxAsync from "@eds/react/ComboboxAsync";
-import Button from "@eds/react/Button";
+import ComboboxAsync from "@epicgames/eds-react/ComboboxAsync";
+import Button from "@epicgames/eds-react/Button";
 import { commonTests } from "../../../../tests/common-test-utils";
 import {
   chipBody,

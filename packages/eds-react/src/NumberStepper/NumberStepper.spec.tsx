@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import NumberStepper from "@eds/react/NumberStepper";
+import NumberStepper from "@epicgames/eds-react/NumberStepper";
 import {
   commonTests,
   renderControlled as _renderControlled,

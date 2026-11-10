@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Select from "@eds/react/Select";
+import Select from "@epicgames/eds-react/Select";
 import { commonTests } from "../../../../tests/common-test-utils";
 import {
   chipBody,

@@ -1,6 +1,6 @@
 # Theme Classes for SASS
 
-The `@eds/react` package exports dynamically-generated Vanilla Extract theme class names as SASS variables, enabling SASS interpolation for theme-scoped styling.
+The `@epicgames/eds-react` package exports dynamically-generated Vanilla Extract theme class names as SASS variables, enabling SASS interpolation for theme-scoped styling.
 
 ## Purpose
 
@@ -9,7 +9,7 @@ When using Vanilla Extract's `createTheme()`, class names are generated at build
 ## Available Variables
 
 ```scss
-@use "@eds/react/theme-classes.scss" as theme;
+@use "@epicgames/eds-react/theme-classes.scss" as theme;
 
 // Available variables:
 // theme.$lowDensity  - Low density theme class (e.g., "eds_311_m0fvud0")
@@ -23,7 +23,7 @@ When using Vanilla Extract's `createTheme()`, class names are generated at build
 Target elements within a specific theme container:
 
 ```scss
-@use "@eds/react/theme-classes.scss" as theme;
+@use "@epicgames/eds-react/theme-classes.scss" as theme;
 
 .my-custom-component {
   // Styles that apply within the low-density theme
@@ -45,7 +45,7 @@ Target elements within a specific theme container:
 Apply styles when the component is a descendant of a themed container:
 
 ```scss
-@use "@eds/react/theme-classes.scss" as theme;
+@use "@epicgames/eds-react/theme-classes.scss" as theme;
 
 .my-component {
   color: var(--color-foreground-primary);
@@ -65,7 +65,7 @@ Apply styles when the component is a descendant of a themed container:
 ### Responsive Theme Switching
 
 ```scss
-@use "@eds/react/theme-classes.scss" as theme;
+@use "@epicgames/eds-react/theme-classes.scss" as theme;
 
 .layout {
   // Mobile: high-density theme
@@ -89,7 +89,7 @@ Apply styles when the component is a descendant of a themed container:
 During an incremental migration, you may need to style custom components that exist alongside EDS components:
 
 ```scss
-@use "@eds/react/theme-classes.scss" as theme;
+@use "@epicgames/eds-react/theme-classes.scss" as theme;
 
 .legacy-card {
   // Base styles for legacy card
@@ -118,8 +118,8 @@ During an incremental migration, you may need to style custom components that ex
 In your React application:
 
 ```tsx
-import { EDSProvider } from '@eds/react';
-import { lowDensityThemeClass } from '@eds/react/theme/lowDensity.css';
+import { EDSProvider } from '@epicgames/eds-react';
+import { lowDensityThemeClass } from '@epicgames/eds-react/theme/lowDensity.css';
 
 function App() {
   return (
@@ -152,26 +152,26 @@ function App() {
 
 ## Comparison to Raw Tokens
 
-For reference, `@epic-tokens/eds` also provides class-scoped tokens:
+For reference, `@epicgames/eds-tokens` also provides class-scoped tokens:
 
 ```css
-/* @epic-tokens/eds/low-density/tokens.scoped.css */
+/* @epicgames/eds-tokens/low-density/tokens.scoped.css */
 .eds-low-density-theme {
   --action-area-5xl: 3rem;
   /* ... */
 }
 ```
 
-Use `@eds/react/theme-classes.scss` when:
-- You're using `@eds/react` components and want to style custom elements consistently
+Use `@epicgames/eds-react/theme-classes.scss` when:
+- You're using `@epicgames/eds-react` components and want to style custom elements consistently
 - You need to reference the exact Vanilla Extract class names used by React components
 
-Use `@epic-tokens/eds` scoped tokens when:
-- You're not using `@eds/react` components
+Use `@epicgames/eds-tokens` scoped tokens when:
+- You're not using `@epicgames/eds-react` components
 - You want raw token values without React/Vanilla Extract dependencies
 - You're doing an incremental migration with raw tokens only
 
 ## See Also
 
-- Button classes: `@eds/react/button-classes.scss` - Exports Button component class names
-- Theme variables: `@eds/react/theme-vars` - JS/TS exports of theme token values
+- Button classes: `@epicgames/eds-react/button-classes.scss` - Exports Button component class names
+- Theme variables: `@epicgames/eds-react/theme-vars` - JS/TS exports of theme token values

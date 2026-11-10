@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Tooltip from "@eds/react/Tooltip";
+import Tooltip from "@epicgames/eds-react/Tooltip";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { tooltipConstruction } from "./tooltipConstruction";
 

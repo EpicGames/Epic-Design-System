@@ -11,8 +11,8 @@
     "baseUrl": "../__tests__",
     "rootDirs": ["../__tests__", "../../../eds-react/src"],
     "paths": {
-      "@eds/react": ["../../../eds-react/src"],
-      "@eds/react/*": ["../../../eds-react/src/*"]
+      "@epicgames/eds-react": ["../../../eds-react/src"],
+      "@epicgames/eds-react/*": ["../../../eds-react/src/*"]
     }
   },
   "references": [{ "path": "../." }]

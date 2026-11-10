@@ -1,4 +1,4 @@
-import lowDensityTokens from "@epic-tokens/eds/low-density/tokens";
+import lowDensityTokens from "@epicgames/eds-tokens/low-density/tokens";
 import { createThemeContract } from "@vanilla-extract/css";
 import type { ToNumber } from "../internal/toNumber";
 import internalTokens from "./internalTokens.css";

@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import IconButton from "@eds/react/IconButton";
-import Counter from "@eds/react/Counter";
+import IconButton from "@epicgames/eds-react/IconButton";
+import Counter from "@epicgames/eds-react/Counter";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { visuallyHiddenConstruction } from "../base/VisuallyHidden/visuallyHiddenConstruction";
 import { counterConstruction } from "./counterConstruction";

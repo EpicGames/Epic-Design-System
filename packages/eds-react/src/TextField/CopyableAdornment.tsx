@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import StackedSquaresIcon from "@eds/react/icons/StackedSquaresIcon";
-import CheckIcon from "@eds/react/icons/CheckIcon";
+import StackedSquaresIcon from "@epicgames/eds-react/icons/StackedSquaresIcon";
+import CheckIcon from "@epicgames/eds-react/icons/CheckIcon";
 import { Tooltip } from "../Tooltip";
 import { IconButton } from "../IconButton";
 import type { DevConsole } from "../internal/devConsole";

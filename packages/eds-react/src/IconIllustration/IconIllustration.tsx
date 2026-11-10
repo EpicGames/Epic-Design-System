@@ -20,7 +20,7 @@ type BaseIconIllustrationProps = {
   /**
    * The icon to be displayed.
    *
-   * Accepts any icon from the `@eds/react` library
+   * Accepts any icon from the `@epicgames/eds-react` library
    */
   icon: React.ReactElement;
   /**

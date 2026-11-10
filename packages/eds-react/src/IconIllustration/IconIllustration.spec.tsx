@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import GamepadIcon from "@eds/react/icons/GamepadIcon";
-import IconIllustration from "@eds/react/IconIllustration";
+import GamepadIcon from "@epicgames/eds-react/icons/GamepadIcon";
+import IconIllustration from "@epicgames/eds-react/IconIllustration";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { iconIllustrationClasses, glowLayer } from "./IconIllustration.css";
 
