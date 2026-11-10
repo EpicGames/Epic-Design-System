@@ -56,8 +56,41 @@ with a workspace dependency, `pnpm pack`, or your package manager's file protoco
 ## Fonts
 
 No fonts are bundled. The tokens name two families — `Inter` and `Recursive Mono` —
-and expect them to be available to the browser, so self-host them or load them from a
-font service. Both are licensed under the SIL Open Font License.
+and expect them to be available to the browser. Both are licensed under the SIL Open
+Font License, so host them any way you like, as long as the family names match. One
+way to do it:
+
+**Inter** is on npm as [`@fontsource/inter`](https://www.npmjs.com/package/@fontsource/inter),
+which registers the family as `Inter`. Import the three weights the components use:
+
+```js
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/700.css";
+```
+
+**Recursive Mono** has no npm package that registers that name; the `@fontsource`
+Recursive packages ship the proportional variant. Take
+`RecursiveMonoLnrSt-Regular.woff2` and `RecursiveMonoLnrSt-Bold.woff2` from the
+`Recursive_Web/woff2_static` folder of the
+[Recursive release](https://github.com/arrowtype/recursive/releases), serve them with
+your app and declare the family:
+
+```css
+@font-face {
+  font-family: "Recursive Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/RecursiveMonoLnrSt-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Recursive Mono";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/RecursiveMonoLnrSt-Bold.woff2") format("woff2");
+}
+```
 
 Nothing breaks without them; text falls back to the next family in the stack.
 
