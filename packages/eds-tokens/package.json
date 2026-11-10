@@ -50,7 +50,9 @@
   "files": [
     "dist/**",
     "package.json",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "build": "node ./config/build.js && pnpm build:metadata",

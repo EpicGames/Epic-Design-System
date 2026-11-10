@@ -11,6 +11,10 @@ release. It carries the source, tests and build pipeline for three packages:
 | [`@epicgames/eds-tokens`](./packages/eds-tokens) | Design tokens, emitted as JS, CSS, Sass and JSON |
 | [`@epicgames/eds-icons`](./packages/eds-icons) | SVG icon library backing `@epicgames/eds-react` |
 
+## Status
+
+The Epic Design System web packages, `@epicgames/eds-react`, `@epicgames/eds-tokens` and `@epicgames/eds-icons`, are published to the public npm registry. This repository carries their source, cut from the Epic Design System v3.9.0 release. Epic Games develops the design system outside this repository and may update it here with new releases, with no commitment to a schedule. Component APIs, tokens and icons may change between releases.
+
 ## Installing
 
 All three packages are published to the public npm registry under the MIT license.
@@ -96,13 +100,14 @@ Nothing breaks without them; text falls back to the next family in the stack.
 
 ## Contributing
 
-Pull requests are not accepted. This repository is a snapshot of a design system
-developed elsewhere, alongside a Figma component library, so a change made here has
-nowhere upstream to go.
-
-Bug reports and questions are welcome in
-[GitHub Issues](https://github.com/EpicGames/Epic-Design-System/issues).
+Pull requests are not accepted. The design system is developed outside this repository, alongside a Figma component library, so a change made here has nowhere upstream to go.
 
 ## License
 
-[MIT](./LICENSE)
+The Epic Design System is released under the [MIT License](./LICENSE). See [NOTICE](./NOTICE) for attribution and [TRADEMARKS.md](./TRADEMARKS.md) for use of the Epic Games and Epic Design System names and logos.
+
+## Community and support
+
+GitHub Issues are disabled on this repository. Epic Games does not provide support for it.
+
+See [SECURITY.md](./SECURITY.md) for responsible disclosure of security related issues.

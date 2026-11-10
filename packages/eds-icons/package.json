@@ -19,7 +19,7 @@
     "build:icons": "pnpm build:svgo && node ./configs/icons/scripts/build-icons.js",
     "postbuild": "cp dist/.npmignore dist/.npmignore.bak 2>/dev/null || true && echo 'util/' > dist/.npmignore",
     "build:svgo": "svgo --folder \"assets\" --config \"./configs/icons/scripts/svgo.config.js\" --quiet --recursive",
-    "prepublishOnly": "cp package.json dist/ && echo 'util/' > dist/.npmignore",
+    "prepublishOnly": "cp LICENSE NOTICE dist/ && cp package.json dist/ && echo 'util/' > dist/.npmignore",
     "convert-icons": "node ./scripts/convert-icons.js",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

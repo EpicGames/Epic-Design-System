@@ -1,0 +1,14 @@
+Epic Design System
+
+Copyright (c) 2026 Epic Games, Inc.
+
+This repository contains the source of the Epic Design System npm packages
+@epicgames/eds-react, @epicgames/eds-tokens and @epicgames/eds-icons, developed
+by Epic Games, Inc. and licensed under the MIT License (see LICENSE).
+
+The packages do not bundle third-party code. The third-party packages they
+depend on are installed from npm by your package manager and are licensed under
+their own terms, which ship with each of those packages.
+
+Epic, Epic Games and Epic Design System are trademarks or registered trademarks
+of Epic Games, Inc. See TRADEMARKS.md.
