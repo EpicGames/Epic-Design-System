@@ -72,7 +72,8 @@ npm install inter-ui@3.19.3
 import "inter-ui/inter.css";
 ```
 
-**Recursive Mono** has no npm package that registers that name. Take
+**Recursive Mono** is not on npm as a monospaced font: the npm packages ship Recursive's
+proportional styles. Take
 `RecursiveMonoLnrSt-Regular.woff2` and `RecursiveMonoLnrSt-Bold.woff2` from the
 `Recursive_Web/woff2_static` folder of the
 [Recursive 1.085 release](https://github.com/arrowtype/recursive/releases/tag/v1.085),
