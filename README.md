@@ -61,24 +61,26 @@ with a workspace dependency, `pnpm pack`, or your package manager's file protoco
 
 No fonts are bundled. The tokens name two families — `Inter` and `Recursive Mono` —
 and expect them to be available to the browser. Both are licensed under the SIL Open
-Font License, so host them any way you like, as long as the family names match. One
-way to do it:
+Font License, so host them any way you like, as long as the family names match. The
+sources below have the same font files the design system is built with.
 
-**Inter** is on npm as [`@fontsource/inter`](https://www.npmjs.com/package/@fontsource/inter),
-which registers the family as `Inter`. Import the three weights the components use:
+**Inter** 3.19 is on npm as [`inter-ui`](https://www.npmjs.com/package/inter-ui) 3.19.3,
+which registers the family as `Inter`. Pin that version: later releases ship Inter 4,
+which has different glyph widths.
 
-```js
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/700.css";
+```sh
+npm install inter-ui@3.19.3
 ```
 
-**Recursive Mono** has no npm package that registers that name; the `@fontsource`
-Recursive packages ship the proportional variant. Take
+```js
+import "inter-ui/inter.css";
+```
+
+**Recursive Mono** has no npm package that registers that name. Take
 `RecursiveMonoLnrSt-Regular.woff2` and `RecursiveMonoLnrSt-Bold.woff2` from the
 `Recursive_Web/woff2_static` folder of the
-[Recursive release](https://github.com/arrowtype/recursive/releases), serve them with
-your app and declare the family:
+[Recursive 1.085 release](https://github.com/arrowtype/recursive/releases/tag/v1.085),
+serve them with your app and declare the family:
 
 ```css
 @font-face {
