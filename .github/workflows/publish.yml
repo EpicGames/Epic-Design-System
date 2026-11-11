@@ -1,0 +1,128 @@
+# The file name is part of the npm trusted publisher configuration: do not rename it.
+name: Publish
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and check only. Switch off to stage the packages on npm.
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # npm stage publish needs npm 11.15.0 or later, newer than the one Node 24 may bundle.
+  NPM_VERSION: 11.21.2
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.check.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install npm and pnpm
+        run: |
+          npm install --global "npm@$NPM_VERSION"
+          # pnpm's install script puts its binary in place
+          npm install --global --allow-scripts=pnpm "$(node -p "require('./package.json').packageManager")"
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - name: Pack
+        run: |
+          # pnpm pack rewrites workspace: ranges and packs publishConfig.directory,
+          # but unlike pnpm publish it does not run prepublishOnly.
+          pnpm --filter @epicgames/eds-icons run prepublishOnly
+          for package in tokens icons react; do
+            pnpm --filter "@epicgames/eds-$package" pack --pack-destination "$PWD/tarballs"
+          done
+
+      - name: Check tarballs
+        id: check
+        working-directory: tarballs
+        run: |
+          node ../.github/scripts/check-tarball.mjs ./*.tgz
+
+          # Publish order. The publish job stages exactly the files listed here.
+          tarballs=(./epicgames-eds-{tokens,icons,react}-*.tgz)
+          for tarball in "${tarballs[@]}"; do
+            spec=$(tar -xOzf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
+            # npm refuses a version that is already published, in a dry run too.
+            if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
+              echo "::notice::$spec is already on npm, the publish job will skip it"
+            else
+              npm stage publish --dry-run --access public "$tarball"
+            fi
+          done
+
+          { echo 'sha256<<EOF'; sha256sum "${tarballs[@]}"; echo EOF; } | tee -a "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tarballs
+          path: tarballs/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # npm trusted publishing (OIDC)
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tarballs
+          path: tarballs
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: npm install --global "npm@$NPM_VERSION"
+
+      - name: Stage on npm
+        working-directory: tarballs
+        env:
+          SHA256: ${{ needs.verify.outputs.sha256 }}
+        run: |
+          sha256sum --check --strict <<<"$SHA256"
+
+          failed=0
+          # fd 3 keeps npm from reading the list on stdin
+          while read -r _ tarball <&3; do
+            spec=$(tar -xOzf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
+            if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
+              echo "::notice::$spec is already on npm, skipped"
+            # No --provenance: npm adds it by itself once the repository is public,
+            # and asking for it from a private repository fails the publish.
+            elif npm stage publish --access public "$tarball"; then
+              echo "::notice::$spec is staged: approve it on npmjs.com (Staged Packages) to release it"
+            else
+              # Keep going: a version staged by an earlier run fails here until it is approved or rejected.
+              failed=1
+            fi
+          done 3<<<"$SHA256"
+          exit "$failed"
