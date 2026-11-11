@@ -88,6 +88,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.dry_run
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Named in the npm trusted publisher configuration too. Its settings allow only main,
+    # which an edited copy of this file on another branch or pull request cannot undo.
+    environment: npm-publish
     permissions:
       id-token: write # npm trusted publishing (OIDC)
     steps:
@@ -117,7 +120,7 @@ jobs:
             if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
               echo "::notice::$spec is already on npm, skipped"
             # No --provenance: npm adds it by itself once the repository is public,
-            # and asking for it from a private repository fails the publish.
+            # and does not support it from a private one.
             elif npm stage publish --access public "$tarball"; then
               echo "::notice::$spec is staged: approve it on npmjs.com (Staged Packages) to release it"
             else
