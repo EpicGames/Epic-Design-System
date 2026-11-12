@@ -1,0 +1,34 @@
+import type { Option } from "../ComboBox.types";
+
+/**
+ * Parses a comma-separated string and returns Option objects that match available options.
+ * Used in singleLine multi-select mode to support two-way binding between the input text and selections.
+ * Matching is case-insensitive and ignores extra whitespace.
+ */
+const findMatchingOptions = <Value extends number | string>(
+  inputText: string,
+  options: Option<Value>[]
+): Option<Value>[] => {
+  if (!inputText) return [];
+
+  const segments = inputText
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+  const matched: Option<Value>[] = [];
+  const seen = new Set<Value>();
+
+  for (const segment of segments) {
+    const match = options.find(
+      o => !seen.has(o.value) && o.label.toLowerCase() === segment.toLowerCase()
+    );
+    if (match) {
+      matched.push(match);
+      seen.add(match.value);
+    }
+  }
+
+  return matched;
+};
+
+export default findMatchingOptions;

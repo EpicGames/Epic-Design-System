@@ -1,0 +1,39 @@
+{
+  "size": {
+    "lineHeight": {
+      "$type": "number",
+      "100": {
+        "$value": "100%",
+        "comment": "Use on eyebrows for a condensed line height."
+      },
+      "120": {
+        "$value": "120%",
+        "comment": "Use on headings to balance a condensed line height with comfortable readability."
+      },
+      "125": {
+        "$value": "125%",
+        "comment": "Use on editorial headings to balance a condensed line height with comfortable readability."
+      },
+      "130": {
+        "$value": "130%",
+        "comment": "Use on smaller UI text to ensure horizontal alignment within components."
+      },
+      "140": {
+        "$value": "140%",
+        "comment": "Use on mid-range UI text to ensure horizontal alignment within components."
+      },
+      "145": {
+        "$value": "145%",
+        "comment": "Use on mid-range UI text to ensure horizontal alignment within components."
+      },
+      "150": {
+        "$value": "150%",
+        "comment": "Use on larger UI text to ensure horizontal alignment within components."
+      },
+      "165": {
+        "$value": "165%",
+        "comment": "Use on paragraphs and similar text blocks."
+      }
+    }
+  }
+}

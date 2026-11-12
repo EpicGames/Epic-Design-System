@@ -1,0 +1,127 @@
+{
+  "control": {
+    "$type": "dimension",
+    "boundingBox": {
+      "area": {
+        "square": {
+          "lg": {
+            "$value": "22px",
+            "comment": "Fixed height and width for the square bounding box around a control's device"
+          },
+          "md": { "$value": "{size.dimension.20}" },
+          "sm": { "$value": "{size.dimension.18}" }
+        },
+        "rectangle": {
+          "lg": {
+            "$value": "36px",
+            "comment": "Fixed width for the rectangular bounding box around a control's device"
+          },
+          "md": { "$value": "{size.dimension.32}" },
+          "sm": { "$value": "{size.dimension.28}" }
+        }
+      },
+      "paddingBottom": {
+        "$value": "{size.dimension.2}",
+        "comment": "Bottom padding for the bounding box around a control's circular device; necessary for optical alignment in high contrast mode"
+      }
+    },
+    "device": {
+      "area": {
+        "square": {
+          "lg": {
+            "$value": "{size.dimension.18}",
+            "comment": "Fixed height and width for a control's square device container"
+          },
+          "md": { "$value": "{size.dimension.16}" },
+          "sm": { "$value": "{size.dimension.14}" }
+        },
+        "circle": {
+          "lg": {
+            "$value": "{size.dimension.20}",
+            "comment": "Fixed height and width for a control's circular device container"
+          },
+          "md": { "$value": "{size.dimension.18}" },
+          "sm": { "$value": "{size.dimension.16}" }
+        }
+      }
+    },
+    "deviceInner": {
+      "area": {
+        "lg": {
+          "$value": "{size.dimension.10}",
+          "comment": "Fixed height and width for a control device's inner container"
+        },
+        "md": { "$value": "{size.dimension.8}" },
+        "sm": { "$value": "{size.dimension.6}" }
+      }
+    },
+    "handle": {
+      "area": {
+        "lg": {
+          "$value": "{size.dimension.14}",
+          "comment": "Fixed height and width for a control's handle"
+        },
+        "md": { "$value": "{size.dimension.12}" },
+        "sm": { "$value": "{size.dimension.10}" }
+      }
+    },
+    "radius": {
+      "object": {
+        "lg": {
+          "$value": "{size.borderRadius.4}",
+          "comment": "Border radius for a control component's device container (excluding round variants)"
+        },
+        "md": { "$value": "{size.borderRadius.3}" },
+        "sm": { "$value": "{size.borderRadius.3}" }
+      },
+      "focus": {
+        "lg": {
+          "$value": "{size.borderRadius.8}",
+          "comment": "Focus indicator radius for a control component's device container (excluding round variants)"
+        },
+        "md": { "$value": "{size.borderRadius.7}" },
+        "sm": { "$value": "{size.borderRadius.7}" }
+      }
+    },
+    "gap": {
+      "$value": "{size.dimension.8}",
+      "comment": "Spacing between a control's bounding box and text"
+    },
+    "label": {
+      "paddingTop": {
+        "lg": {
+          "$value": "{size.dimension.1}",
+          "comment": "Top padding for a control's label; necessary for optical alignment in high contrast mode"
+        },
+        "md": { "$value": "{size.dimension.2}" },
+        "sm": { "$value": "{size.dimension.1}" }
+      }
+    },
+    "icon": {
+      "primary": {
+        "lg": {
+          "$value": "{size.dimension.12}",
+          "comment": "Width and height for a control's primary icon"
+        },
+        "md": { "$value": "{size.dimension.10}" },
+        "sm": { "$value": "{size.dimension.8}" }
+      },
+      "secondary": {
+        "lg": {
+          "$value": "{size.dimension.10}",
+          "comment": "Width and height for a control's secondary icon"
+        },
+        "md": { "$value": "{size.dimension.8}" },
+        "sm": { "$value": "{size.dimension.6}" }
+      },
+      "padding": {
+        "lg": {
+          "$value": "{size.dimension.4}",
+          "comment": "Start or end padding for a control's icon; use when the icon requires specific positioning"
+        },
+        "md": { "$value": "{size.dimension.4}" },
+        "sm": { "$value": "{size.dimension.4}" }
+      }
+    }
+  }
+}

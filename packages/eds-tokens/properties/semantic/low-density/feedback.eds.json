@@ -1,0 +1,119 @@
+{
+  "feedback": {
+    "$type": "dimension",
+    "area": {
+      "lg": {
+        "$value": "{size.dimension.80}",
+        "comment": "Fixed height for feedback components"
+      },
+      "md": { "$value": "{size.dimension.64}" },
+      "sm": { "$value": "{size.dimension.48}" }
+    },
+    "radius": {
+      "object": {
+        "lg": {
+          "$value": "{size.borderRadius.16}",
+          "comment": "Border radius for feedback components"
+        },
+        "md": {
+          "$value": "{size.borderRadius.14}",
+          "comment": "Border radius for feedback components"
+        },
+        "sm": {
+          "$value": "{size.borderRadius.10}",
+          "comment": "Border radius for feedback components"
+        }
+      },
+      "focus": {
+        "$value": "20px",
+        "comment": "Focus indicator radius for feedback components"
+      }
+    },
+    "padding": {
+      "lg": {
+        "$value": "{size.dimension.24}",
+        "comment": "Padding applied to feedback components with a fixed height"
+      },
+      "md": { "$value": "{size.dimension.16}" },
+      "sm": { "$value": "{size.dimension.12}" },
+      "common": {
+        "$value": "{size.dimension.24}",
+        "comment": "Common padding amount for feedback components with dynamic heights"
+      },
+      "title": {
+        "$value": "{size.dimension.2}",
+        "comment": "Padding applied to a feedback component's title"
+      },
+      "message": {
+        "$value": "{size.dimension.4}",
+        "comment": "Padding applied to a feedback component's message"
+      }
+    },
+    "gap": {
+      "$value": "{size.dimension.16}",
+      "comment": "Spacing between nested objects within feedback components"
+    },
+    "icon": {
+      "xl": {
+        "$value": "{size.dimension.28}",
+        "comment": "Width and height for common-sized icons within feedback components"
+      },
+      "md": {
+        "$value": "{size.dimension.24}",
+        "comment": "Width and height for icons within feedback components with a fixed height"
+      },
+      "sm": { "$value": "{size.dimension.20}" }
+    },
+    "tooltip": {
+      "padding": {
+        "startEnd": {
+          "$value": "{size.dimension.10}",
+          "comment": "Start and end padding exclusive to tooltips"
+        },
+        "topBottom": {
+          "$value": "{size.dimension.6}",
+          "comment": "Top and bottom padding exclusive to tooltips"
+        }
+      },
+      "radius": {
+        "$value": "{size.borderRadius.5}",
+        "comment": "Border radius exclusive to tooltips"
+      }
+    },
+    "pointer": {
+      "width": {
+        "$value": "{size.dimension.12}",
+        "comment": "Width for a feedback component's pointer object"
+      },
+      "height": {
+        "$value": "{size.dimension.6}",
+        "comment": "Height for a feedback component's pointer object"
+      }
+    },
+    "cardMultiImage": {
+      "radius": {
+        "object": {
+          "$value": "{size.borderRadius.24}",
+          "comment": "Border radius value exclusive to multi-image cards"
+        },
+        "focus": { "$value": "{size.borderRadius.28}" }
+      }
+    },
+    "modal": {
+      "radius": {
+        "$value": "{size.borderRadius.24}",
+        "comment": "Border radius value exclusive to modals"
+      },
+      "padding": {
+        "$value": "{size.dimension.32}",
+        "comment": "Padding exclusive to SM-sized modals"
+      }
+    },
+    "position": {
+      "xButton": {
+        "$value": "{size.dimension.12}",
+        "comment": "Top position for a feedback component's (absolutely positioned) X button. Note: this token is currently exclusive for engineering. While Figma does not support token usage for X and Y positioning, it is needed in code."
+      }
+    }
+  }
+}

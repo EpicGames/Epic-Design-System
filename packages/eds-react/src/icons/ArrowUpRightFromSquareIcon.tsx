@@ -1,0 +1,16 @@
+import React from "react";
+import { createIcon } from "../utils/createIcon";
+
+const path = (
+  <path
+    fillOpacity=".95"
+    d="M9 6.25a.75.75 0 0 1 0 1.5H6.5a.75.75 0 0 0-.75.75v10c0 .414.336.75.75.75h10a.75.75 0 0 0 .75-.75V16a.75.75 0 0 1 1.5 0v2.5a2.25 2.25 0 0 1-2.25 2.25h-10a2.25 2.25 0 0 1-2.25-2.25v-10A2.25 2.25 0 0 1 6.5 6.25zM21.75 9a.75.75 0 0 1-1.5 0V5.81l-6.72 6.72a.75.75 0 1 1-1.06-1.06l6.72-6.72H16a.75.75 0 0 1 0-1.5h5.75z"
+  />
+);
+
+export const ArrowUpRightFromSquareIcon = createIcon(
+  path,
+  "ArrowUpRightFromSquareIcon"
+);
+
+export default ArrowUpRightFromSquareIcon;

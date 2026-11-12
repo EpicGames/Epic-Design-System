@@ -1,0 +1,41 @@
+.controls {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 1rem;
+  padding-block-start: 64px;
+}
+
+.search-filter {
+  margin: 0 1rem 0 0;
+  min-width: 18rem;
+  width: initial;
+}
+
+.grid {
+  display: grid;
+  gap: 0.25rem;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 12%));
+}
+
+.cell {
+  align-items: center;
+  background-color: #fff1;
+  border-radius: 2px;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 2rem 1fr;
+  padding: 0.75rem;
+}
+
+.icon-label {
+  font-size: 0.8rem;
+}
+
+.lit {
+  background-color: #fd06;
+}
+
+.name {
+  white-space: pre;
+}

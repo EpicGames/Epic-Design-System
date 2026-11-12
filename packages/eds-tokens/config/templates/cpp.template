@@ -1,0 +1,101 @@
+void USlateThemeManager::InitalizeDefaults()
+{
+<%
+
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+function getTokens(name) {
+    if(name){ 
+        var colorTokens = _.filter(allTokens, { tag: 'color' }).sort((a, b) => a.tokenName.localeCompare(b.tokenName));
+        var tokenValue = _.filter(colorTokens, { tokenName: name });
+        if (tokenValue) {
+            var tokenMap = tokenValue.map(v => v.value? v.value : undefined)
+            if(tokenMap) {
+                print(tokenMap.toString())
+            }
+        }
+    }
+}
+
+
+var allTokens = _.each(allTokens, function(prop) {
+    if(prop.attributes.category === 'color') {
+        prop.tag = 'color';
+        prop.tokenName = prop.path.join('.');
+    } 
+});
+var colorTokens = _.filter(allTokens, { tag: 'color' }).sort((a, b) => a.tokenName.localeCompare(b.tokenName));
+
+_.each(colorTokens, function(prop) {
+    var camelCaseName = prop.name.replace('color-', '').replace(/-([a-z])/g, function (g) { return g[1].toUpperCase(); })
+    var name = capitalizeFirstLetter(camelCaseName);
+    var output = "";
+    output += ` \t SetDefaultColor(EStyleColor::${name}, COLOR("${prop.value}"));` ;
+    output += "\n";
+    //print(output);
+});%>
+
+	// This loads defaults for the Slate theme
+
+	SetDefaultColor(EStyleColor::Black, COLOR("<% getTokens('color.palette.static.black')%>FF"));
+	SetDefaultColor(EStyleColor::Title, COLOR("<% getTokens('color.palette.grayscale.gray020')%>FF"));
+	SetDefaultColor(EStyleColor::Background, COLOR("<% getTokens('color.palette.grayscale.gray020')%>FF"));
+	SetDefaultColor(EStyleColor::WindowBorder, COLOR("<% getTokens('color.palette.grayscale.gray010')%>FF"));
+	SetDefaultColor(EStyleColor::Foldout, COLOR("<% getTokens('color.palette.grayscale.gray010')%>FF"));
+	SetDefaultColor(EStyleColor::Input, COLOR("<% getTokens('color.palette.grayscale.gray010')%>FF"));
+	SetDefaultColor(EStyleColor::InputOutline, COLOR("<% getTokens('color.palette.grayscale.gray040')%>FF"));
+	SetDefaultColor(EStyleColor::Recessed, COLOR("<% getTokens('color.palette.grayscale.gray020')%>FF"));
+	SetDefaultColor(EStyleColor::Panel, COLOR("<% getTokens('color.palette.grayscale.gray030')%>FF"));
+	SetDefaultColor(EStyleColor::Header, COLOR("<% getTokens('color.palette.grayscale.gray030')%>FF"));
+	SetDefaultColor(EStyleColor::Dropdown, COLOR("<% getTokens('color.palette.grayscale.gray040')%>FF"));
+	SetDefaultColor(EStyleColor::DropdownOutline, COLOR("<% getTokens('color.palette.grayscale.gray050')%>FF"));
+	SetDefaultColor(EStyleColor::Hover, COLOR("<% getTokens('color.palette.grayscale.gray070')%>FF"));
+	SetDefaultColor(EStyleColor::Hover2, COLOR("<% getTokens('color.palette.grayscale.gray090')%>FF"));
+
+	SetDefaultColor(EStyleColor::White, COLOR("<% getTokens('color.palette.static.white')%>FF"));
+	SetDefaultColor(EStyleColor::White25, COLOR("#FFFFFF40"));
+	SetDefaultColor(EStyleColor::Highlight, COLOR("<% getTokens('color.fill.primary.default')%>FF"));
+
+	SetDefaultColor(EStyleColor::Primary, COLOR("<% getTokens('color.fill.primary.default')%>FF"));
+	SetDefaultColor(EStyleColor::PrimaryHover, COLOR("<% getTokens('color.fill.primary.hover')%>FF"));
+	SetDefaultColor(EStyleColor::PrimaryPress, COLOR("<% getTokens('color.fill.primary.press')%>FF"));
+	SetDefaultColor(EStyleColor::Secondary, COLOR("<% getTokens('color.fill.secondary.default')%>FF"));
+
+	SetDefaultColor(EStyleColor::Foreground, COLOR("<% getTokens('color.palette.grayscale.gray120')%>FF"));
+	SetDefaultColor(EStyleColor::ForegroundHover, COLOR("<% getTokens('color.palette.static.white')%>FF"));
+	SetDefaultColor(EStyleColor::ForegroundInverted, GetDefaultColor(EStyleColor::Input));
+	SetDefaultColor(EStyleColor::ForegroundHeader, COLOR("<% getTokens('color.palette.grayscale.gray120')%>FF"));
+
+	SetDefaultColor(EStyleColor::Select, GetDefaultColor(EStyleColor::Primary));
+	SetDefaultColor(EStyleColor::SelectInactive, COLOR("<% getTokens('color.fill.primary.disabled')%>FF"));
+	SetDefaultColor(EStyleColor::SelectParent, COLOR("#2C323AFF"));
+	SetDefaultColor(EStyleColor::SelectHover, GetDefaultColor(EStyleColor::Panel));
+
+	SetDefaultColor(EStyleColor::Notifications, COLOR("<% getTokens('color.palette.grayscale.gray050')%>FF"));
+
+	// if select ==  primary shouldnt we have a select pressed which is the same as primary press?
+
+	SetDefaultColor(EStyleColor::AccentBlue, COLOR("<% getTokens('color.palette.accent.blue200')%>FF"));
+	SetDefaultColor(EStyleColor::AccentPurple, COLOR("<% getTokens('color.palette.accent.purple200')%>FF"));
+	SetDefaultColor(EStyleColor::AccentPink, COLOR("<% getTokens('color.palette.accent.pink200')%>FF"));
+
+	SetDefaultColor(EStyleColor::AccentRed, COLOR("<% getTokens('color.palette.accent.red200')%>FF"));
+	SetDefaultColor(EStyleColor::AccentOrange, COLOR("<% getTokens('color.palette.accent.orange200')%>FF"));
+    
+	SetDefaultColor(EStyleColor::AccentYellow, COLOR("<% getTokens('color.palette.accent.yellow200')%>FF"));
+	SetDefaultColor(EStyleColor::AccentGreen, COLOR("<% getTokens('color.palette.accent.green200')%>FF"));
+	SetDefaultColor(EStyleColor::AccentBrown, COLOR("<% getTokens('color.palette.accent.brown200')%>FF"));
+
+	SetDefaultColor(EStyleColor::AccentBlack, COLOR("<% getTokens('color.palette.static.black')%>FF"));
+	SetDefaultColor(EStyleColor::AccentGray, COLOR("<% getTokens('color.palette.grayscale.gray010')%>FF"));
+	SetDefaultColor(EStyleColor::AccentWhite, COLOR("<% getTokens('color.palette.static.white')%>FF"));
+	SetDefaultColor(EStyleColor::AccentFolder, COLOR("#B68F55FF"));
+
+	SetDefaultColor(EStyleColor::Warning, COLOR("<% getTokens('color.fill.warning.default')%>FF"));
+	SetDefaultColor(EStyleColor::Error, COLOR("<% getTokens('color.fill.critical.default')%>FF"));
+	SetDefaultColor(EStyleColor::Success, COLOR("<% getTokens('color.fill.success.default')%>FF"));
+
+
+}

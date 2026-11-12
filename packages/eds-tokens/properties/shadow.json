@@ -1,0 +1,333 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "bottom": {
+      "sm": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.1}",
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.2}",
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.4}",
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.6}",
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.8}",
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on smaller, floating elements such as tooltips."
+      },
+      "md": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.2}",
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.4}",
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.8}",
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.16}",
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.32}",
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on moderately sized floating elements such as menus, panels, and popovers."
+      }
+    },
+    "top": {
+      "sm": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative1}",
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative2}",
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative4}",
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative6}",
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative8}",
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on smaller, floating elements pinned to the bottom of a parent object."
+      },
+      "md": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative2}",
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative4}",
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative8}",
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative16}",
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": 0,
+            "offsetY": "{size.dimension.px.negative32}",
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on moderately sized floating elements pinned to the bottom of a parent object."
+      }
+    },
+    "left": {
+      "sm": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative1}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative2}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative4}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative6}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative8}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on smaller, floating elements pinned to the right of a parent object."
+      },
+      "md": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative2}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative4}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative8}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative16}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.negative32}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on moderately sized floating elements pinned to the right of a parent object."
+      }
+    },
+    "right": {
+      "sm": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.1}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.2}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.4}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.6}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.8}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on smaller, floating elements pinned to the left of a parent object."
+      },
+      "md": {
+        "$value": [
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.2}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.1}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.4}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.2}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.8}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.4}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.16}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.8}",
+            "spread": 0
+          },
+          {
+            "color": "{color.transparent.dark.010}",
+            "offsetX": "{size.dimension.px.32}",
+            "offsetY": 0,
+            "blur": "{size.dimension.px.16}",
+            "spread": 0
+          }
+        ],
+        "comment": "Use on moderately sized floating elements pinned to the left of a parent object."
+      }
+    }
+  }
+}

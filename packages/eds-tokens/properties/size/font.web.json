@@ -1,0 +1,55 @@
+{
+  "size": {
+    "font": {
+      "$type": "dimension",
+      "base": {
+        "$value": "16px",
+        "comment": "Base value."
+      },
+      "10": {
+        "$value": "0.625rem",
+        "comment": "Font size ↓3 steps down from the base unit; use on eyebrows"
+      },
+      "12": {
+        "$value": "0.75rem",
+        "comment": "Font size ↓2 steps down from the base unit; use on eyebrows and UI text"
+      },
+      "14": {
+        "$value": "0.875rem",
+        "comment": "Font size ↓1 step down from the base unit; use on paragraphs and UI text"
+      },
+      "16": {
+        "$value": "1rem",
+        "comment": "Font size equal to the base unit; use on headings, paragraphs, and UI text"
+      },
+      "18": {
+        "$value": "1.125rem",
+        "comment": "Font size ↑1 step up from the base unit; use on paragraphs"
+      },
+      "20": {
+        "$value": "1.25rem",
+        "comment": "Font size ↑2 step up from the base unit; use on headings and paragraphs"
+      },
+      "24": {
+        "$value": "1.5rem",
+        "comment": "Font size ↑3 steps up from the base unit; use on headings and paragraphs"
+      },
+      "32": {
+        "$value": "2rem",
+        "comment": "Font size ↑4 steps up from the base unit; use on headings"
+      },
+      "40": {
+        "$value": "2.5rem",
+        "comment": "Font size ↑5 steps up from the base unit; use on headings"
+      },
+      "52": {
+        "$value": "3.25rem",
+        "comment": "Font size ↑6 steps up from the base unit; use on headings"
+      },
+      "64": {
+        "$value": "4rem",
+        "comment": "Font size ↑7 steps up from the base unit; use on headings"
+      }
+    }
+  }
+}

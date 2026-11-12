@@ -1,0 +1,20 @@
+# Exclude source files and build artifacts not needed in published package
+assets/
+configs/
+scripts/
+icons-svg/
+
+# Exclude util directory (intermediate build artifacts)
+# Note: Publishing from dist/ directory, so util/ is relative to dist/
+util/
+
+# Exclude development files
+*.md
+!README.md
+tsconfig.json
+.prettierrc
+.editorconfig
+
+# Exclude version control
+.git
+.gitignore

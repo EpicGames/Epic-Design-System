@@ -1,0 +1,223 @@
+{
+  "selection": {
+    "$type": "dimension",
+    "area": {
+      "external": {
+        "xl": {
+          "$value": "{size.dimension.40}",
+          "comment": "Fixed height for selection components"
+        },
+        "lg": { "$value": "{size.dimension.32}" }
+      },
+      "internal": {
+        "xl": {
+          "$value": "34px",
+          "comment": "Fixed height for internal segments within selection components"
+        },
+        "lg": { "$value": "26px" }
+      },
+      "child": {
+        "2xl": {
+          "$value": "{size.dimension.48}",
+          "comment": "Fixed height for a selection component's child container"
+        },
+        "xl": { "$value": "{size.dimension.40}" },
+        "lg": { "$value": "{size.dimension.32}" }
+      },
+      "header": {
+        "2xl": {
+          "$value": "{size.dimension.48}",
+          "comment": "Fixed height for a selection component's header"
+        },
+        "xl": { "$value": "{size.dimension.40}" },
+        "lg": { "$value": "{size.dimension.32}" }
+      }
+    },
+    "radius": {
+      "parent": {
+        "2xl": {
+          "$value": "20px",
+          "comment": "Border radius for a selection component's parent container"
+        },
+        "xl": { "$value": "{size.borderRadius.16}" },
+        "lg": { "$value": "{size.borderRadius.12}" },
+        "2xlNext": { "$value": "20px" },
+        "xlNext": { "$value": "{size.borderRadius.16}" },
+        "lgNext": { "$value": "{size.borderRadius.12}" }
+      },
+      "child": {
+        "2xl": {
+          "$value": "{size.borderRadius.10}",
+          "comment": "Border radius for a selection component's child container"
+        },
+        "xl": { "$value": "{size.borderRadius.8}" },
+        "lg": { "$value": "{size.borderRadius.6}" },
+        "2xlNext": { "$value": "{size.borderRadius.10}" },
+        "xlNext": { "$value": "{size.borderRadius.8}" },
+        "lgNext": { "$value": "{size.borderRadius.6}" }
+      },
+      "object": {
+        "xl": { "$value": "{size.borderRadius.8}" },
+        "lg": { "$value": "{size.borderRadius.5}" },
+        "md": { "$value": "{size.borderRadius.4}" }
+      },
+      "focus": {
+        "xl": { "$value": "{size.borderRadius.12}" },
+        "lg": { "$value": "{size.borderRadius.10}" },
+        "md": { "$value": "{size.borderRadius.8}" }
+      }
+    },
+    "padding": {
+      "parent": {
+        "2xl": {
+          "$value": "{size.dimension.10}",
+          "comment": "Padding for a selection component's parent container"
+        },
+        "xl": { "$value": "{size.dimension.8}" },
+        "lg": { "$value": "{size.dimension.6}" },
+        "2xlNext": { "$value": "{size.dimension.10}" },
+        "xlNext": { "$value": "{size.dimension.8}" },
+        "lgNext": { "$value": "{size.dimension.6}" }
+      },
+      "rectangle": {
+        "xl": {
+          "$value": "{size.dimension.16}",
+          "comment": "Start and end padding for nested segments and rectangular-shaped selection components"
+        },
+        "lg": { "$value": "{size.dimension.12}" },
+        "md": { "$value": "{size.dimension.8}" }
+      },
+      "round": {
+        "xl": {
+          "$value": "{size.dimension.18}",
+          "comment": "Start and end padding for round selection components"
+        },
+        "lg": { "$value": "{size.dimension.14}" },
+        "md": { "$value": "{size.dimension.10}" }
+      }
+    },
+    "paddingStartEnd": {
+      "child": {
+        "2xl": {
+          "$value": "{size.dimension.10}",
+          "comment": "Start and end padding for a selection component's child container"
+        },
+        "xl": { "$value": "{size.dimension.8}" },
+        "lg": { "$value": "{size.dimension.6}" },
+        "2xlNext": { "$value": "{size.dimension.10}" },
+        "xlNext": { "$value": "{size.dimension.8}" }
+      }
+    },
+    "paddingStart": {
+      "child": {
+        "2xl": {
+          "$value": "38px",
+          "comment": "Start padding for a selection component's indented child container"
+        },
+        "xl": { "$value": "36px" },
+        "lg": { "$value": "34px" }
+      },
+      "rectangle": {
+        "xl": {
+          "$value": "{size.dimension.16}",
+          "comment": "Start padding for rectangular selection components with an X button"
+        },
+        "lg": { "$value": "{size.dimension.12}" },
+        "md": { "$value": "{size.dimension.8}" }
+      },
+      "round": {
+        "xl": {
+          "$value": "{size.dimension.18}",
+          "comment": "Start padding for round selection components with an X button"
+        },
+        "lg": { "$value": "{size.dimension.14}" },
+        "md": { "$value": "{size.dimension.10}" },
+        "sm": { "$value": "{size.dimension.8}" }
+      }
+    },
+    "paddingTopBottom": {
+      "child": {
+        "2xl": {
+          "$value": "{size.dimension.14}",
+          "comment": "Top and bottom padding for a selection component's child container"
+        },
+        "xl": { "$value": "{size.dimension.10}" },
+        "lg": { "$value": "{size.dimension.6}" },
+        "2xlNext": { "$value": "{size.dimension.14}" },
+        "xlNext": { "$value": "{size.dimension.10}" }
+      }
+    },
+    "paddingTop": {
+      "child": {
+        "$value": "0",
+        "comment": "Top padding for a selection component's child value container"
+      }
+    },
+    "gap": {
+      "child": {
+        "$value": "{size.dimension.8}",
+        "comment": "Spacing between objects within a selection component's child container"
+      },
+      "external": {
+        "xl": {
+          "$value": "{size.dimension.4}",
+          "comment": "Spacing between a selection component's content and X button"
+        },
+        "lg": { "$value": "{size.dimension.4}" },
+        "md": { "$value": "{size.dimension.4}" },
+        "sm": { "$value": "{size.dimension.4}" }
+      },
+      "internal": {
+        "xl": {
+          "$value": "{size.dimension.8}",
+          "comment": "Spacing between content within selection components"
+        },
+        "lg": { "$value": "{size.dimension.6}" },
+        "md": { "$value": "{size.dimension.4}" },
+        "sm": { "$value": "{size.dimension.2}" }
+      }
+    },
+    "adornment": {
+      "$value": "{size.dimension.20}",
+      "comment": "Width and height for a select component's adornment container"
+    },
+    "adornmentNext": {
+      "$value": "{size.dimension.20}",
+      "comment": "Width and height for a select component's adornment container; based on the area of the start and end adornment for menu items"
+    },
+    "icon": {
+      "external": {
+        "xl": {
+          "$value": "{size.dimension.20}",
+          "comment": "Width and height for a selection component's icon"
+        },
+        "lg": { "$value": "{size.dimension.20}" },
+        "md": { "$value": "{size.dimension.16}" },
+        "sm": { "$value": "{size.dimension.16}" }
+      },
+      "internal": {
+        "xl": {
+          "$value": "{size.dimension.20}",
+          "comment": "Width and height for an internal segments' icon within selection components"
+        },
+        "lg": { "$value": "{size.dimension.16}" }
+      }
+    },
+    "submenu": {
+      "position": {
+        "$value": "9px",
+        "comment": "Positioning values for a submenu that are relevant to its parent menu item"
+      },
+      "dev": {
+        "position": {
+          "inlineStartEnd": {
+            "$value": "{size.dimension.8}"
+          },
+          "blockStart": {
+            "$value": "{size.dimension.8}"
+          }
+        }
+      }
+    }
+  }
+}

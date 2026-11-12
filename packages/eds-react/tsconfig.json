@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "types",
+    "**/__tests__",
+    "**/*.spec.*",
+    "**/*.test.*",
+    "**/*.testUtils.*",
+    "**/*.figma.*",
+    "**/*.stories.*",
+    "**/*[Ss]tory*.tsx",
+    "**/*[Ss]tory*.ts",
+    "jest.config.*",
+    "setupTests.ts"
+  ],
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@epicgames/eds-react": ["./src"],
+      "@epicgames/eds-react/*": ["./src/*"]
+    },
+    "types": ["react", "react-dom", "node"]
+  }
+}
