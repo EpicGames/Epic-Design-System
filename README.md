@@ -83,7 +83,7 @@ Pull requests are not accepted. The design system is developed outside this repo
 
 ## License
 
-[MIT](./LICENSE), except the font packages, which are under the SIL Open Font License 1.1. See [NOTICE](./NOTICE) for attribution and [TRADEMARKS.md](./TRADEMARKS.md) for use of the Epic Games and Epic Design System names and logos.
+The Epic Design System is released under the [MIT License](./LICENSE), except the font packages, which are under the SIL Open Font License 1.1 (see each package's LICENSE). See [NOTICE](./NOTICE) for attribution and [TRADEMARKS.md](./TRADEMARKS.md) for use of the Epic Games and Epic Design System names and logos.
 
 ## Community and support
 
