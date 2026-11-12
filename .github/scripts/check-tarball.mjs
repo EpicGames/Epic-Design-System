@@ -22,18 +22,29 @@ function fromTarball(tarball, file) {
 }
 
 function check(tarball) {
+  const manifest = fromTarball(tarball, 'package.json');
+  if (!manifest) return ['package.json is missing'];
+  const pkg = JSON.parse(manifest);
   const errors = [];
+
+  // The font packages carry their upstream OFL text; the others share the repo root's
+  // MIT LICENSE and NOTICE.
+  const dir = String(pkg.name).replace(/^@epicgames\//, '');
+  const font = dir.startsWith('epic-typeface-');
+  const license = font ? 'OFL-1.1' : 'MIT';
+  const sameAs = font ? { LICENSE: `packages/${dir}/LICENSE` } : { LICENSE: 'LICENSE', NOTICE: 'NOTICE' };
   for (const file of ['LICENSE', 'NOTICE']) {
     const packed = fromTarball(tarball, file);
     if (!packed) errors.push(`${file} is missing`);
-    else if (!packed.equals(fromRepoRoot(file))) errors.push(`${file} differs from the repo root ${file}`);
+    else if (sameAs[file] && !packed.equals(fromRepoRoot(sameAs[file]))) errors.push(`${file} differs from ${sameAs[file]} in the repo`);
+  }
+  if (font) {
+    const packedFiles = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' }).split('\n');
+    if (!packedFiles.includes('package/index.css')) errors.push('index.css is missing');
+    if (!packedFiles.some((file) => /^package\/files\/[^/]+\.woff2$/.test(file))) errors.push('files/ has no .woff2 font');
   }
 
-  const manifest = fromTarball(tarball, 'package.json');
-  if (!manifest) return [...errors, 'package.json is missing'];
-  const pkg = JSON.parse(manifest);
-
-  if (pkg.license !== 'MIT') errors.push(`license is ${JSON.stringify(pkg.license)}, expected "MIT"`);
+  if (pkg.license !== license) errors.push(`license is ${JSON.stringify(pkg.license)}, expected ${JSON.stringify(license)}`);
   if (!String(pkg.name).startsWith('@epicgames/')) errors.push(`name ${JSON.stringify(pkg.name)} is not in the @epicgames scope`);
   if (pkg.private) errors.push('package is private');
   for (const field of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) {

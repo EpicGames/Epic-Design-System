@@ -53,8 +53,8 @@ jobs:
           # pnpm pack rewrites workspace: ranges and packs publishConfig.directory,
           # but unlike pnpm publish it does not run prepublishOnly.
           pnpm --filter @epicgames/eds-icons run prepublishOnly
-          for package in tokens icons react; do
-            pnpm --filter "@epicgames/eds-$package" pack --pack-destination "$PWD/tarballs"
+          for package in epic-typeface-inter epic-typeface-recursive eds-tokens eds-icons eds-react; do
+            pnpm --filter "@epicgames/$package" pack --pack-destination "$PWD/tarballs"
           done
 
       - name: Check tarballs
@@ -64,7 +64,7 @@ jobs:
           node ../.github/scripts/check-tarball.mjs ./*.tgz
 
           # Publish order. The publish job stages exactly the files listed here.
-          tarballs=(./epicgames-eds-{tokens,icons,react}-*.tgz)
+          tarballs=(./epicgames-epic-typeface-{inter,recursive}-*.tgz ./epicgames-eds-{tokens,icons,react}-*.tgz)
           for tarball in "${tarballs[@]}"; do
             spec=$(tar -xOzf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
             # npm refuses a version that is already published, in a dry run too.
