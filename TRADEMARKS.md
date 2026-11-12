@@ -12,7 +12,7 @@ This policy is for the use of all trademarks within Epic Design System repositor
   - [Your Software] is based on Epic Design System
 - Building a product with the Epic Design System components, tokens or icons does not make it an Epic Games product. You may not present such a product as made, endorsed or approved by Epic Games.
 
-Epic, Epic Games, Epic Design System and associated design logos are trademarks or registered trademarks of Epic Games, Inc.
+Epic, Epic Games, Epic Design System, Lore and associated design logos are trademarks or registered trademarks of Epic Games, Inc.
 
 All other trademarks included in associated directory, library, and readme files are the property of their respective owners.
 
