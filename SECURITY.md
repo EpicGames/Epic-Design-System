@@ -57,7 +57,7 @@ We use three tracks based on severity and impact:
 
 The following are in scope for Epic Design System security reports:
 
-- The `@epicgames/eds-react`, `@epicgames/eds-tokens` and `@epicgames/eds-icons` packages published on npm
+- The `@epicgames/eds-react`, `@epicgames/eds-tokens`, `@epicgames/eds-icons`, `@epicgames/epic-typeface-inter` and `@epicgames/epic-typeface-recursive` packages published on npm
 - The source and build scripts in this repository
 
 The following are generally out of scope:

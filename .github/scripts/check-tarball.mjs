@@ -39,7 +39,7 @@ function check(tarball) {
   const dir = String(pkg.name).replace(/^@epicgames\//, '');
   const font = dir.startsWith('epic-typeface-');
   const license = font ? 'OFL-1.1' : 'MIT';
-  const sameAs = font ? { LICENSE: `packages/${dir}/LICENSE` } : { LICENSE: 'LICENSE', NOTICE: 'NOTICE' };
+  const sameAs = font ? { LICENSE: `packages/${dir}/LICENSE`, NOTICE: `packages/${dir}/NOTICE` } : { LICENSE: 'LICENSE', NOTICE: 'NOTICE' };
   for (const file of ['LICENSE', 'NOTICE']) {
     const packed = fromTarball(tarball, file);
     if (!packed) errors.push(`${file} is missing`);
