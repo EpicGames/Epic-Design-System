@@ -3,13 +3,15 @@
 The web component libraries of the Epic Design System.
 
 This repository is a snapshot of the EDS v3 web packages, cut from the EDS v3.9.0
-release. It carries the source, tests and build pipeline for three packages:
+release. It carries the source, tests and build pipeline for five packages:
 
 | Package | Description |
 | --- | --- |
 | [`@epicgames/eds-react`](./packages/eds-react) | React component library |
 | [`@epicgames/eds-tokens`](./packages/eds-tokens) | Design tokens, emitted as JS, CSS, Sass and JSON |
 | [`@epicgames/eds-icons`](./packages/eds-icons) | SVG icon library backing `@epicgames/eds-react` |
+| [`@epicgames/epic-typeface-inter`](./packages/epic-typeface-inter) | Inter typeface |
+| [`@epicgames/epic-typeface-recursive`](./packages/epic-typeface-recursive) | Recursive Mono typeface |
 
 ## Status
 
@@ -17,8 +19,8 @@ The Epic Design System web packages, `@epicgames/eds-react`, `@epicgames/eds-tok
 
 ## Installing
 
-All three packages are published to the public npm registry under the MIT license.
-For the component library:
+The three `@epicgames/eds-*` packages are published to the public npm registry under
+the MIT license. For the component library:
 
 ```sh
 npm install @epicgames/eds-react
@@ -81,7 +83,7 @@ Pull requests are not accepted. The design system is developed outside this repo
 
 ## License
 
-The Epic Design System is released under the [MIT License](./LICENSE). See [NOTICE](./NOTICE) for attribution and [TRADEMARKS.md](./TRADEMARKS.md) for use of the Epic Games and Epic Design System names and logos.
+[MIT](./LICENSE), except the font packages, which are under the SIL Open Font License 1.1. See [NOTICE](./NOTICE) for attribution and [TRADEMARKS.md](./TRADEMARKS.md) for use of the Epic Games and Epic Design System names and logos.
 
 ## Community and support
 

@@ -423,6 +423,10 @@ importers:
         specifier: 5.4.4
         version: 5.4.4
 
+  packages/epic-typeface-inter: {}
+
+  packages/epic-typeface-recursive: {}
+
   tools/rollup-plugin-component-classes:
     dependencies:
       flat:
