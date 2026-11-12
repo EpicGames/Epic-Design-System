@@ -46,6 +46,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Check THIRD_PARTY_LICENSES.txt
+        # Fails on a copyleft or unknown license, or when a dependency change left
+        # the file stale: regenerate with node .github/scripts/bundle_licenses.mjs.
+        run: node .github/scripts/bundle_licenses.mjs --check
+
       - run: pnpm build
 
       - name: Pack
