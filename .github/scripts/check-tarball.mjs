@@ -2,6 +2,7 @@
 // Checks packed tarballs against the legal requirements for publishing.
 // Usage: node .github/scripts/check-tarball.mjs <tarball.tgz>...
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const tarballs = process.argv.slice(2);
@@ -11,6 +12,12 @@ if (tarballs.length === 0) {
 }
 
 const fromRepoRoot = (file) => readFileSync(new URL(`../../${file}`, import.meta.url));
+
+// sha256 of the upstream OFL texts (rsms/inter v3.19 LICENSE.txt, arrowtype/recursive v1.085 OFL.txt)
+const fontLicenseSha256 = {
+  'epic-typeface-inter': '4d7d9c95e7d7f2f0ebf76d5e0b344826b74e903a34028ee18ab54bb639e45906',
+  'epic-typeface-recursive': 'f9f539cf7549bd417159dbdb9c400943a5b60a7366c2c6fbde9f095173d82479',
+};
 
 // null when the tarball has no such file at the package root
 function fromTarball(tarball, file) {
@@ -37,6 +44,7 @@ function check(tarball) {
     const packed = fromTarball(tarball, file);
     if (!packed) errors.push(`${file} is missing`);
     else if (sameAs[file] && !packed.equals(fromRepoRoot(sameAs[file]))) errors.push(`${file} differs from ${sameAs[file]} in the repo`);
+    else if (font && file === 'LICENSE' && createHash('sha256').update(packed).digest('hex') !== fontLicenseSha256[dir]) errors.push('LICENSE is not the pinned upstream OFL text');
   }
   if (font) {
     const packedFiles = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' }).split('\n');
