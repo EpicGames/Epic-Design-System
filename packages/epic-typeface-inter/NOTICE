@@ -1,0 +1,9 @@
+@epicgames/epic-typeface-inter
+
+This package redistributes the font files of the Inter typeface, version 3.19, by
+The Inter Project Authors (https://github.com/rsms/inter), unmodified. They are
+licensed under the SIL Open Font License, Version 1.1 (see LICENSE). "Inter" is a
+trademark of Rasmus Andersson.
+
+Epic Games, Inc. packaged the fonts for the Epic Design System and wrote index.css,
+which is licensed under the same license.

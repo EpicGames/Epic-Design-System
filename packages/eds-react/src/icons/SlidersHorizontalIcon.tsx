@@ -1,0 +1,13 @@
+import React from "react";
+import { createIcon } from "../utils/createIcon";
+
+const path = (
+  <path
+    fillOpacity=".95"
+    d="M9 13.25a3.75 3.75 0 0 1 3.675 3H21a.75.75 0 0 1 0 1.5h-8.325a3.751 3.751 0 0 1-7.35 0H3a.75.75 0 0 1 0-1.5h2.325a3.75 3.75 0 0 1 3.675-3m0 1.5a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5m6-11.5a3.75 3.75 0 0 1 3.675 3H21a.75.75 0 0 1 0 1.5h-2.325a3.751 3.751 0 0 1-7.35 0H3a.75.75 0 0 1 0-1.5h8.325a3.75 3.75 0 0 1 3.675-3m0 1.5a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5"
+  />
+);
+
+export const SlidersHorizontalIcon = createIcon(path, "SlidersHorizontalIcon");
+
+export default SlidersHorizontalIcon;

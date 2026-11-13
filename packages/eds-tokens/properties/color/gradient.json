@@ -1,0 +1,117 @@
+{
+  "gradient": {
+    "$type": "string",
+    "blue": {
+      "$value": "linear-gradient(225deg, {color.palette.purple.600} 0%, {color.palette.blue.400} 100%)"
+    },
+    "indigo": {
+      "$value": "linear-gradient(225deg, {color.palette.pink.600} 0%, {color.palette.indigo.400} 100%)"
+    },
+    "purple": {
+      "$value": "linear-gradient(225deg, {color.palette.red.600} 0%, {color.palette.purple.400} 100%)"
+    },
+    "pink": {
+      "$value": "linear-gradient(225deg, {color.palette.orange.600} 0%, {color.palette.pink.400} 100%)"
+    },
+    "red": {
+      "$value": "linear-gradient(225deg, {color.palette.amber.600} 0%, {color.palette.red.400} 100%)"
+    },
+    "orange": {
+      "$value": "linear-gradient(225deg, {color.palette.yellow.600} 0%, {color.palette.orange.400} 100%)"
+    },
+    "amber": {
+      "$value": "linear-gradient(225deg, {color.palette.lime.600} 0%, {color.palette.amber.400} 100%)"
+    },
+    "yellow": {
+      "$value": "linear-gradient(225deg, {color.palette.green.600} 0%, {color.palette.yellow.400} 100%)"
+    },
+    "lime": {
+      "$value": "linear-gradient(225deg, {color.palette.cyan.600} 0%, {color.palette.lime.400} 100%)"
+    },
+    "green": {
+      "$value": "linear-gradient(225deg, {color.palette.blue.600} 0%, {color.palette.green.400} 100%)"
+    },
+    "cyan": {
+      "$value": "linear-gradient(225deg, {color.palette.indigo.600} 0%, {color.palette.cyan.400} 100%)"
+    }
+  },
+  "gradientComponents": {
+    "blue": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.purple.600}" },
+        "100": { "$value": "{color.palette.blue.400}" }
+      }
+    },
+    "indigo": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.pink.600}" },
+        "100": { "$value": "{color.palette.indigo.400}" }
+      }
+    },
+    "purple": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.red.600}" },
+        "100": { "$value": "{color.palette.purple.400}" }
+      }
+    },
+    "pink": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.orange.600}" },
+        "100": { "$value": "{color.palette.pink.400}" }
+      }
+    },
+    "red": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.amber.600}" },
+        "100": { "$value": "{color.palette.red.400}" }
+      }
+    },
+    "orange": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.yellow.600}" },
+        "100": { "$value": "{color.palette.orange.400}" }
+      }
+    },
+    "amber": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.lime.600}" },
+        "100": { "$value": "{color.palette.amber.400}" }
+      }
+    },
+    "yellow": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.green.600}" },
+        "100": { "$value": "{color.palette.yellow.400}" }
+      }
+    },
+    "lime": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.cyan.600}" },
+        "100": { "$value": "{color.palette.lime.400}" }
+      }
+    },
+    "green": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.blue.600}" },
+        "100": { "$value": "{color.palette.green.400}" }
+      }
+    },
+    "cyan": {
+      "angle": { "$value": "225deg" },
+      "stops": {
+        "0": { "$value": "{color.palette.indigo.600}" },
+        "100": { "$value": "{color.palette.cyan.400}" }
+      }
+    }
+  }
+}

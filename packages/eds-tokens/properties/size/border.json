@@ -1,0 +1,74 @@
+{
+  "size": {
+    "borderRadius": {
+      "$type": "dimension",
+      "2": {
+        "$value": "{size.dimension.px.2}"
+      },
+      "3": {
+        "$value": "{size.dimension.px.3}"
+      },
+      "4": {
+        "$value": "{size.dimension.px.4}"
+      },
+      "5": {
+        "$value": "{size.dimension.px.5}"
+      },
+      "6": {
+        "$value": "{size.dimension.px.6}"
+      },
+      "7": {
+        "$value": "{size.dimension.px.7}"
+      },
+      "8": {
+        "$value": "{size.dimension.px.8}"
+      },
+      "9": {
+        "$value": "{size.dimension.px.9}"
+      },
+      "10": {
+        "$value": "{size.dimension.px.10}"
+      },
+      "11": {
+        "$value": "{size.dimension.px.11}"
+      },
+      "12": {
+        "$value": "{size.dimension.px.12}"
+      },
+      "13": {
+        "$value": "{size.dimension.px.13}"
+      },
+      "14": {
+        "$value": "{size.dimension.px.14}"
+      },
+      "15": {
+        "$value": "{size.dimension.px.15}"
+      },
+      "16": {
+        "$value": "{size.dimension.px.16}"
+      },
+      "24": {
+        "$value": "{size.dimension.px.24}"
+      },
+      "28": {
+        "$value": "{size.dimension.px.28}"
+      },
+      "32": {
+        "$value": "{size.dimension.px.32}"
+      },
+      "full": {
+        "$value": "{size.dimension.px.9999}",
+        "comment": "For fully rounded or pill-shaped corners in components like badges and progress indicators."
+      }
+    },
+    "borderWidth": {
+      "$type": "dimension",
+      "1": {
+        "$value": "{size.dimension.px.1}"
+      },
+      "2": {
+        "$value": "{size.dimension.px.2}"
+      }
+    }
+  }
+}

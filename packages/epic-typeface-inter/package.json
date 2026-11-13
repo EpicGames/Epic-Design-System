@@ -1,0 +1,21 @@
+{
+  "name": "@epicgames/epic-typeface-inter",
+  "version": "1.0.1",
+  "description": "The Inter typeface, as used by the Epic Design System.",
+  "license": "OFL-1.1",
+  "main": "index.css",
+  "files": [
+    "index.css",
+    "files",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EpicGames/Epic-Design-System.git",
+    "directory": "packages/epic-typeface-inter"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

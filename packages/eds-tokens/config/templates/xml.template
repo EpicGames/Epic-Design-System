@@ -1,0 +1,63 @@
+<xml><%
+  // Notice: this is an alternative way to use Lodash templating syntax,
+  // that uses string concatenation and the print() function to have
+  // more control over the indentation, whitespace, newlines, etc.
+var allTokens = _.each(allTokens, function(prop) {
+    if(prop.attributes.category === 'color') {
+        prop.tag = 'color';
+    } else if(prop.attributes.category === 'size' && prop.$value.includes('px')) {
+        prop.tag = 'dimen';
+    } else if (prop.attributes.category === 'font') {
+        if (prop.attributes.type === 'family') {
+          prop.tag = 'FontFamily';
+        } else {
+          prop.tag = 'FontWeight';
+        }
+    }
+});
+var colorTokens = _.filter(allTokens, { tag: 'color' });
+var fontWeightTokens = _.filter(allTokens, { tag: 'FontWeight' });
+var fontFamilyTokens = _.filter(allTokens, { tag: 'FontFamily' });
+var dimenTokens = _.filter(allTokens, { tag: 'dimen' });
+%>
+  <fontStyle>
+    <fontFamily>
+<%_.each(fontFamilyTokens, function(prop) {
+    var output = "";
+    output += "\t\t\t<" + prop.attributes.item + ">";
+    output += prop.$value;
+    output += "</" + prop.attributes.item + ">";
+    output += "\n";
+    print(output);
+});
+%>    </fontFamily> 
+    <fontWeight>
+<%_.each(fontWeightTokens, function(prop) {
+    var output = "";
+    output += "\t\t\t<" + prop.attributes.item + ">";
+    output += prop.$value;
+    output += "</" + prop.attributes.item + ">";
+    output += "\n";
+    print(output);
+});
+%>    </fontWeight> 
+  </fontStyle>
+  <colors>
+<%_.each(colorTokens, function(prop) {
+    var name = prop.name.replace('color-', '');
+    var output = "";
+    output += "\t\t<" + name + " hex=\"" + prop.$value.replace(/#/g, '') + "\"/>";
+    output += "\n";
+    print(output);
+});%>  </colors>
+  <dimensions>
+<%_.each(dimenTokens, function(prop) {
+  const name = `${prop.path[1]}-${prop.path[2]}`;
+  var output = "";
+  output += "\t\t\t<" + name + ">";
+  output += prop.$value.replace('px', '');
+  output += "</" + name + ">";
+  output += "\n";
+  print(output);
+});%>  </dimensions>
+</xml>

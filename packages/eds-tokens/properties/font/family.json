@@ -1,0 +1,15 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "base": {
+        "$value": "Inter",
+        "comment": "Default font family; use on paragraphs and UI text."
+      },
+      "code": {
+        "$value": "Recursive Mono",
+        "comment": "Monospace font family; use on code examples and snippets."
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "size": {
+    "font": {
+      "$type": "dimension",
+      "base": {
+        "px": {
+          "$value": "12px",
+          "comment": "Base value."
+        }
+      },
+      "10": {
+        "px": {
+          "$value": "10px",
+          "comment": "Font size ↓2 steps down from the base unit. Use on paragraphs and UI text."
+        },
+        "rem": {
+          "$value": "0.83rem",
+          "comment": "Font size ↓2 steps down from the base unit. Use on paragraphs and UI text."
+        }
+      },
+      "11": {
+        "px": {
+          "$value": "11px",
+          "comment": "Font size ↓1 steps down from the base unit. Use on paragraphs and UI text."
+        },
+        "rem": {
+          "$value": "0.92rem",
+          "comment": "Font size ↓1 steps down from the base unit. Use on paragraphs and UI text."
+        }
+      },
+      "12": {
+        "px": {
+          "$value": "12px",
+          "comment": "Font size equal to the base unit. Use on paragraphs and UI text."
+        },
+        "rem": {
+          "$value": "1rem",
+          "comment": "Font size equal to the base unit. Use on paragraphs and UI text."
+        }
+      },
+      "14": {
+        "px": {
+          "$value": "14px",
+          "comment": "Font size ↑1 steps up from the base unit. Use on paragraphs and UI text."
+        },
+        "rem": {
+          "$value": "1.167rem",
+          "comment": "Font size ↑1 steps up from the base unit. Use on paragraphs and UI text."
+        }
+      },
+      "18": {
+        "px": {
+          "$value": "18px",
+          "comment": "Font size ↑2 steps up from the base unit. Use on headings."
+        },
+        "rem": {
+          "$value": "1.5rem",
+          "comment": "Font size ↑2 steps up from the base unit. Use on headings."
+        }
+      },
+      "24": {
+        "px": {
+          "$value": "24px",
+          "comment": "Font size ↑3 steps up from the base unit. Use on headings."
+        },
+        "rem": {
+          "$value": "2rem",
+          "comment": "Font size ↑3 steps up from the base unit. Use on headings."
+        }
+      },
+      "28": {
+        "px": {
+          "$value": "28px",
+          "comment": "Font size ↑4 steps up from the base unit. Use on headings."
+        },
+        "rem": {
+          "$value": "2.33rem",
+          "comment": "Font size ↑4 steps up from the base unit. Use on headings."
+        }
+      },
+      "36": {
+        "px": {
+          "$value": "36px",
+          "comment": "Font size ↑5 steps up from the base unit. Use on headings."
+        },
+        "rem": {
+          "$value": "3rem",
+          "comment": "Font size ↑5 steps up from the base unit. Use on headings."
+        }
+      }
+    }
+  }
+}

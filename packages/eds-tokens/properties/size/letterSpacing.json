@@ -1,0 +1,55 @@
+{
+  "size": {
+    "letterSpacing": {
+      "$type": "dimension",
+      "negative0035": {
+        "$value": "-0.035em",
+        "comment": "Use on larger headings."
+      },
+      "negative0025": {
+        "$value": "-0.025em",
+        "comment": "Use on mid-range headings."
+      },
+      "negative002": {
+        "$value": "-0.02em",
+        "comment": "Use on larger paragraphs."
+      },
+      "negative0015": {
+        "$value": "-0.015em",
+        "comment": "Use on smaller headings."
+      },
+      "negative001": {
+        "$value": "-0.01em",
+        "comment": "Use on larger paragraphs."
+      },
+      "negative0005": {
+        "$value": "-0.005em",
+        "comment": "Use on smaller headings."
+      },
+      "0": {
+        "$value": "0em",
+        "comment": "Use on mid-range paragraphs."
+      },
+      "001": {
+        "$value": "0.01em",
+        "comment": "Use on mid-range paragraphs and larger UI text."
+      },
+      "002": {
+        "$value": "0.02em",
+        "comment": "Use on smaller paragraphs and mid-range UI text."
+      },
+      "003": {
+        "$value": "0.03em",
+        "comment": "Use on smaller paragraphs and UI text."
+      },
+      "004": {
+        "$value": "0.04em",
+        "comment": "Use on smaller UI text."
+      },
+      "010": {
+        "$value": "0.1em",
+        "comment": "Use on uppercase text with loose tracking."
+      }
+    }
+  }
+}

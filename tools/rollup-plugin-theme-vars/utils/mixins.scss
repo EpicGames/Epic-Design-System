@@ -1,0 +1,25 @@
+/// Accepts either `--var-name` or `var(--var-name)` and overrides its value.
+/// Can be used to override EDS theme variables.
+///
+/// .scope-selector {
+///   @include eds.assignVar(--avocado, 123);                          // --avocado: 123;
+///   @include eds.assignVar(var(--banana), "Font Name");              // --banana: "Font Name";
+///   @include eds.assignVar("var(--guava)", 120px);                   // --guava: 120px;
+///   @include eds.assignVar(eds.$typography-heading-size-lg, 1.5rem); // --eds3-typography-heading-size-lg: 1.5rem;
+///   @include eds.assignVar("not-a-var", 0.75rem);                    // @error "Invalid CSS custom property"
+/// }
+@mixin assignVar($var, $value) {
+    $var-name: '';
+
+    @if string.slice($var, 0, 6) == 'var(--' and string.slice($var, -1) == ')' {
+        // Unwrap from "var()"
+        $var-name: string.slice($var, 5, -2);
+    } @else if string.slice($var, 0, 2) == '--' {
+        // Already --var-name
+        $var-name: $var;
+    } @else {
+        @error 'Invalid CSS custom property';
+    }
+
+    #{$var-name}: $value;
+}

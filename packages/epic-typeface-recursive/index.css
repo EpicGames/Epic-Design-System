@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Recursive Mono";
+  font-display: swap;
+  font-weight: 400;
+  src: local("Recursive Monospace Regular"), local("Recursive_Monospace-Regular"),
+    url("./files/RecursiveMono-Regular.woff2") format('woff2-variations');
+}
+
+@font-face {
+  font-family: "Recursive Mono";
+  font-display: swap;
+  font-weight: 700;
+  src: local("Recursive Monospace Bold"), local("Recursive_Monospace-Bold"),
+    url("./files/RecursiveMono-Bold.woff2") format('woff2-variations');
+}

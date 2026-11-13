@@ -1,0 +1,9 @@
+@epicgames/epic-typeface-recursive
+
+This package redistributes the font files of the Recursive typeface, version 1.085,
+by The Recursive Project Authors (https://github.com/arrowtype/recursive),
+unmodified. They are licensed under the SIL Open Font License, Version 1.1 (see
+LICENSE).
+
+Epic Games, Inc. packaged the fonts for the Epic Design System and wrote index.css,
+which is licensed under the same license.
