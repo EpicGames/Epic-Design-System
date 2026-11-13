@@ -20,11 +20,6 @@ describe("Tab branch coverage", () => {
     expect(screen.getByTestId("tab-icon")).toBeInTheDocument();
   });
 
-  it("renders without icon", () => {
-    render(<Tab label="No Icon" />);
-    expect(screen.getByText("No Icon")).toBeInTheDocument();
-  });
-
   it("shows tooltip content on hover when tooltip prop is provided", async () => {
     const user = userEvent.setup();
     renderWithSuspense(<Tab label="Tab With Tooltip" tooltip="Tooltip text" />);
@@ -37,30 +32,12 @@ describe("Tab branch coverage", () => {
     );
   });
 
-  it("renders without tooltip", () => {
-    render(<Tab label="Tab" />);
-    expect(screen.getByText("Tab")).toBeInTheDocument();
-  });
-
   it("renders with disabled state", () => {
     render(<Tab label="Disabled Tab" disabled />);
     // eslint-disable-next-line testing-library/no-node-access
     const tab = screen.getByText("Disabled Tab").closest("button");
     expect(tab).toHaveAttribute("aria-disabled", "true");
     expect(tab).toHaveAttribute("tabIndex", "-1");
-  });
-
-  it("renders with selected state", () => {
-    render(<Tab label="Selected" _selected />);
-    expect(screen.getByText("Selected")).toBeInTheDocument();
-  });
-
-  it("renders with different sizes", () => {
-    const { rerender } = render(<Tab label="Small" _size="sm" />);
-    expect(screen.getByText("Small")).toBeInTheDocument();
-
-    rerender(<Tab label="Large" _size="lg" />);
-    expect(screen.getByText("Large")).toBeInTheDocument();
   });
 
   it("renders as custom element with as prop", () => {
@@ -91,7 +68,7 @@ describe("Tab branch coverage", () => {
       />
     );
     await user.hover(await screen.findByText("Tooltip Tab"));
-    // The tooltip opens with the configured content — confirming the
+    // The tooltip opens with the configured content, confirming the
     // Tooltip wrapper and its props path is wired, not just that the
     // label rendered.
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Help text");
@@ -102,12 +79,9 @@ describe("Tab branch coverage", () => {
     renderWithSuspense(
       <Tab label="Disabled Tooltip Tab" tooltip="Info" disabled />
     );
-    // pointer-events: none is applied to disabled tabs, so userEvent.hover
-    // rejects. That rejection is exactly the signal that hover cannot
-    // trigger the tooltip on a disabled tab.
-    await expect(
-      user.hover(await screen.findByText("Disabled Tooltip Tab"))
-    ).rejects.toThrow(/pointer-events: none/);
+    // Hover reaches the tab, but a disabled `Tooltip` renders its children
+    // without mounting the trigger, so there is nothing to open.
+    await user.hover(await screen.findByText("Disabled Tooltip Tab"));
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 });

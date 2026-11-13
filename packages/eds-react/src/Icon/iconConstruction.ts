@@ -3,7 +3,7 @@ import { iconClasses, iconSizeVar, type Color } from "./Icon.css";
 export type { Color };
 
 export type IconRootVariants = {
-  /** @default "inherit" — no colour class is applied. */
+  /** @default "inherit", no colour class is applied. */
   color?: Color;
 };
 
@@ -13,7 +13,7 @@ export interface IconConstruction {
   /**
    * Complete class string for the root SVG element.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as a
+   * Returns a multi-class string: apply it to `className`, never use it as a
    * CSS selector. Use `iconClasses` for selector-safe single class names.
    */
   root: (variants?: IconRootVariants) => string;

@@ -131,8 +131,8 @@ describe("with children - default position", () => {
     // Render both a custom-calculator case and the default case, then
     // assert their inline styles differ. The default path sets inset-*
     // inline styles; the custom calculator below sets a unique `top`
-    // value. The inline-style inequality proves the default branch ran
-    // — something a bare `child is in document` assertion cannot.
+    // value. The inline-style inequality proves the default branch ran,
+    // something a bare `child is in document` assertion cannot.
     const customCalc = () => ({ top: "42px" });
 
     const { container: custom, unmount } = render(

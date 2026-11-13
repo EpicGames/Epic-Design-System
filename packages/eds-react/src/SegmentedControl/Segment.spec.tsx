@@ -35,24 +35,6 @@ describe("Segment branch coverage", () => {
     consoleSpy.mockRestore();
   });
 
-  it("renders icon for icon-and-label layout", () => {
-    render(
-      <SegmentedControl value="a" layout="icon-and-label" aria-label="test">
-        <Segment value="a" label="With Icon" icon={<CalendarIcon />} />
-      </SegmentedControl>
-    );
-    expect(screen.getByText("With Icon")).toBeInTheDocument();
-  });
-
-  it("renders with sm size", () => {
-    render(
-      <SegmentedControl value="a" size="sm" aria-label="test">
-        <Segment value="a" label="Small" icon={<CalendarIcon />} />
-      </SegmentedControl>
-    );
-    expect(screen.getByText("Small")).toBeInTheDocument();
-  });
-
   it("wraps in tooltip for icon-only layout", () => {
     render(
       <SegmentedControl value="a" layout="icon-only" aria-label="test">
@@ -80,7 +62,7 @@ describe("Segment branch coverage", () => {
         />
       </SegmentedControl>
     );
-    // Hover the trigger and assert the tooltip's label renders — this
+    // Hover the trigger and assert the tooltip's label renders, this
     // exercises the tooltipProps path rather than the prior duplicate
     // assertion that only checked the aria-label still existed.
     await user.hover(screen.getByLabelText("Option A"));

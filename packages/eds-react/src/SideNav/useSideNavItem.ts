@@ -37,7 +37,7 @@ export const useSideNavItem = ({
   const itemIndex = itemIndexRef.current;
 
   // The DOM element (not just the index) is passed so the registry can
-  // re-anchor by DOM order after a consumer-driven item swap — registration
+  // re-anchor by DOM order after a consumer-driven item swap, registration
   // order alone would pick a stale persistent sibling over the new first item.
   React.useEffect(() => {
     if (disabled) return;

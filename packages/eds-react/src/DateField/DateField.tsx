@@ -41,6 +41,7 @@ import {
   Heading as CalendarHeading,
   Label as CalendarLabel,
   Dialog as CalendarDialog,
+  RangeCalendarStateContext,
   type CalendarProps,
 } from "react-aria-components";
 import { type DateValue, useButton } from "react-aria";
@@ -103,6 +104,43 @@ const createIsDateUnavailable = (
     if (maxValue && date.compare(maxValue) > 0) return true;
     return false;
   };
+};
+
+/**
+ * Reports the range calendar's pending first pick (its anchor date) to the
+ * consumer. Rendered inside `RangeCalendar`, so it unmounts with the popover;
+ * an outstanding start is cleared with `null` then.
+ */
+const RangeStartObserver: React.FC<{
+  onRangeStartChange?: (rangeStart: string | null) => void;
+}> = ({ onRangeStartChange }) => {
+  const state = React.useContext(RangeCalendarStateContext);
+  const rangeStart = state?.anchorDate ? state.anchorDate.toString() : null;
+  // Latest callback in a ref, so an inline consumer callback is not an effect dep.
+  const callbackRef = React.useRef(onRangeStartChange);
+  const reportedRef = React.useRef<string | null>(null);
+
+  React.useEffect(() => {
+    callbackRef.current = onRangeStartChange;
+  }, [onRangeStartChange]);
+
+  React.useEffect(() => {
+    if (rangeStart === reportedRef.current) return;
+    reportedRef.current = rangeStart;
+    callbackRef.current?.(rangeStart);
+  }, [rangeStart]);
+
+  React.useEffect(
+    () => () => {
+      if (reportedRef.current !== null) {
+        reportedRef.current = null;
+        callbackRef.current?.(null);
+      }
+    },
+    []
+  );
+
+  return null;
 };
 
 const CalendarContent: React.FC<
@@ -192,6 +230,17 @@ export type DateFieldProps<DateRange extends boolean = false> = Props<
     maxValue?: string | null;
     /** Called with the new value in YYYY-MM-DD format. */
     onChange?: (newValue: DateRange extends true ? RangeValue : string) => void;
+    /**
+     * Range mode only. Called with the first day picked in the calendar, in
+     * YYYY-MM-DD format, before the range is complete, and with `null` when
+     * that pending range completes or the calendar closes with it unfinished.
+     * Use it to derive `minValue`/`maxValue` (for example a maximum range
+     * length) while the user picks the second day. Dates typed into the
+     * inputs do not create a pending range.
+     */
+    onRangeStartChange?: DateRange extends true
+      ? (rangeStart: string | null) => void
+      : never;
     /** Required for highlighting the current day. `undefined` will disable the current-day highlight. */
     timeZone: string | undefined;
     /** Accessibility label for the "calendar" button. */
@@ -250,6 +299,7 @@ export const DateField: <DateRange extends boolean = false>(
     maxValue,
     minValue,
     onChange,
+    onRangeStartChange,
     required,
     size = "md",
     timeZone,
@@ -379,8 +429,9 @@ export const DateField: <DateRange extends boolean = false>(
             variant="uiMD"
             color="secondary"
             className={styles.rangeDateSeparator}
+            aria-hidden="true"
           >
-            —
+            {"\u2014"}
           </Text>
           <DateInput
             slot="end"
@@ -430,6 +481,7 @@ export const DateField: <DateRange extends boolean = false>(
           data-prevent-modal-close={true}
           className={cx(
             styles.popover,
+            styles.popoverClip,
             textClasses.classNames.base,
             textClasses.classNames.variants.variant.uiMD
           )}
@@ -447,6 +499,7 @@ export const DateField: <DateRange extends boolean = false>(
                   safeMaxValue ? parseDate(safeMaxValue) : null
                 )}
               >
+                <RangeStartObserver onRangeStartChange={onRangeStartChange} />
                 <CalendarContent
                   {...{
                     timeZone,
@@ -551,7 +604,7 @@ export const DateField: <DateRange extends boolean = false>(
             {helperTextContent}
           </HelperText>
         )}
-        <Internal_Popover className={styles.popover}>
+        <Internal_Popover className={cx(styles.popover, styles.popoverClip)}>
           <CalendarDialog
             className={cx(menuStyles.menu({ size }), styles.menu)}
           >

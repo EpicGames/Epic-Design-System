@@ -128,15 +128,6 @@ it("logs error when marginBlockEnd used with non-paragraph variant", () => {
   consoleSpy.mockRestore();
 });
 
-it("allows marginBlockEnd with paragraph variants", () => {
-  render(
-    <Text variant="paragraphMD" marginBlockEnd>
-      {text}
-    </Text>
-  );
-  expect(screen.getByText(text)).toBeInTheDocument();
-});
-
 // The inline-link selector in `Link/Link.css.ts` lists the `Text` recipe base
 // class as a prose context, which is what keeps a `Link` inline inside a `Text`
 // whose rendered element is not itself in the prose element list. These are the
@@ -303,7 +294,7 @@ describe("textClasses contract", () => {
       const winner = lastFontWeightRule(
         screen.getByText(text).className.split(" ")
       );
-      expect(winner?.value).toContain("--font-weight-bold");
+      expect(winner?.value).toContain("--eds3-font-weight-bold");
     }
   );
 });

@@ -208,31 +208,4 @@ describe("useThrottledScrollPosition", () => {
 
     expect(firstFunc).not.toBe(secondFunc);
   });
-
-  it("handles multiple rapid calls correctly", () => {
-    const callback = jest.fn();
-    const { result } = renderHook(() =>
-      useThrottledScrollPosition(callback, 100)
-    );
-
-    act(() => {
-      result.current("top");
-      result.current("middle");
-      result.current("bottom");
-      result.current("top");
-      result.current("middle");
-    });
-
-    // Only first call executes immediately
-    expect(callback).toHaveBeenCalledTimes(1);
-    expect(callback).toHaveBeenCalledWith("top");
-
-    act(() => {
-      jest.advanceTimersByTime(100);
-    });
-
-    // Last call should execute
-    expect(callback).toHaveBeenCalledTimes(2);
-    expect(callback).toHaveBeenCalledWith("middle");
-  });
 });

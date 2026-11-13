@@ -12,7 +12,7 @@ import { type ComboBoxDivider } from "../base/ComboBox/ComboBox.types";
 import { useLocalization } from "../internal/useLocalization";
 
 export type ComboBoxProps<
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsClearable extends boolean = false,
   IsVirtualized extends boolean = false,
@@ -102,7 +102,7 @@ export type ComboBoxProps<
 
 // @ts-ignore - forwardRef returns non-generic type
 export const ComboBox: <
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsClearable extends boolean = false,
   IsVirtualized extends boolean = false,
@@ -118,7 +118,7 @@ export const ComboBox: <
     IsSingleLine
   >
 ) => React.ReactElement | null = React.forwardRef(function ComboBox<
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsClearable extends boolean = false,
   IsVirtualized extends boolean = false,

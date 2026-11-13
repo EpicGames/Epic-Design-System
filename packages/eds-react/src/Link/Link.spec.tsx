@@ -4,6 +4,8 @@ import { cx } from "classix";
 import { act, render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
 import Link from "@epicgames/eds-react/Link";
+import Button from "@epicgames/eds-react/Button";
+import ArrowRightIcon from "@epicgames/eds-react/icons/ArrowRightIcon";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { visuallyHiddenConstruction } from "../base/VisuallyHidden/visuallyHiddenConstruction";
 import {
@@ -308,6 +310,35 @@ describe("linkConstruction conformance", () => {
     expect(screen.getByText("Link")).toHaveAttribute(
       "class",
       linkConstruction.paginationHook
+    );
+  });
+});
+
+describe("icon slot", () => {
+  it("marks the icon prop with the icon slot and keeps its className", () => {
+    render(
+      <Link
+        href="#"
+        icon={<svg data-testid="own-icon" className="consumer-class" />}
+      >
+        Link
+      </Link>
+    );
+    const icon = screen.getByTestId("own-icon");
+    expect(icon).toHaveClass(linkConstruction.icon);
+    expect(icon).toHaveClass("consumer-class");
+  });
+
+  it("does not mark icons nested in the link's children", () => {
+    render(
+      <Link href="#">
+        <Button icon={<ArrowRightIcon data-testid="nested-icon" />}>
+          Button
+        </Button>
+      </Link>
+    );
+    expect(screen.getByTestId("nested-icon")).not.toHaveClass(
+      linkConstruction.icon
     );
   });
 });

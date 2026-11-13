@@ -25,7 +25,10 @@ export type BaseButtonRootVariants = {
   loading?: boolean;
 };
 
-/** @internal */
+/**
+ * Complete class names for Button's reusable base layer. Apply callable root
+ * values to `className`; use `buttonClasses` for selector-safe class names.
+ */
 export const baseButtonConstruction = {
   /**
    * Resolves the `size × iconPosition="alone"` compound variants that control

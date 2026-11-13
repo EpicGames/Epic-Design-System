@@ -18,6 +18,14 @@ import * as baseFieldStyles from "../../internal/BaseField/BaseField.css";
 
 const { opacity, input, size, color } = themeVars;
 
+// The popup wrapper's layout. A column lets the max-height floating-ui sets on
+// this wrapper shrink the list, even past a height the consumer gives it
+// through `menuProps.style`, so the list scrolls rather than being cut off.
+export const popup = style({ flexDirection: "column" });
+
+// The listbox fills the popup wrapper, which carries the consumer's sizing.
+export const listbox = style({ flexGrow: 1 });
+
 export const singleLine = style({});
 
 export const root = recipe({
@@ -172,6 +180,9 @@ export const field = recipe({
       borderColor: color.border.strong.default,
       backgroundColor: color.background.fill.input,
       width: "100%",
+      transitionProperty: "border-color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
       selectors: {

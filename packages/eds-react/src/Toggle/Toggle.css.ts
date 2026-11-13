@@ -224,7 +224,7 @@ export const label = style({
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
   overflow: "hidden",
-  // The label sets its own color when pressed, overriding the root's — so it
+  // The label sets its own color when pressed, overriding the root's, so it
   // needs its own declaration or it snaps while the root eases.
   transitionProperty: "color",
   transitionDuration: themeVars.animation.hover.sm,

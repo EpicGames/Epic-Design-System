@@ -48,7 +48,7 @@ export interface SearchInputConstruction {
   searchIcon: string;
   /**
    * The positioning class applied directly to the clear button's `className`.
-   * This is only `SearchInput`'s own class for that element — the button's
+   * This is only `SearchInput`'s own class for that element, the button's
    * visual styling comes from `XButton`'s own root class, composed onto the
    * same element by `XButton` itself. See `@epicgames/eds-react/classes/XButton` for
    * that construction; `SearchInput` renders it with `variant="solid"`,
@@ -58,7 +58,7 @@ export interface SearchInputConstruction {
 }
 
 /**
- * `root` returns a multi-class string — apply it to `className`, never use
+ * `root` returns a multi-class string, apply it to `className`, never use
  * it as a CSS selector. Use `searchInputClasses` for selector-safe single
  * class names.
  *
@@ -68,7 +68,7 @@ export interface SearchInputConstruction {
  *   descendants of the `root` element: their per-size padding, per-size icon
  *   dimensions, and per-variant border colour all come from descendant
  *   selectors keyed on `root`'s resolved size/variant classes.
- * - `searchIcon` must be `input`'s next rendered sibling — the disabled icon
+ * - `searchIcon` must be `input`'s next rendered sibling, the disabled icon
  *   colour is an adjacent-sibling selector, `input:disabled + searchIcon`, not
  *   a descendant one.
  * - The clear button (`XButton`, `variant="solid"`, `size="xs"`) is present in
@@ -79,7 +79,7 @@ export interface SearchInputConstruction {
  *
  * - `input` has no associated `<label>` element. The `label` prop is rendered
  *   only as `input`'s `placeholder` attribute.
- * - The clear button renders no visible label — an icon only — so its
+ * - The clear button renders no visible label, an icon only, so its
  *   accessible name comes entirely from `aria-label`. `SearchInput` sources
  *   that from `useLocalization`'s `clearLabel`; a consumer reproducing the
  *   button outside `SearchInput` must supply an `aria-label` themselves or it
@@ -90,7 +90,7 @@ export interface SearchInputConstruction {
  * - `disabled`, `required`, and `value` on `input`, managed natively by React.
  * - The clear button's disabled visual state is entirely
  *   `data-disabled="true"`-driven, per `@epicgames/eds-react/classes/XButton`'s
- *   contract — its stylesheet's disabled and hover selectors never match
+ *   contract, its stylesheet's disabled and hover selectors never match
  *   `:disabled`. `SearchInput` passes its own `disabled` prop through to both
  *   `input`'s native `disabled` attribute and the clear button's
  *   `data-disabled`; a consumer wiring up the clear button by hand must set

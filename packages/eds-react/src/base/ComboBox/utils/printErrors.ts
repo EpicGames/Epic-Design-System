@@ -5,7 +5,7 @@ import type { ComboBoxProps, Option } from "../ComboBox.types";
 
 // Prints console errors about invalid prop combinations.
 const printErrors: <
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsSearchable extends boolean = true,
   IsClearable extends boolean = false,
@@ -23,7 +23,7 @@ const printErrors: <
     IsFreeSolo
   >
 ) => void = function printErrors<
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsSearchable extends boolean = true,
   IsClearable extends boolean = false,
@@ -116,7 +116,7 @@ const printErrors: <
     const options = (props as { options?: Option<Value>[] }).options;
     if (options?.some(o => "label" in o && o.label.includes(","))) {
       logger.warn(
-        `Option labels must not contain commas when \`singleLine\` is used with \`multiple\`, as commas are used as delimiters.`
+        `Some option labels contain a comma. With \`singleLine\` and \`multiple\`, typed or pasted text is split on every comma, so typing or pasting such a label cannot select it.`
       );
     }
   }

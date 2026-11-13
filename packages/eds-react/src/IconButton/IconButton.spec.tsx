@@ -80,7 +80,7 @@ describe("loading state", () => {
       />
     );
     // The indicator is `ProgressIndicator`'s `IndicatorCircular`, which applies
-    // its own root class before `iconButtonConstruction.loadingIndicator` —
+    // its own root class before `iconButtonConstruction.loadingIndicator`,
     // `iconButtonConstruction` only positions it and has no contract over
     // `IndicatorCircular`'s own class (see "Not covered" on the construction).
     const indicator = screen.getByRole("progressbar", { hidden: true });

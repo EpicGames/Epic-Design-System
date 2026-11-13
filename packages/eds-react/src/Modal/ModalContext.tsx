@@ -13,7 +13,7 @@ export type ModalContextValue = {
    * `() => onOpenChange?.(false)`. `<ModalHeader>` falls back to this when no
    * explicit `close` prop is passed, so `<ModalHeader title="…" />` auto-wires
    * the X correctly. Undefined when the parent `<Modal>` has no
-   * `onOpenChange` (rare — uncontrolled or fully-managed modals).
+   * `onOpenChange` (rare: uncontrolled or fully-managed modals).
    */
   close?: () => void;
 };

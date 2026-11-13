@@ -13,7 +13,7 @@ const parseThemeVars = code => {
 
   if (!rawVars) return null;
 
-  // Evaluate the declaration as data via the TS AST — no eval/vm.
+  // Evaluate the declaration as data via the TS AST: no eval/vm.
   const parsedVars = evaluateDeclaration(code, "themeVars");
 
   /** @type {FlatTheme} */
@@ -87,10 +87,18 @@ const createThemeVars = ({
       );
 
       if (!typeDeclaration) return;
+      // Re-export rather than copy the declaration: its type names the
+      // contract types declared beside it, which carry the token JSDoc.
+      const typesModule = path.posix
+        .relative(
+          path.posix.dirname(outputTypesFileName),
+          inputTypesFilename.replace(/\.d\.ts$/, "")
+        )
+        .replace(/^(?!\.)/, "./");
       this.emitFile({
         type: "asset",
         fileName: outputTypesFileName,
-        source: `export ${typeDeclaration}\n`,
+        source: `export { themeVars } from "${typesModule}";\n`,
       });
     },
   };

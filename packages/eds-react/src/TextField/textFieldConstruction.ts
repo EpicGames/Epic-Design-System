@@ -194,13 +194,13 @@ export interface TextFieldConstruction {
    * `helperTextRow` (the `8` token), on `minusPlusContainer` (the `6` token), and
    * on `endAdornment` (the per-size horizontal input gap). `textAndLabelContainer`
    * and `textContainer` use `gap={0}`, so they carry no gap class and need no
-   * value. Values are the consumer's to assign — the contract exports names only.
+   * value. Values are the consumer's to assign, the contract exports names only.
    */
   vars: typeof stackConstruction.vars;
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`, never
+ * Callable slots return multi-class strings, apply them to `className`, never
  * use them as CSS selectors. Use `textFieldClasses` for selector-safe single
  * class names.
  *
@@ -209,19 +209,19 @@ export interface TextFieldConstruction {
  * The field element's rules are written with `:has()`, so they read the field's
  * real descendants. Neither a class nor an attribute substitutes:
  *
- * - `&:has(:is(input, textarea):focus-visible)` — the focus ring. The input must
+ * - `&:has(:is(input, textarea):focus-visible)`, the focus ring. The input must
  *   be a descendant of the field element, not a sibling.
- * - `&:has(:is(input, textarea):disabled)` — the disabled colours and cursor.
- * - `&:has(input)` — the field's fixed height. A field containing a `<textarea>`
+ * - `&:has(:is(input, textarea):disabled)`, the disabled colours and cursor.
+ * - `&:has(input)`, the field's fixed height. A field containing a `<textarea>`
  *   deliberately does not match, so it grows with its content.
- * - `&:has({startAdornment})`, `&:has({prefix})`, `&:has({endAdornment})` — the
+ * - `&:has({startAdornment})`, `&:has({prefix})`, `&:has({endAdornment})`, the
  *   inline padding that makes room for an adornment. The adornment containers
  *   must be descendants of the field element for the padding to apply, and the
  *   input's own start padding keys off the same condition.
- * - `{prefix} ~ {input}` — the input's start padding when a prefix is present
+ * - `{prefix} ~ {input}`, the input's start padding when a prefix is present
  *   requires the prefix to be a **preceding sibling** of the input, both inside
  *   `textContainer`.
- * - `{mask}:has(~ :is(input, textarea):placeholder-shown)` — the mask hides
+ * - `{mask}:has(~ :is(input, textarea):placeholder-shown)`, the mask hides
  *   itself, so it must also precede the input as a sibling.
  *
  * ## ARIA
@@ -229,7 +229,7 @@ export interface TextFieldConstruction {
  * - The input carries `aria-labelledby` referencing the label and, when present,
  *   the prefix; `aria-describedby` referencing the helper text and character
  *   counter; and `aria-invalid`.
- * - The field element carries `aria-invalid` too — that is what colours its
+ * - The field element carries `aria-invalid` too, that is what colours its
  *   border in the error state.
  * - The floating label is a `<span>`, not a `<label>`, because it nests inside the
  *   field's `<label>`; it is wired up through `aria-labelledby` instead.
@@ -252,12 +252,12 @@ export interface TextFieldConstruction {
  *
  * `size: false` drops the built-in size styling so you can drive it yourself.
  * It removes the `field`'s height, radius and adornment padding, the `input`'s
- * padding and type ramp, and the `floatingLabel`'s geometry — including the
+ * padding and type ramp, and the `floatingLabel`'s geometry, including the
  * `floatingLabel × size` combinations, which have no opted-out counterpart and
  * simply stop matching.
  *
- * The opt-out cascades into the children the field renders — the clear button,
- * the helper text, and the password-visibility toggle — so nothing inside an
+ * The opt-out cascades into the children the field renders, the clear button,
+ * the helper text, and the password-visibility toggle, so nothing inside an
  * opted-out field keeps built-in sizing. `helperText` drops its typography with
  * it, rather than leaving the `sm` ramp silently applied.
  *
@@ -268,7 +268,7 @@ export interface TextFieldConstruction {
  *
  * Icons inside an opted-out field fall back to `Icon`'s own default dimension
  * rather than losing size entirely. Override it by targeting the relevant slot's
- * class from `textFieldClasses` — the dimension is applied through a class, so
+ * class from `textFieldClasses`, the dimension is applied through a class, so
  * an ordinary rule beats it without `!important`.
  */
 export const textFieldConstruction: TextFieldConstruction = {

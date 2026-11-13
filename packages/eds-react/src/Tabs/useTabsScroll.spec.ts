@@ -260,7 +260,7 @@ describe("useTabsScroll", () => {
 
     const { result } = renderHook(() => useTabsScroll({ listRef, dir: "ltr" }));
 
-    // Partially advance — debounce (50ms) should NOT have fired yet
+    // Partially advance: debounce (50ms) should NOT have fired yet
     act(() => {
       jest.advanceTimersByTime(25);
     });
@@ -284,7 +284,7 @@ describe("useTabsScroll", () => {
     });
     expect(result.current.isOverflown).toBe(false);
 
-    // Now advance past the new debounce timeout — state should update
+    // Now advance past the new debounce timeout, state should update
     act(() => {
       jest.advanceTimersByTime(50);
     });

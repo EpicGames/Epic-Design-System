@@ -15,7 +15,7 @@ export type { SizeVariant };
 
 /**
  * The heading variants `RadioGroup`'s `labelVariant` prop accepts for its own
- * visible label — a subset of `Text`'s full variant list.
+ * visible label, a subset of `Text`'s full variant list.
  */
 export type RadioGroupLabelVariant =
   | "heading4XL"
@@ -49,7 +49,7 @@ export const radioGroupOwnClasses = {
 
 export interface RadioGroupConstruction {
   /**
-   * Complete class string for the root element — the `role="radiogroup"`
+   * Complete class string for the root element, the `role="radiogroup"`
    * element, composing `Stack`'s layout classes with `RadioGroup`'s own
    * touch-target class. Accepts every axis `Stack` does (`direction`, `gap`,
    * `rowGap`, `columnGap`, `noWrap`, `align`, `justify`), because `RadioGroup`
@@ -58,7 +58,7 @@ export interface RadioGroupConstruction {
    */
   root: (variants?: RadioGroupRootVariants) => string;
   /**
-   * Complete class string for the visible label text element — present only
+   * Complete class string for the visible label text element, present only
    * when `label` is given.
    */
   label: (variants?: RadioGroupLabelVariants) => string;
@@ -67,7 +67,7 @@ export interface RadioGroupConstruction {
    * `var(--name)` references. To set one, assign the custom property inside
    * the reference: `var(--x)` → `style="--x: 16px"`.
    *
-   * These are names only, never assigned values — `stackConstruction` and
+   * These are names only, never assigned values, `stackConstruction` and
    * every other composed-`Stack` construction re-export this same object, so
    * the names and shape must stay identical.
    */
@@ -75,7 +75,7 @@ export interface RadioGroupConstruction {
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`,
+ * Callable slots return multi-class strings, apply them to `className`,
  * never use them as CSS selectors. Use `radioGroupClasses` for
  * selector-safe single class names.
  *
@@ -86,7 +86,7 @@ export interface RadioGroupConstruction {
  *
  * - `label`, when given, is the root's first child, rendered before its
  *   `Radio` children.
- * - `size`'s variant classes on `root` carry no styles of their own —
+ * - `size`'s variant classes on `root` carry no styles of their own,
  *   `RadioGroup`'s own layer only uses `size` to clone it onto each `Radio`
  *   child (see `radioConstruction`), not to style its own root.
  * - Reproducing a `Radio` child requires composing `radioConstruction`
@@ -97,7 +97,7 @@ export interface RadioGroupConstruction {
  * - The root carries `role="radiogroup"`, plus whichever of `aria-label` and
  *   `aria-labelledby` the consumer passes through `RadioGroup`'s own props.
  * - Passing a visible `label` does **not** wire an `aria-labelledby`
- *   relationship to it automatically — unlike `Switch` and `TextField`, the
+ *   relationship to it automatically, unlike `Switch` and `TextField`, the
  *   label text element is given no `id`. A `label`-only group has no
  *   accessible name unless the consumer also supplies `aria-labelledby` or
  *   `aria-label` pointing at their own element.

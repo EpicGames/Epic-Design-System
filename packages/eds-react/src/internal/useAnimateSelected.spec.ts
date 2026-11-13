@@ -1,12 +1,6 @@
 import { renderHook, act } from "@testing-library/react";
 import { useAnimateSelected } from "./useAnimateSelected";
 
-// Mock useDirection to return "ltr" by default
-let mockDirection: "ltr" | "rtl" = "ltr";
-jest.mock("./useDirection", () => ({
-  useDirection: () => mockDirection,
-}));
-
 // Capture ALL MutationObserver callbacks so we can invoke them manually
 const mutationObserverCallbacks: MutationCallback[] = [];
 const mockObserve = jest.fn();
@@ -45,7 +39,6 @@ function triggerLatestMutationObserver() {
 
 describe("useAnimateSelected", () => {
   beforeEach(() => {
-    mockDirection = "ltr";
     mutationObserverCallbacks.length = 0;
     mockObserve.mockClear();
     mockDisconnect.mockClear();
@@ -54,7 +47,10 @@ describe("useAnimateSelected", () => {
   it("returns refs and default state", () => {
     const calculateStyles = jest.fn(() => ({ width: "100px" }));
     const { result } = renderHook(() =>
-      useAnimateSelected<HTMLDivElement, HTMLButtonElement>({ calculateStyles })
+      useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
+        calculateStyles,
+        dir: "ltr",
+      })
     );
 
     expect(result.current.containerRef).toBeDefined();
@@ -68,7 +64,10 @@ describe("useAnimateSelected", () => {
     const calculateStyles = jest.fn(() => ({ width: "100px" }));
 
     const { result } = renderHook(() =>
-      useAnimateSelected<HTMLDivElement, HTMLButtonElement>({ calculateStyles })
+      useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
+        calculateStyles,
+        dir: "ltr",
+      })
     );
 
     expect(result.current.isAnimating).toBe(false);
@@ -78,13 +77,16 @@ describe("useAnimateSelected", () => {
     const calculateStyles = jest.fn(() => ({ width: "100px" }));
 
     const { result } = renderHook(() =>
-      useAnimateSelected<HTMLDivElement, HTMLButtonElement>({ calculateStyles })
+      useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
+        calculateStyles,
+        dir: "ltr",
+      })
     );
 
     // containerRef.current is null: the useLayoutEffect must NOT register
     // a MutationObserver (so mockObserve stays unused) and calculateStyles
     // must never be invoked. Both assertions together prove the early
-    // return — without `mockObserve` the first assertion would be trivially
+    // return, without `mockObserve` the first assertion would be trivially
     // true even with a bug.
     expect(mockObserve).not.toHaveBeenCalled();
     expect(calculateStyles).not.toHaveBeenCalled();
@@ -108,6 +110,7 @@ describe("useAnimateSelected", () => {
     const { result } = renderHook(() => {
       const hook = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
         calculateStyles,
+        dir: "ltr",
       });
       // Set refs immediately so the useLayoutEffect picks them up
       // @ts-expect-error Assign ref
@@ -147,6 +150,7 @@ describe("useAnimateSelected", () => {
     const { result } = renderHook(() => {
       const hook = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
         calculateStyles,
+        dir: "ltr",
       });
       // @ts-expect-error Assign ref
       hook.containerRef.current = container;
@@ -180,6 +184,7 @@ describe("useAnimateSelected", () => {
     const { result } = renderHook(() => {
       const hook = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
         calculateStyles,
+        dir: "ltr",
       });
       // @ts-expect-error Assign ref
       hook.containerRef.current = container;
@@ -221,6 +226,7 @@ describe("useAnimateSelected", () => {
     const { result } = renderHook(() => {
       const hook = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
         calculateStyles,
+        dir: "ltr",
       });
       // @ts-expect-error Assign ref
       hook.containerRef.current = container;
@@ -243,6 +249,37 @@ describe("useAnimateSelected", () => {
     mockRAF.mockRestore();
   });
 
+  it("passes the caller's dir to calculateStyles", () => {
+    const mockRAF = (
+      jest.spyOn(window, "requestAnimationFrame") as jest.SpyInstance
+    ).mockImplementation((cb: FrameRequestCallback) => {
+      cb(0);
+      return 0;
+    });
+    const calculateStyles = jest.fn(() => ({ width: "120px" }));
+    const container = document.createElement("div");
+    const button = document.createElement("button");
+
+    const { result } = renderHook(() => {
+      const hook = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
+        calculateStyles,
+        dir: "rtl",
+      });
+      // @ts-expect-error Assign ref
+      hook.containerRef.current = container;
+      return hook;
+    });
+    // @ts-expect-error Assign ref
+    result.current.activeElementRef.current = button;
+
+    act(() => {
+      triggerLatestMutationObserver();
+    });
+
+    expect(calculateStyles).toHaveBeenCalledWith(container, button, "rtl");
+    mockRAF.mockRestore();
+  });
+
   it("sets isAnimating to false on transitionend event", () => {
     const calculateStyles = jest.fn(() => ({ width: "80px" }));
     const animatedDiv = document.createElement("div");
@@ -255,6 +292,7 @@ describe("useAnimateSelected", () => {
     const { result } = renderHook(() => {
       const hook = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
         calculateStyles,
+        dir: "ltr",
       });
       // Assign refs during render so useEffect/useLayoutEffect can see them.
       // @ts-expect-error Assign ref
@@ -302,9 +340,10 @@ describe("useAnimateSelected", () => {
     const { result } = renderHook(() => {
       const hook = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
         calculateStyles,
+        dir: "ltr",
       });
       // containerRef is assigned but animatedElementRef is intentionally
-      // left null — the transitionend effect must early-return without
+      // left null, the transitionend effect must early-return without
       // throwing and isAnimating must stay in sync.
       // @ts-expect-error Assign ref
       hook.containerRef.current = container;

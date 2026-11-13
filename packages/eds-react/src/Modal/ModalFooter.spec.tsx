@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button } from "../Button";
+import { buttonConstruction } from "../Button/buttonConstruction";
 import { ModalFooter } from "./ModalFooter";
 import { ModalContext } from "./ModalContext";
 import type { ModalContextValue } from "./ModalContext";
@@ -26,30 +27,6 @@ describe("ModalFooter", () => {
       </ModalContext.Provider>
     );
   };
-
-  it("renders close button", () => {
-    renderWithContext(<ModalFooter closeButton={<Button>Cancel</Button>} />);
-
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
-  });
-
-  it("renders submit button", () => {
-    renderWithContext(<ModalFooter submitButton={<Button>Submit</Button>} />);
-
-    expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
-  });
-
-  it("renders both buttons", () => {
-    renderWithContext(
-      <ModalFooter
-        closeButton={<Button>Cancel</Button>}
-        submitButton={<Button>Submit</Button>}
-      />
-    );
-
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
-  });
 
   it("returns null when no buttons provided", () => {
     const { container } = renderWithContext(<ModalFooter />);
@@ -103,5 +80,23 @@ describe("ModalFooter", () => {
     const buttons = screen.getAllByRole("button");
     expect(buttons[0]).toHaveTextContent("Cancel");
     expect(buttons[1]).toHaveTextContent("Submit");
+  });
+
+  it("makes every button full width when fullWidthButtons is set", () => {
+    renderWithContext(
+      <ModalFooter
+        fullWidthButtons
+        closeButton={<Button>Cancel</Button>}
+        submitButton={<Button>Submit</Button>}
+      />
+    );
+
+    const fullWidthClass = buttonConstruction.root({ fullWidth: true });
+    for (const name of ["Cancel", "Submit"]) {
+      expect(screen.getByRole("button", { name })).toHaveAttribute(
+        "class",
+        fullWidthClass
+      );
+    }
   });
 });

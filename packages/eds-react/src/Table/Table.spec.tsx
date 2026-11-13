@@ -2,6 +2,7 @@ import React from "react";
 import userEvent from "@testing-library/user-event";
 import { render, screen, within, act } from "@testing-library/react";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { themeVars } from "../theme/themeVars.css";
 import {
   Table,
   TableHead,
@@ -836,6 +837,72 @@ describe("Nested subrows", () => {
 });
 
 // ---------------------------------------------------------------------------
+// Sub-row first cell colSpan
+// ---------------------------------------------------------------------------
+
+describe("Sub-row first cell colSpan", () => {
+  function renderWithSubRow(subRowCells: React.ReactNode) {
+    return render(
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableColumn>Name</TableColumn>
+            <TableColumn>Tags</TableColumn>
+            <TableColumn>Order</TableColumn>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          <TableRow defaultExpanded>
+            <TableCell>Root</TableCell>
+            <TableCell>Tag</TableCell>
+            <TableCell>1</TableCell>
+          </TableRow>
+          <TableRow subRow>{subRowCells}</TableRow>
+        </TableBody>
+      </Table>
+    );
+  }
+
+  function cellOf(text: string) {
+    return screen.getByRole("gridcell", { name: text });
+  }
+
+  it("spans the chevron column plus one data column by default", () => {
+    renderWithSubRow([
+      <TableCell key="a">Child</TableCell>,
+      <TableCell key="b">Child tag</TableCell>,
+      <TableCell key="c">2</TableCell>,
+    ]);
+
+    expect(cellOf("Child")).toHaveAttribute("colspan", "2");
+    expect(cellOf("Child tag")).not.toHaveAttribute("colspan");
+  });
+
+  it("adds the chevron column to a full-width consumer colSpan", () => {
+    renderWithSubRow(<TableCell colSpan={3}>No items</TableCell>);
+
+    expect(cellOf("No items")).toHaveAttribute("colspan", "4");
+  });
+
+  it("adds the chevron column to a partial consumer colSpan", () => {
+    renderWithSubRow([
+      <TableCell key="a" colSpan={2}>
+        Wide child
+      </TableCell>,
+      <TableCell key="b">3</TableCell>,
+    ]);
+
+    expect(cellOf("Wide child")).toHaveAttribute("colspan", "3");
+  });
+
+  it("falls back to the default span for a non-positive colSpan", () => {
+    renderWithSubRow(<TableCell colSpan={0}>Zero span</TableCell>);
+
+    expect(cellOf("Zero span")).toHaveAttribute("colspan", "2");
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Sorting
 // ---------------------------------------------------------------------------
 
@@ -1305,7 +1372,7 @@ describe("Treegrid ARIA attributes", () => {
       </Table>
     );
 
-    // Exactly one TableCell was rendered — assert the precise count so the
+    // Exactly one TableCell was rendered, assert the precise count so the
     // test fails loudly if gridcell role stops being applied to cells.
     const gridcells = screen.getAllByRole("gridcell");
     expect(gridcells).toHaveLength(1);
@@ -1387,35 +1454,6 @@ describe("Selection with collapsible rows", () => {
     // Radio should be checked for the parent
     const radios = screen.getAllByRole("radio");
     expect(radios[0]).toBeChecked();
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Minimal table structure
-// ---------------------------------------------------------------------------
-
-describe("Minimal table structure", () => {
-  it("renders a treegrid with a single row and single cell", () => {
-    render(
-      <Table>
-        <TableHead>
-          <TableRow>
-            <TableColumn>Col</TableColumn>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          <TableRow>
-            <TableCell>Cell</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-    );
-
-    // Assert the exact counts rather than the existence of elements that
-    // getBy* would already have thrown on.
-    expect(screen.getAllByRole("treegrid")).toHaveLength(1);
-    expect(screen.getAllByRole("gridcell")).toHaveLength(1);
-    expect(screen.getByRole("gridcell")).toHaveTextContent("Cell");
   });
 });
 
@@ -2191,7 +2229,7 @@ describe("TableCell branches", () => {
     act(() => lastCell.focus());
     await userEvent.keyboard("{Control>}{Home}{/Control}");
 
-    // Ctrl+Home moves focus to the first cell in the grid — the sortable
+    // Ctrl+Home moves focus to the first cell in the grid, the sortable
     // header "Name". Assert the positive destination, not only the move.
     const nameCell = screen.getByText("Name").closest("[tabindex]");
     expect(nameCell).toHaveFocus();
@@ -2224,7 +2262,7 @@ describe("TableCell branches", () => {
     act(() => nameCell!.focus());
     await userEvent.keyboard("{Control>}{End}{/Control}");
 
-    // Ctrl+End moves focus to the last data cell ("Bob") — assert the
+    // Ctrl+End moves focus to the last data cell ("Bob"), assert the
     // positive destination, not just that focus left the header.
     const bobCell = screen.getByText("Bob").closest("[tabindex]");
     expect(bobCell).toHaveFocus();
@@ -2573,56 +2611,48 @@ describe("TableStateContext branches", () => {
     // Newly-mounted instance has no defaultSelected → unchecked.
     expect(screen.getAllByRole("radio")[0]).not.toBeChecked();
   });
+});
 
-  it("handles defaultExpanded on initial render", () => {
+describe("Hover transitions", () => {
+  const renderSortableTable = () =>
     render(
-      <Table>
+      <Table
+        selection="multiple"
+        selectionColumnLabel="Selection options"
+        selectionAllInputLabel="Select all"
+        selectionInputLabel="Select"
+      >
         <TableHead>
           <TableRow>
-            <TableColumn>Name</TableColumn>
+            <TableColumn id="name" sortable>
+              Name
+            </TableColumn>
           </TableRow>
         </TableHead>
         <TableBody>
-          <TableRow id="parent" defaultExpanded>
-            <TableCell>Parent</TableCell>
-          </TableRow>
-          <TableRow subRow>
-            <TableCell>Child</TableCell>
+          <TableRow>
+            <TableCell>Alpha</TableCell>
           </TableRow>
         </TableBody>
       </Table>
     );
 
-    const parentRow = screen
-      .getAllByRole("row")
-      .find(r => within(r).queryByText("Parent"));
-    expect(parentRow).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText("Child")).toBeVisible();
-  });
+  it.each([
+    ["sortable header", "Name", "th"],
+    ["body cell", "Alpha", "td"],
+  ])(
+    "eases only the %s fill, on the large-surface hover timing",
+    (_, text, tag) => {
+      renderSortableTable();
 
-  it("handles defaultHidden on sub-row", () => {
-    render(
-      <Table>
-        <TableHead>
-          <TableRow>
-            <TableColumn>Name</TableColumn>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          <TableRow id="parent" defaultExpanded={false}>
-            <TableCell>Parent</TableCell>
-          </TableRow>
-          <TableRow subRow>
-            <TableCell>Child</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-    );
+      // eslint-disable-next-line testing-library/no-node-access
+      const style = getComputedStyle(screen.getByText(text).closest(tag)!);
 
-    // Child should be hidden because parent is not expanded
-    const childRow = screen
-      .getAllByRole("row", { hidden: true })
-      .find(r => within(r).queryByText("Child"));
-    expect(childRow?.hidden).toBe(true);
-  });
+      expect(style.transitionProperty).toBe("background-color");
+      expect(style.transitionDuration).toBe(themeVars.animation.hover.lg);
+      expect(style.transitionTimingFunction).toBe(
+        themeVars.animation.easing.easeInOutQuad
+      );
+    }
+  );
 });

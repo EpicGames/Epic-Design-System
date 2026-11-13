@@ -17,6 +17,9 @@ export const root = recipe({
     minWidth: themeVars.input.numberStepper.minWidth,
     boxSizing: "border-box",
     cursor: "text",
+    transitionProperty: "border-color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&:has(input:focus-visible)": {
         outline: `${size.borderWidth.focus} solid ${color.border.focus.default}`,

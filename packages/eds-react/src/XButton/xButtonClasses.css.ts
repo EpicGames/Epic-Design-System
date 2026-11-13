@@ -46,9 +46,9 @@ const variants = root.classNames.variants;
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class string — including the reset styles
+ * selector. For the resolved multi-class string, including the reset styles
  * and the `variant × inverse` compound variants `XButton` composes into its
- * root — use `xButtonConstruction` instead.
+ * root, use `xButtonConstruction` instead.
  */
 export const xButtonClasses: XButtonClasses = {
   root: root.classNames.base,

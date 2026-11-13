@@ -44,9 +44,9 @@ export type StepperProps<L extends Layout = "horizontal"> = Omit<
       orientation?: "horizontal" | "vertical";
       /**
        * The component layout.
-       * - `"horizontal"` — linear horizontal stepper (default)
-       * - `"vertical"` — linear vertical stepper
-       * - `"radial"` — compact circular progress stepper for mobile viewports
+       * - `"horizontal"`, linear horizontal stepper (default)
+       * - `"vertical"`, linear vertical stepper
+       * - `"radial"`, compact circular progress stepper for mobile viewports
        * @default "horizontal"
        */
       layout?: L;

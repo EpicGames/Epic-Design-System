@@ -137,7 +137,7 @@ export const thumb = style({
   backgroundColor: themeVars.color.foreground.secondary,
   borderRadius: themeVars.size.borderRadius.full,
   // The handle recolors on the track's hover and on checked, so it needs its own
-  // declaration — without it the handle snaps while the track eases.
+  // declaration, without it the handle snaps while the track eases.
   transitionProperty: "background-color",
   transitionDuration: themeVars.animation.hover.sm,
   transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,

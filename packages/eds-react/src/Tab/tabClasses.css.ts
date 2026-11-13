@@ -1,7 +1,7 @@
 import { tabClasses as tabRecipe, icon as iconRecipe } from "./Tab.css";
 
 export interface TabClasses {
-  /** The root element — carries only `Tab`'s own recipe base class. */
+  /** The root element: carries only `Tab`'s own recipe base class. */
   root: string;
   /** Size variant classes, applied to the root element. */
   size: {
@@ -27,7 +27,7 @@ const iconVariants = iconRecipe.classNames.variants;
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
  * selector. `root` carries only `Tab`'s own recipe base class, not `Text`'s
- * typography class composed in at render time — for the resolved multi-class
+ * typography class composed in at render time, for the resolved multi-class
  * string, use `tabConstruction` instead.
  */
 export const tabClasses: TabClasses = {

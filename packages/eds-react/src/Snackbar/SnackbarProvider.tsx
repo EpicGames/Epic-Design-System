@@ -88,8 +88,8 @@ export const SnackbarProvider = ({
           direction={position?.startsWith("top") ? "column-reverse" : "column"} // Rendering the components in different order based on position doesn't work with Radix Toast.
           gap={0}
           // Tell `Modal`'s `shouldCloseOnInteractOutside` guard
-          // (`buildContainerProps.ts`) to treat the snackbar viewport — and any
-          // snackbar pill inside it — as part of the modal surface, so a click
+          // (`buildContainerProps.ts`) to treat the snackbar viewport, and any
+          // snackbar pill inside it, as part of the modal surface, so a click
           // on or inside a snackbar fired from within an open dismissable
           // modal does not dismiss the modal. Mirrors the pattern used by
           // `Tooltip`, `ComboBox`, and `DateField` popovers.

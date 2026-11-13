@@ -16,18 +16,25 @@ export const tabClasses = recipe({
       whiteSpace: "nowrap",
       color: themeVars.color.foreground.secondary,
       cursor: "pointer",
+      transitionProperty: "color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
 
       selectors: {
-        "&:hover:not(:disabled):not([disabled])": {},
+        "&:hover:not(:disabled):not([disabled])": {
+          color: themeVars.color.foreground.primary,
+        },
         // For NavLink and other components when using the "as" prop
         ":not(button).&": {
           lineHeight: themeVars.size.dimension[40], // centers text vertically like in <button>
         },
         "&[data-state='active']:active": {},
-        "&[data-state='active'], &:hover": {
+        "&[data-state='active']": {
           color: themeVars.color.foreground.primary,
         },
-        "&&:active:not([data-state='active'])": {
+        // Doubled to outrank the hover rule; guarded so pressing a disabled tab
+        // keeps the disabled colour.
+        "&&:active:not([data-state='active']):not(:disabled):not([disabled])": {
           color: themeVars.color.foreground.secondary,
         },
         "&[data-state='active']:hover:not(:active):not(:disabled):not([disabled])":
@@ -49,7 +56,9 @@ export const tabClasses = recipe({
         },
         "&:disabled, &[disabled]": {
           color: themeVars.color.foreground.disabled.default,
-          pointerEvents: "none",
+          // No `pointer-events: none`: it would make the tab a non-target and
+          // hide the cursor. `Tab` blocks activation itself.
+          cursor: "not-allowed",
           opacity: themeVars.opacity.disabled,
         },
       },

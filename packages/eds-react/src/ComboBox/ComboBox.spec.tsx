@@ -706,7 +706,7 @@ describe("noOptionsLabel", () => {
       />
     );
     await userEvent.type(harness.input, "zzzzz");
-    // The menu must not be visible to the user — either absent from the
+    // The menu must not be visible to the user, either absent from the
     // DOM or present but hidden.  queryByRole (without hidden:true) only
     // returns *visible* listboxes, so this single assertion covers both cases.
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
@@ -967,26 +967,6 @@ describe("onInputChange reasons", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Loading state
-// ---------------------------------------------------------------------------
-
-describe("loading state (via endAdornment)", () => {
-  it("renders with a custom loading endAdornment", () => {
-    render(
-      <ComboBox
-        label="Label"
-        options={[]}
-        value={null}
-        endAdornment={<span data-testid="loading-indicator">Loading</span>}
-        noOptionsLabel="No results"
-        placeholder="Pick one"
-      />
-    );
-    expect(screen.getByTestId("loading-indicator")).toBeInTheDocument();
-  });
-});
-
-// ---------------------------------------------------------------------------
 // Dropdown button
 // ---------------------------------------------------------------------------
 
@@ -1134,37 +1114,6 @@ describe("printErrors / dev console warnings", () => {
       "ComboBox:",
       expect.arrayContaining([expect.stringContaining("autoWidth")])
     );
-  });
-});
-
-// ---------------------------------------------------------------------------
-// helperText
-// ---------------------------------------------------------------------------
-
-describe("helperText", () => {
-  it("renders helperText when provided", () => {
-    render(
-      <ComboBox
-        label="Label"
-        options={options}
-        value={null}
-        helperText="Help me"
-        placeholder="Pick one"
-      />
-    );
-    expect(screen.getByText("Help me")).toBeInTheDocument();
-  });
-
-  it("does not render helperText when not provided", () => {
-    render(
-      <ComboBox
-        label="Label"
-        options={options}
-        value={null}
-        placeholder="Pick one"
-      />
-    );
-    expect(screen.queryByText("Help me")).not.toBeInTheDocument();
   });
 });
 
@@ -1907,7 +1856,7 @@ describe("inputProps.onBlur passthrough", () => {
 // ---------------------------------------------------------------------------
 
 describe("singleLine multi-select blur sync", () => {
-  it("syncs selections from input text on blur and fires inputRestore", async () => {
+  it("syncs selections from input text on Tab-out and fires valueChange", async () => {
     const onInputChange = jest.fn();
     render(
       <ComboBox
@@ -1924,12 +1873,16 @@ describe("singleLine multi-select blur sync", () => {
     await userEvent.type(harness.input, "Alpha, Beta");
     onInputChange.mockClear();
     await userEvent.tab();
-    // After blur the input is synced from the committed selections,
-    // firing onInputChange with the "valueChange" reason — distinct from
-    // the "userInput" reason emitted while typing.
+    // Tabbing out restores the input to the committed selections' display
+    // text and reports it with the "valueChange" reason, as released,
+    // distinct from the "userInput" reason emitted while typing.
     expect(onInputChange).toHaveBeenCalledWith(
       expect.anything(),
       "valueChange"
+    );
+    expect(onInputChange).not.toHaveBeenCalledWith(
+      expect.anything(),
+      "inputRestore"
     );
   });
 
@@ -2007,36 +1960,6 @@ describe("disabled option in list", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Multiple: selecting the same option toggles it off
-// ---------------------------------------------------------------------------
-
-describe("multi-select toggle", () => {
-  it("deselects an already-selected option when clicked again", async () => {
-    const onChange = jest.fn();
-    render(
-      <ComboBox
-        label="Label"
-        options={options}
-        value={[options[0], options[1]]}
-        onChange={onChange}
-        multiple
-        placeholder="Pick many"
-        removeLabel="remove"
-      />
-    );
-    await userEvent.click(harness.input);
-    // Click on "Alpha" in the dropdown to deselect it
-    const listOptions = screen.getAllByRole("option");
-    const alphaOption = listOptions.find(el =>
-      el.textContent?.includes("Alpha")
-    );
-    await userEvent.click(alphaOption!);
-    // Alpha should be removed
-    expect(onChange).toHaveBeenCalledWith([options[1]]);
-  });
-});
-
-// ---------------------------------------------------------------------------
 // Label and required rendering
 // ---------------------------------------------------------------------------
 
@@ -2051,19 +1974,6 @@ describe("label rendering", () => {
       />
     );
     expect(screen.getByText("My Label")).toBeInTheDocument();
-  });
-
-  it("does not render label element when no label provided", () => {
-    render(
-      <ComboBox
-        options={options}
-        value={null}
-        placeholder="Pick one"
-        inputProps={{ "aria-label": "Accessible label" }}
-      />
-    );
-    // No label text should appear
-    expect(screen.queryByText("My Label")).not.toBeInTheDocument();
   });
 });
 

@@ -158,7 +158,7 @@ describe("SideNavDualNavigation", () => {
     expect(catB).toHaveFocus();
 
     // Arrow-key movement in the standard panel must not be influenced by
-    // prior movement in the narrow panel — each SideNavRoot has its own
+    // prior movement in the narrow panel, each SideNavRoot has its own
     // focus scope.
     const detail1 = screen.getByRole("link", { name: "Detail 1" });
     const detail2 = screen.getByRole("link", { name: "Detail 2" });
@@ -382,7 +382,7 @@ describe("SideNavDualNavigation", () => {
     await user.keyboard("{Enter}");
 
     // After the swap the roving tabindex must re-anchor to the first
-    // new item — the original bug left the standard panel with no tabbable
+    // new item, the original bug left the standard panel with no tabbable
     // item, causing Tab to skip it entirely.
     const bDetail1 = screen.getByRole("link", { name: "B-detail-1" });
     const bDetail2 = screen.getByRole("link", { name: "B-detail-2" });

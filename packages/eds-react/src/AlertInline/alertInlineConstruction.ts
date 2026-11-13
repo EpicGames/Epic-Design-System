@@ -3,7 +3,7 @@ import { cx } from "classix";
 // `unstable_alertInlineClassNames` pulls it ahead of everything else on the
 // React path. `link` is merged onto a consumer-supplied `Link` element, so if
 // this sheet were emitted later its `text-decoration`, `line-height`, and
-// hover colour would beat `Link`'s at equal specificity — giving a contract
+// hover colour would beat `Link`'s at equal specificity, giving a contract
 // consumer a link the React component never renders.
 // eslint-disable-next-line import/order
 import {
@@ -74,7 +74,7 @@ export interface AlertInlineConstruction {
   /** The row wrapping the links. Rendered only when at least one link is given. */
   linkContainer: string;
   /**
-   * `AlertInline`'s own class for a consumer-supplied `Link` element — not the
+   * `AlertInline`'s own class for a consumer-supplied `Link` element, not the
    * complete value. See the `links` bullet under "DOM requirements".
    */
   link: string;
@@ -84,13 +84,13 @@ export interface AlertInlineConstruction {
    * The inline CSS custom property `Icon`'s construction reads for the status
    * icon's size, as a `var(--name)` reference. `AlertInline` assigns it the
    * `feedback.icon.xl` theme token for every status. Values are the
-   * consumer's to assign — the contract exports the name only.
+   * consumer's to assign, the contract exports the name only.
    */
   vars: { iconSize: typeof iconConstruction.vars.size };
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`,
+ * Callable slots return multi-class strings, apply them to `className`,
  * never use them as CSS selectors. Use `alertInlineClasses` for
  * selector-safe single class names.
  *
@@ -98,7 +98,7 @@ export interface AlertInlineConstruction {
  *
  * - `icon`, `title`, and `message` must be real descendants of the root:
  *   their colour comes from descendant selectors keyed on the root's own
- *   `status`/`emphasis` classes, which `root()` already resolves — none of
+ *   `status`/`emphasis` classes, which `root()` already resolves, none of
  *   these three slots takes a variant argument of its own.
  * - Render order is `icon`, then `contentContainer` (holding, in order,
  *   `titleContainer` when a title is given, `messageContainer`, and
@@ -109,13 +109,13 @@ export interface AlertInlineConstruction {
  *   `ExclamationCircleFilledIcon`, `critical` → `XMarkCircleFilledIcon`. Each
  *   is `Icon` under the hood, which is why `icon` composes
  *   `iconConstruction.root()`.
- * - `AlertInline` renders `XButton` for the dismiss button — see
+ * - `AlertInline` renders `XButton` for the dismiss button, see
  *   `@epicgames/eds-react/classes/XButton`. It passes `size="md"` and `inverse` equal to
  *   `emphasis === "high"`, with no additional class layered on top, so
  *   `xButtonConstruction.root({ size: "md", inverse })` alone is the complete
  *   value; `buttonContainer` above is only the wrapper around it.
  * - A `links` element is supplied by the consumer, not rendered by
- *   `AlertInline` itself — see `@epicgames/eds-react/classes/Link`. `AlertInline` sets
+ *   `AlertInline` itself: see `@epicgames/eds-react/classes/Link`. `AlertInline` sets
  *   `size="sm"` as a prop on the consumer's element (not as a class) and
  *   merges `link` into its `className`; `variant` and `visitedLinkColor`
  *   stay whatever the consumer's own `Link` props already resolve to. The
@@ -126,7 +126,7 @@ export interface AlertInlineConstruction {
  * ## ARIA
  *
  * - `role="alert"` when `status` is `"warning"` or `"critical"`, `role="status"`
- *   otherwise. Neither has a class equivalent — the consumer sets it directly.
+ *   otherwise. Neither has a class equivalent, the consumer sets it directly.
  *
  * ## Runtime-set attributes
  *

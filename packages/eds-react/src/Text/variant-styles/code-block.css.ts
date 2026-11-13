@@ -3,7 +3,7 @@ import { themeVars } from "../../theme";
 import * as paragraphModule from "./paragraph.css";
 import { baseTextStyles } from "./base.css";
 
-// `paragraphRamps` is an object, not a class string — keep it out of the
+// `paragraphRamps` is an object, not a class string, keep it out of the
 // selector list below.
 const paragraphSelectors = Object.values(paragraphModule).filter(
   (value): value is string => typeof value === "string"

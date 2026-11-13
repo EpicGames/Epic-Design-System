@@ -748,12 +748,15 @@ $size-border-width-focus: var(--size-border-width-focus, 2px) !default; // Use o
 $animation-duration-75: var(--animation-duration-75, 75ms) !default;
 $animation-duration-125: var(--animation-duration-125, 125ms) !default;
 $animation-duration-150: var(--animation-duration-150, 150ms) !default;
+$animation-duration-300: var(--animation-duration-300, 300ms) !default;
+$animation-duration-400: var(--animation-duration-400, 400ms) !default;
 $animation-duration-625: var(--animation-duration-625, 625ms) !default;
 $animation-duration-750: var(--animation-duration-750, 750ms) !default;
 $animation-duration-1000: var(--animation-duration-1000, 1000ms) !default;
 $animation-easing-linear: var(--animation-easing-linear, cubic-bezier(0, 0, 1, 1)) !default; // Use for short and continuous animations such as loading spinners.
 $animation-easing-ease-in-out-quad: var(--animation-easing-ease-in-out-quad, cubic-bezier(0.45, 0, 0.55, 1)) !default; // Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed.
 $animation-easing-ease-out-quart: var(--animation-easing-ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)) !default; // Use on components entering the screen. Starts quickly and finishes with slower speed.
+$animation-easing-ease-in-quart: var(--animation-easing-ease-in-quart, cubic-bezier(0.5, 0, 0.75, 0)) !default; // Use on components exiting the screen. Starts slowly and finishes with a quicker speed.
 $animation-delay-300: var(--animation-delay-300, 300ms) !default;
 $animation-hover-sm: var(--animation-hover-sm, 75ms) !default; // Duration for a smaller-sized component's hover state
 $animation-hover-lg: var(--animation-hover-lg, 150ms) !default; // Duration for a larger-sized component's hover state
@@ -2005,6 +2008,8 @@ $tokens: (
       '75': $animation-duration-75,
       '125': $animation-duration-125,
       '150': $animation-duration-150,
+      '300': $animation-duration-300,
+      '400': $animation-duration-400,
       '625': $animation-duration-625,
       '750': $animation-duration-750,
       '1000': $animation-duration-1000
@@ -2012,7 +2017,8 @@ $tokens: (
     'easing': (
       'linear': $animation-easing-linear,
       'easeInOutQuad': $animation-easing-ease-in-out-quad,
-      'easeOutQuart': $animation-easing-ease-out-quart
+      'easeOutQuart': $animation-easing-ease-out-quart,
+      'easeInQuart': $animation-easing-ease-in-quart
     ),
     'delay': (
       '300': $animation-delay-300
@@ -2820,12 +2826,15 @@ $size-border-width-focus: var(--size-border-width-focus, 2px) !default; // Use o
 $animation-duration-75: var(--animation-duration-75, 75ms) !default;
 $animation-duration-125: var(--animation-duration-125, 125ms) !default;
 $animation-duration-150: var(--animation-duration-150, 150ms) !default;
+$animation-duration-300: var(--animation-duration-300, 300ms) !default;
+$animation-duration-400: var(--animation-duration-400, 400ms) !default;
 $animation-duration-625: var(--animation-duration-625, 625ms) !default;
 $animation-duration-750: var(--animation-duration-750, 750ms) !default;
 $animation-duration-1000: var(--animation-duration-1000, 1000ms) !default;
 $animation-easing-linear: var(--animation-easing-linear, cubic-bezier(0, 0, 1, 1)) !default; // Use for short and continuous animations such as loading spinners.
 $animation-easing-ease-in-out-quad: var(--animation-easing-ease-in-out-quad, cubic-bezier(0.45, 0, 0.55, 1)) !default; // Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed.
 $animation-easing-ease-out-quart: var(--animation-easing-ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)) !default; // Use on components entering the screen. Starts quickly and finishes with slower speed.
+$animation-easing-ease-in-quart: var(--animation-easing-ease-in-quart, cubic-bezier(0.5, 0, 0.75, 0)) !default; // Use on components exiting the screen. Starts slowly and finishes with a quicker speed.
 $animation-delay-300: var(--animation-delay-300, 300ms) !default;
 $animation-hover-sm: var(--animation-hover-sm, 75ms) !default; // Duration for a smaller-sized component's hover state
 $animation-hover-lg: var(--animation-hover-lg, 150ms) !default; // Duration for a larger-sized component's hover state
@@ -4077,6 +4086,8 @@ $tokens: (
       '75': $animation-duration-75,
       '125': $animation-duration-125,
       '150': $animation-duration-150,
+      '300': $animation-duration-300,
+      '400': $animation-duration-400,
       '625': $animation-duration-625,
       '750': $animation-duration-750,
       '1000': $animation-duration-1000
@@ -4084,7 +4095,8 @@ $tokens: (
     'easing': (
       'linear': $animation-easing-linear,
       'easeInOutQuad': $animation-easing-ease-in-out-quad,
-      'easeOutQuart': $animation-easing-ease-out-quart
+      'easeOutQuart': $animation-easing-ease-out-quart,
+      'easeInQuart': $animation-easing-ease-in-quart
     ),
     'delay': (
       '300': $animation-delay-300
@@ -4892,12 +4904,15 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (high-density) 1`] = `
   --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
+  --animation-duration-300: 300ms;
+  --animation-duration-400: 400ms;
   --animation-duration-625: 625ms;
   --animation-duration-750: 750ms;
   --animation-duration-1000: 1000ms;
   --animation-easing-linear: cubic-bezier(0, 0, 1, 1); /** Use for short and continuous animations such as loading spinners. */
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
+  --animation-easing-ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0); /** Use on components exiting the screen. Starts slowly and finishes with a quicker speed. */
   --animation-delay-300: 300ms;
   --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
   --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
@@ -5675,12 +5690,15 @@ exports[`Token Snapshots CSS scoped tokens match snapshot (low-density) 1`] = `
   --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
+  --animation-duration-300: 300ms;
+  --animation-duration-400: 400ms;
   --animation-duration-625: 625ms;
   --animation-duration-750: 750ms;
   --animation-duration-1000: 1000ms;
   --animation-easing-linear: cubic-bezier(0, 0, 1, 1); /** Use for short and continuous animations such as loading spinners. */
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
+  --animation-easing-ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0); /** Use on components exiting the screen. Starts slowly and finishes with a quicker speed. */
   --animation-delay-300: 300ms;
   --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
   --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
@@ -6458,12 +6476,15 @@ exports[`Token Snapshots CSS tokens match snapshot (high-density) 1`] = `
   --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
+  --animation-duration-300: 300ms;
+  --animation-duration-400: 400ms;
   --animation-duration-625: 625ms;
   --animation-duration-750: 750ms;
   --animation-duration-1000: 1000ms;
   --animation-easing-linear: cubic-bezier(0, 0, 1, 1); /** Use for short and continuous animations such as loading spinners. */
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
+  --animation-easing-ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0); /** Use on components exiting the screen. Starts slowly and finishes with a quicker speed. */
   --animation-delay-300: 300ms;
   --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
   --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
@@ -7241,12 +7262,15 @@ exports[`Token Snapshots CSS tokens match snapshot (low-density) 1`] = `
   --animation-duration-75: 75ms;
   --animation-duration-125: 125ms;
   --animation-duration-150: 150ms;
+  --animation-duration-300: 300ms;
+  --animation-duration-400: 400ms;
   --animation-duration-625: 625ms;
   --animation-duration-750: 750ms;
   --animation-duration-1000: 1000ms;
   --animation-easing-linear: cubic-bezier(0, 0, 1, 1); /** Use for short and continuous animations such as loading spinners. */
   --animation-easing-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1); /** Use for larger components to smooth transition in the middle of an animation. Starts and finishes with equal speed. */
   --animation-easing-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /** Use on components entering the screen. Starts quickly and finishes with slower speed. */
+  --animation-easing-ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0); /** Use on components exiting the screen. Starts slowly and finishes with a quicker speed. */
   --animation-delay-300: 300ms;
   --animation-hover-sm: 75ms; /** Duration for a smaller-sized component's hover state */
   --animation-hover-lg: 150ms; /** Duration for a larger-sized component's hover state */
@@ -7341,12 +7365,15 @@ exports[`Token Snapshots high-density tokens.json matches snapshot 1`] = `
       "1000": "1000ms",
       "125": "125ms",
       "150": "150ms",
+      "300": "300ms",
+      "400": "400ms",
       "625": "625ms",
       "75": "75ms",
       "750": "750ms",
     },
     "easing": {
       "easeInOutQuad": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "easeInQuart": "cubic-bezier(0.5, 0, 0.75, 0)",
       "easeOutQuart": "cubic-bezier(0.25, 1, 0.5, 1)",
       "linear": "cubic-bezier(0, 0, 1, 1)",
     },
@@ -8633,12 +8660,15 @@ exports[`Token Snapshots low-density tokens.json matches snapshot 1`] = `
       "1000": "1000ms",
       "125": "125ms",
       "150": "150ms",
+      "300": "300ms",
+      "400": "400ms",
       "625": "625ms",
       "75": "75ms",
       "750": "750ms",
     },
     "easing": {
       "easeInOutQuad": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "easeInQuart": "cubic-bezier(0.5, 0, 0.75, 0)",
       "easeOutQuart": "cubic-bezier(0.25, 1, 0.5, 1)",
       "linear": "cubic-bezier(0, 0, 1, 1)",
     },
@@ -9892,6 +9922,20 @@ exports[`Token Snapshots primitive-tokens-metadata matches snapshot 1`] = `
   },
   {
     "group": "Animation",
+    "name": "animation.duration.300",
+    "sourceFile": "properties/animation.json",
+    "subgroup": "Duration",
+    "token": "300ms",
+  },
+  {
+    "group": "Animation",
+    "name": "animation.duration.400",
+    "sourceFile": "properties/animation.json",
+    "subgroup": "Duration",
+    "token": "400ms",
+  },
+  {
+    "group": "Animation",
     "name": "animation.duration.625",
     "sourceFile": "properties/animation.json",
     "subgroup": "Duration",
@@ -9918,6 +9962,14 @@ exports[`Token Snapshots primitive-tokens-metadata matches snapshot 1`] = `
     "sourceFile": "properties/animation.json",
     "subgroup": "Easing",
     "token": "cubic-bezier(0.45, 0, 0.55, 1)",
+  },
+  {
+    "comment": "Use on components exiting the screen. Starts slowly and finishes with a quicker speed.",
+    "group": "Animation",
+    "name": "animation.easing.easeInQuart",
+    "sourceFile": "properties/animation.json",
+    "subgroup": "Easing",
+    "token": "cubic-bezier(0.5, 0, 0.75, 0)",
   },
   {
     "comment": "Use on components entering the screen. Starts quickly and finishes with slower speed.",

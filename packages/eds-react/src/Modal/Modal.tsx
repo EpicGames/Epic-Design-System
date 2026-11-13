@@ -129,7 +129,7 @@ const ModalComponent = React.forwardRef(function Modal(
       setIsOverflown,
       // Derive a default close handler from `onOpenChange` so `<ModalHeader>`'s
       // X button auto-wires without consumers having to thread `close` through.
-      // Undefined when the parent has no `onOpenChange` — rare uncontrolled
+      // Undefined when the parent has no `onOpenChange`, rare uncontrolled
       // case where the consumer is fully managing isOpen elsewhere.
       close: onOpenChange ? () => onOpenChange(false) : undefined,
     }),

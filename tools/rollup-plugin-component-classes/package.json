@@ -8,7 +8,8 @@
     ".": "./main.js"
   },
   "dependencies": {
-    "flat": "^6.0.1"
+    "flat": "^6.0.1",
+    "rollup-plugin-theme-vars": "workspace:*"
   },
   "peerDependencies": {
     "rollup": "^4.37.0",

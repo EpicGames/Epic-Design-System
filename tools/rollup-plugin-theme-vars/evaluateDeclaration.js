@@ -2,7 +2,7 @@ import * as ts from "typescript";
 
 /**
  * Statically evaluate a top-level `const <nodeName> = <literal>` declaration
- * into a plain JS value WITHOUT executing code. Only data nodes are allowed —
+ * into a plain JS value WITHOUT executing code. Only data nodes are allowed,
  * object/array literals and string/number/boolean/null. Any executable
  * construct (call, identifier reference, template literal, function) throws.
  *

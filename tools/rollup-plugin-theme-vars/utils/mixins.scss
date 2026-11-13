@@ -5,7 +5,7 @@
 ///   @include eds.assignVar(--avocado, 123);                          // --avocado: 123;
 ///   @include eds.assignVar(var(--banana), "Font Name");              // --banana: "Font Name";
 ///   @include eds.assignVar("var(--guava)", 120px);                   // --guava: 120px;
-///   @include eds.assignVar(eds.$typography-heading-size-lg, 1.5rem); // --eds_2110_qfcnybdu: 1.5rem;
+///   @include eds.assignVar(eds.$typography-heading-size-lg, 1.5rem); // --eds3-typography-heading-size-lg: 1.5rem;
 ///   @include eds.assignVar("not-a-var", 0.75rem);                    // @error "Invalid CSS custom property"
 /// }
 @mixin assignVar($var, $value) {

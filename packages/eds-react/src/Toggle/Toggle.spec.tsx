@@ -38,11 +38,6 @@ describe("uncontrolled mode", () => {
     expect(harness.toggle).toHaveAttribute("data-state", "on");
   });
 
-  it("defaults to not selected when no defaultSelected", () => {
-    render(<Toggle label="Label" />);
-    expect(harness.toggle).toHaveAttribute("data-state", "off");
-  });
-
   it("toggles on click", async () => {
     render(<Toggle label="Label" />);
     expect(harness.toggle).toHaveAttribute("data-state", "off");
@@ -101,21 +96,6 @@ describe("layout variants", () => {
 });
 
 describe("removable", () => {
-  it("renders remove button when removable", () => {
-    const { container } = render(
-      <Toggle
-        label="Label"
-        removable
-        onRemove={jest.fn()}
-        removeLabel="Remove"
-      />
-    );
-    // The XButton is rendered as a visually-hidden element marked
-    // aria-hidden="true". It must exist for `removable` to be honored.
-    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-    expect(container.querySelector("[aria-hidden='true']")).toBeInTheDocument();
-  });
-
   it("does not render remove button when not removable", () => {
     // Compare SVG counts between a removable and non-removable render.
     // The removable XButton renders an SVG inside the aria-hidden wrapper,
@@ -182,8 +162,8 @@ describe("removable", () => {
   });
 
   it("does not fire onRemove without removable and onRemove", async () => {
-    // Explicit assertion — Backspace on a non-removable Toggle must be a
-    // no-op (no throw, no onRemove — there isn't one — and the toggle
+    // Explicit assertion, Backspace on a non-removable Toggle must be a
+    // no-op (no throw, no onRemove, there isn't one, and the toggle
     // stays focused so the Backspace was not intercepted by focus change).
     render(<Toggle label="Label" />);
     harness.toggle.focus();

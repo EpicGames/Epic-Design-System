@@ -15,7 +15,7 @@ export type IsOverflownOptions = {
    * element itself.
    *
    * A `ResizeObserver` on the scroll container alone never fires when the
-   * *content* grows while the container's own border box stays the same size —
+   * *content* grows while the container's own border box stays the same size,
    * the common case for a data table gaining rows or a widening cell. Passing
    * the content element here makes those changes re-measure.
    */

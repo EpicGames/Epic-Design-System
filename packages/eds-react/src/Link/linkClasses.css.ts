@@ -1,5 +1,5 @@
 import { linkForPagination } from "../internal/specialCases.css";
-import { linkClasses as linkRecipe } from "./Link.css";
+import { linkClasses as linkRecipe, linkIconSlot } from "./Link.css";
 
 export interface LinkClasses {
   /** The root anchor (or polymorphic host) element. */
@@ -22,9 +22,14 @@ export interface LinkClasses {
   };
   /**
    * Applied unconditionally to the root element. Carries no styles of its
-   * own — `Pagination` (not in scope) targets it from its own stylesheet.
+   * own, `Pagination` (not in scope) targets it from its own stylesheet.
    */
   paginationHook: string;
+  /**
+   * Applied to the icon rendered from the `icon` prop. Carries no styles of
+   * its own; `Icon`'s inline-link alignment is keyed on it.
+   */
+  icon: string;
 }
 
 const variants = linkRecipe.classNames.variants;
@@ -52,4 +57,5 @@ export const linkClasses: LinkClasses = {
     false: variants.visitedLinkColor.false,
   },
   paginationHook: linkForPagination,
+  icon: linkIconSlot,
 };

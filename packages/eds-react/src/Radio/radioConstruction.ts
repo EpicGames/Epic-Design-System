@@ -3,7 +3,7 @@ import { stackConstruction } from "../Stack/stackConstruction";
 import { textConstruction } from "../Text/textConstruction";
 // Radio's own stylesheet must be imported last, after the layers it
 // composes, so its rules keep winning equal-specificity ties against
-// `Text`'s — the `disabled` class's `color` overrides the `color` variant
+// `Text`'s: the `disabled` class's `color` overrides the `color` variant
 // class that `label` and `description` compose from `textConstruction`.
 // Rollup emits CSS side effects in module order, so moving this import
 // changes the cascade.
@@ -58,7 +58,7 @@ export interface RadioConstruction {
   root: (variants?: RadioSizeVariants) => string;
   /**
    * Complete class string for the `<label>` row holding the control and its
-   * text — present only when `label` is given.
+   * text, present only when `label` is given.
    */
   labelWrapper: string;
   /** The element that centres the control within its bounding box. */
@@ -67,12 +67,12 @@ export interface RadioConstruction {
   control: (variants?: RadioControlVariants) => string;
   /**
    * The dot shown inside `control` while checked. Absent from the DOM
-   * otherwise — see the construction's "Runtime-set attributes" note.
+   * otherwise, see the construction's "Runtime-set attributes" note.
    */
   indicator: string;
   /**
    * Complete class string for the column stack holding the label and, when
-   * given, the description text — present only alongside `labelWrapper`.
+   * given, the description text, present only alongside `labelWrapper`.
    */
   textGroup: string;
   /** Complete class string for the label text element. */
@@ -84,7 +84,7 @@ export interface RadioConstruction {
    * their gap, as `var(--name)` references. To set one, assign the custom
    * property inside the reference: `var(--x)` → `style="--x: 16px"`.
    *
-   * These are names only, never assigned values — `stackConstruction` and
+   * These are names only, never assigned values, `stackConstruction` and
    * every other composed-`Stack` construction re-export this same object, so
    * the names and shape must stay identical.
    */
@@ -92,7 +92,7 @@ export interface RadioConstruction {
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`,
+ * Callable slots return multi-class strings, apply them to `className`,
  * never use them as CSS selectors. Use `radioClasses` for selector-safe
  * single class names.
  *
@@ -122,18 +122,18 @@ export interface RadioConstruction {
  *   whichever of `aria-labelledby`, `aria-label`, and `aria-describedby`
  *   `Radio`'s own props resolve to.
  * - With a label, `labelWrapper` carries `aria-disabled`, which drives its
- *   own dimming and `not-allowed` cursor — separate from `control`'s native
+ *   own dimming and `not-allowed` cursor, separate from `control`'s native
  *   `disabled` attribute.
  *
  * ## Runtime-set attributes
  *
  * - `data-state="checked" | "unchecked"` on `control`, from Radix. The
- *   indicator only exists in the DOM at all while checked — Radix mounts and
+ *   indicator only exists in the DOM at all while checked, Radix mounts and
  *   unmounts it, rather than hiding it, so there is no `data-state` to read
  *   on it while absent.
  * - The native `disabled` attribute on `control`, for its own `disabled`
  *   selector's colours and cursor.
- * - `data-disabled="true" | "false"` on `indicator` — `Radio` sets this
+ * - `data-disabled="true" | "false"` on `indicator`, `Radio` sets this
  *   itself as a string, overriding Radix's own empty-string convention for
  *   the same attribute, and `indicator`'s own selector reads it as `'true'`.
  *

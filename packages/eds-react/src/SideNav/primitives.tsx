@@ -120,7 +120,7 @@ export const SideNavMenu: <C extends React.ElementType = MenuDefaultElement>(
     <Component
       {...props}
       ref={ref}
-      className={cx(styles.listReset, className)}
+      className={cx(styles.menu, className)}
       data-sidebar="menu"
       role="list"
     >

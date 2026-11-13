@@ -1,6 +1,6 @@
 {
   "name": "@epicgames/eds-tokens",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "main": "dist/low-density/tokens.js",
   "types": "dist/low-density/tokens.d.ts",
   "exports": {
@@ -55,9 +55,10 @@
     "NOTICE"
   ],
   "scripts": {
-    "build": "node ./config/build.js && pnpm build:metadata",
+    "build": "node ./config/build.js && pnpm build:metadata && pnpm build:react-token-types",
     "build:ci": "pnpm build",
     "build:metadata": "node ./scripts/generate-primitive-metadata.js && node ./scripts/generate-semantic-metadata.js",
+    "build:react-token-types": "pnpm --filter @epicgames/eds-react generate:token-types",
     "pretest": "pnpm build",
     "test:extraction": "node --test \"../../.claude/skills/import-tokens/tests/*.test.mjs\"",
     "test": "pnpm test:extraction && jest --runInBand --silent",
@@ -70,7 +71,8 @@
     "jest": "30.4.2",
     "jest-environment-node": "30.4.1",
     "lodash": "4.18.1",
-    "style-dictionary": "5.4.4"
+    "style-dictionary": "5.4.4",
+    "typescript": "5.9.3"
   },
   "jest": {
     "verbose": false,

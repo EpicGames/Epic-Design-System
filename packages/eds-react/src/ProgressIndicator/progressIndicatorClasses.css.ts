@@ -67,9 +67,9 @@ const linearProgressVariants = linearIndicator.progress.classNames.variants;
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class strings to apply to `className` —
+ * selector. For the resolved multi-class strings to apply to `className`,
  * including the classes `ProgressIndicator` composes from `internal/Label`,
- * `HelperText`, and `internal/BaseField` — use `progressIndicatorConstruction`
+ * `HelperText`, and `internal/BaseField`, use `progressIndicatorConstruction`
  * instead.
  */
 export const progressIndicatorClasses: ProgressIndicatorClasses = {

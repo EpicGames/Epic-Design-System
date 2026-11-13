@@ -21,7 +21,7 @@ export interface TooltipConstruction {
 }
 
 /**
- * `Tooltip` composes no lower layer, so both slots are plain strings — apply
+ * `Tooltip` composes no lower layer, so both slots are plain strings, apply
  * them to `className`, never use them as CSS selectors. Use `tooltipClasses`
  * for selector-safe single class names.
  *
@@ -29,8 +29,8 @@ export interface TooltipConstruction {
  *
  * - The arrow must be a descendant of the content element; the positioning
  *   library places it relative to that ancestor.
- * - The content element renders into a portal — `document.body` by default, or
- *   a consumer-supplied container — so it is not a descendant of the trigger,
+ * - The content element renders into a portal, `document.body` by default, or
+ *   a consumer-supplied container, so it is not a descendant of the trigger,
  *   nor of the app's themed root, in the DOM tree. `Tooltip` re-applies the
  *   app's theme class directly to the content element for that reason; a
  *   consumer reproducing the tooltip outside a themed ancestor must do the
@@ -40,7 +40,7 @@ export interface TooltipConstruction {
  *
  * - The trigger carries `aria-describedby`, pointing at the `id` of an element
  *   with `role="tooltip"`. That element is a visually hidden duplicate of the
- *   content, nested inside the content element — the visible content element
+ *   content, nested inside the content element, the visible content element
  *   itself carries neither the `id` nor the role.
  *
  * ## Runtime-set attributes

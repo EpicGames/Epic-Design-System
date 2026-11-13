@@ -13,7 +13,7 @@ export type BaseFieldLabelRowVariants = {
  * load-bearing, since their rules are scoped to a `subgrid` ancestor.
  */
 export const baseFieldConstruction = {
-  /** Default layout — a flex column with the field's vertical gap. */
+  /** Default layout: a flex column with the field's vertical gap. */
   flex,
   /** Grid layout, so sibling fields align their label, field, and description rows. */
   subgrid,

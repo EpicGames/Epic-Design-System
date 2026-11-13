@@ -72,6 +72,7 @@ describe("Stack", () => {
       ["start", "flex-start"],
       ["center", "center"],
       ["end", "flex-end"],
+      ["baseline", "baseline"],
       ["stretch", "stretch"],
     ] as const)("applies %s as align-items: %s", (align, alignItems) => {
       render(
@@ -82,17 +83,6 @@ describe("Stack", () => {
       expect(screen.getByTestId("test-stack")).toHaveStyle(
         `align-items: ${alignItems}`
       );
-    });
-
-    it("resolves both axes with the same keyword generation", () => {
-      render(
-        <Stack align="start" justify="start" data-testid="test-stack">
-          {child}
-        </Stack>
-      );
-      const stackEl = screen.getByTestId("test-stack");
-      expect(stackEl).toHaveStyle("align-items: flex-start");
-      expect(stackEl).toHaveStyle("justify-content: flex-start");
     });
 
     it("aligns to the cross axis independently of direction", () => {
@@ -134,4 +124,27 @@ describe("Stack", () => {
       }
     });
   });
+});
+
+describe('deprecated justify="baseline"', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('warns and points to align="baseline"', () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    render(<Stack justify="baseline">{child}</Stack>);
+    expect(warn).toHaveBeenCalledWith("Stack:", [
+      expect.stringContaining('align="baseline"'),
+    ]);
+  });
+
+  it.each(["start", "center", "space-between"] as const)(
+    'does not warn for justify="%s"',
+    justify => {
+      const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+      render(<Stack justify={justify}>{child}</Stack>);
+      expect(warn).not.toHaveBeenCalled();
+    }
+  );
 });

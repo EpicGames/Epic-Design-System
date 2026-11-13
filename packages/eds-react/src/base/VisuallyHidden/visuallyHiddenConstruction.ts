@@ -20,7 +20,7 @@ export interface VisuallyHiddenConstruction {
 /**
  * ## DOM requirements
  *
- * None. `root` is a single flat class with no variants — apply it to
+ * None. `root` is a single flat class with no variants, apply it to
  * whichever host element renders the hidden content.
  *
  * ## ARIA

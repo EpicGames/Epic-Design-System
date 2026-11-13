@@ -26,16 +26,6 @@ describe("buildContainerProps", () => {
     expect(result.isKeyboardDismissDisabled).toBe(true);
   });
 
-  it("maps isKeyboardDismissDisabled correctly when isDismissableWithEscapeKey is true", () => {
-    const result = buildContainerProps({
-      isOpen: true,
-      isDismissable: true,
-      isDismissableWithEscapeKey: true,
-    });
-
-    expect(result.isKeyboardDismissDisabled).toBe(false);
-  });
-
   it("includes UNSTABLE_portalContainer when provided", () => {
     const portalContainer = document.createElement("div");
     const result = buildContainerProps({

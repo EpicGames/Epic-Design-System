@@ -123,6 +123,7 @@ export const Menu = React.forwardRef(function Menu(
     selectionMode,
     trigger,
     children,
+    onAction,
     ...rootProps
   }: MenuProps,
   ref: MenuProps["ref"]
@@ -169,13 +170,18 @@ export const Menu = React.forwardRef(function Menu(
           })}
         </Pressable>
         <Internal_Popover
-          className={styles.popover}
+          className={cx(
+            styles.popover,
+            styles.menuClip({ size, fieldBased: false })
+          )}
           placement={placement}
           style={{ zIndex: menuZIndex }}
           UNSTABLE_portalContainer={portalContainer}
         >
           <BaseMenu
             {...rootProps}
+            // react-aria also passes the item value; keep the documented `(id) => void`.
+            onAction={onAction && (id => onAction(id))}
             selectionMode={selectionMode}
             className={cx(styles.menu({ size, fieldBased: false }), className)}
             ref={ref}

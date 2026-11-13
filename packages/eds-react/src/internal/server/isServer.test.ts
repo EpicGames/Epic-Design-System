@@ -7,7 +7,7 @@ describe("isServer", () => {
   it("returns `true` on the server-side", () => {
     // The `node` environment has no `window`, mirroring SSR. (Under Jest 30 the
     // jsdom `window` is a non-configurable getter, so it can no longer be
-    // redefined to `undefined` to emulate the server — hence the `node` env.)
+    // redefined to `undefined` to emulate the server, hence the `node` env.)
     expect(isServer()).toBe(true);
   });
 

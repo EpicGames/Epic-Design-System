@@ -97,22 +97,4 @@ describe("SideNavItemContent", () => {
     ).toBeNull();
     /* eslint-enable testing-library/no-container, testing-library/no-node-access */
   });
-
-  it("renders with narrow size", () => {
-    render(
-      <SideNavItemContent selected={false} size="narrow" classes={mockClasses}>
-        Narrow Label
-      </SideNavItemContent>
-    );
-    expect(screen.getByText("Narrow Label")).toBeInTheDocument();
-  });
-
-  it("renders with selected state", () => {
-    render(
-      <SideNavItemContent selected={true} size="standard" classes={mockClasses}>
-        Selected Label
-      </SideNavItemContent>
-    );
-    expect(screen.getByText("Selected Label")).toBeInTheDocument();
-  });
 });

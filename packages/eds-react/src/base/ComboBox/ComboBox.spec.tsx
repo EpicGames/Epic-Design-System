@@ -1,9 +1,11 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { commonTests } from "../../../../../tests/common-test-utils";
+import { themeVars } from "../../theme";
 import { chipBody, chipRemoveControl } from "./ComboBox.testUtils";
-import { ComboBox, type ComboBoxProps } from ".";
+import * as styles from "./1-ComboBox.css";
+import { ComboBox, type ComboBoxProps, type Option } from ".";
 
 const props: ComboBoxProps<number, false, true> = {
   value: null,
@@ -1022,6 +1024,210 @@ describe("multi-select singleLine (searchable)", () => {
     // Clearing should preserve disabled selection
     expect(onChange).toHaveBeenCalledWith([disabledOption]);
   });
+
+  // Spec: combobox-single-line-selection-sync. Re-parsing the display text is
+  // lossy for these labels, so leaving the field must not re-derive the
+  // selection from it.
+  describe("unedited selection survives blur", () => {
+    const Controlled = ({
+      options,
+      initialValue = [],
+      onChange,
+      onInputChange,
+    }: {
+      options: Option<number>[];
+      initialValue?: Option<number>[];
+      onChange?: (value: Option<number>[]) => void;
+      onInputChange?: ComboBoxProps<number, true>["onInputChange"];
+    }) => {
+      const [value, setValue] = React.useState(initialValue);
+      return (
+        <>
+          <ComboBox<number, true>
+            value={value}
+            multiple
+            singleLine
+            options={options}
+            label="Label"
+            placeholder="Pick many"
+            noOptionsLabel="No results"
+            onChange={next => {
+              onChange?.(next);
+              setValue(next);
+            }}
+            onInputChange={onInputChange}
+          />
+          <button type="button">Next field</button>
+        </>
+      );
+    };
+
+    let warnSpy: jest.SpyInstance;
+    beforeEach(() => {
+      // Comma-containing labels trigger the singleLine dev warning.
+      warnSpy = jest.spyOn(console, "warn").mockImplementation();
+    });
+    afterEach(() => {
+      warnSpy.mockRestore();
+    });
+
+    const padded = { value: 0, label: " Some Product" };
+    const b = { value: 1, label: "B" };
+    const c = { value: 2, label: "C" };
+    const comma = { value: 3, label: "Warhammer 40,000" };
+    const banana = { value: 4, label: "Banana" };
+    const firstSame = { value: 5, label: "Same" };
+    const secondSame = { value: 6, label: "Same" };
+    const locked = { value: 7, label: "Locked", disabled: true };
+
+    it("keeps a whitespace-padded label picked from the list when focus leaves", async () => {
+      const onChange = jest.fn();
+      const user = userEvent.setup();
+      render(<Controlled options={[padded, b, c]} onChange={onChange} />);
+
+      await user.click(harness.input);
+      await user.click(screen.getByRole("option", { name: "Some Product" }));
+      await user.click(screen.getByRole("option", { name: "B" }));
+      await user.click(screen.getByRole("option", { name: "C" }));
+      expect(onChange).toHaveBeenCalledTimes(3);
+      expect(onChange).toHaveBeenLastCalledWith([padded, b, c]);
+
+      await user.keyboard("[Escape]");
+      expect(harness.list).toBeNull();
+      await user.click(document.body);
+
+      expect(harness.input).not.toHaveFocus();
+      expect(onChange).toHaveBeenCalledTimes(3);
+      expect(harness.input.value).toBe(" Some Product, B, C");
+    });
+
+    const selections: { name: string; selection: Option<number>[] }[] = [
+      { name: "a comma-containing label", selection: [comma, b] },
+      {
+        name: "the second of two options sharing a label",
+        selection: [secondSame],
+      },
+      { name: "a whitespace-padded label", selection: [padded, c] },
+      { name: "a disabled selection", selection: [locked, b] },
+    ];
+
+    // Each blur path is its own test so one failing path cannot mask another.
+    const blurPaths: {
+      path: string;
+      leave: (user: ReturnType<typeof userEvent.setup>) => Promise<void>;
+    }[] = [
+      {
+        path: "Tab with the list open",
+        leave: async user => {
+          await user.click(harness.input);
+          expect(harness.list).not.toBeNull();
+          await user.tab();
+        },
+      },
+      {
+        path: "Tab with the list closed",
+        leave: async user => {
+          await user.click(harness.input);
+          await user.keyboard("[Escape]");
+          expect(harness.list).toBeNull();
+          await user.tab();
+          expect(
+            screen.getByRole("button", { name: "Next field" })
+          ).toHaveFocus();
+        },
+      },
+      {
+        path: "a press elsewhere with the list closed",
+        leave: async user => {
+          await user.click(harness.input);
+          await user.keyboard("[Escape]");
+          expect(harness.list).toBeNull();
+          await user.click(document.body);
+          expect(harness.input).not.toHaveFocus();
+        },
+      },
+    ];
+
+    describe.each(selections)("keeps $name", ({ selection }) => {
+      it.each(blurPaths)(
+        "when focus leaves via $path without an edit",
+        async ({ leave }) => {
+          const onChange = jest.fn();
+          const user = userEvent.setup();
+          render(
+            <Controlled
+              options={[padded, b, c, comma, firstSame, secondSame, locked]}
+              initialValue={selection}
+              onChange={onChange}
+            />
+          );
+          const displayText = selection.map(o => o.label).join(", ");
+          expect(harness.input.value).toBe(displayText);
+
+          await leave(user);
+
+          expect(onChange).not.toHaveBeenCalled();
+          expect(harness.input.value).toBe(displayText);
+        }
+      );
+    });
+
+    it("restores the display text without the trailing separator when tabbing out after a pick", async () => {
+      const onChange = jest.fn();
+      const onInputChange = jest.fn();
+      const user = userEvent.setup();
+      render(
+        <Controlled
+          options={[padded, b, c]}
+          initialValue={[padded]}
+          onChange={onChange}
+          onInputChange={onInputChange}
+        />
+      );
+
+      await user.click(harness.input);
+      await user.click(screen.getByRole("option", { name: "B" }));
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenLastCalledWith([padded, b]);
+      expect(harness.input.value).toBe(" Some Product, B, ");
+      expect(harness.list).not.toBeNull();
+
+      await user.tab();
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(harness.input.value).toBe(" Some Product, B");
+      // The stable field keeps its released Tab-out reason.
+      expect(onInputChange).toHaveBeenLastCalledWith(
+        " Some Product, B",
+        "valueChange"
+      );
+      expect(onInputChange).not.toHaveBeenCalledWith(
+        " Some Product, B",
+        "inputRestore"
+      );
+    });
+
+    it("keeps a comma-containing selection while a search term is typed after it", async () => {
+      const onChange = jest.fn();
+      const user = userEvent.setup();
+      render(
+        <Controlled
+          options={[comma, banana]}
+          initialValue={[comma]}
+          onChange={onChange}
+        />
+      );
+
+      await user.click(harness.input);
+      await user.type(harness.input, ", Ban");
+      expect(harness.input.value).toBe("Warhammer 40,000, Ban");
+      expect(onChange).not.toHaveBeenCalled();
+
+      await user.type(harness.input, "ana");
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenLastCalledWith([comma, banana]);
+    });
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -1219,7 +1425,11 @@ describe("printErrors additional branches", () => {
     );
     expect(warnSpy).toHaveBeenCalledWith(
       "BaseComboBox:",
-      expect.arrayContaining([expect.stringContaining("commas")])
+      expect.arrayContaining([
+        expect.stringContaining(
+          "typed or pasted text is split on every comma, so typing or pasting such a label cannot select it"
+        ),
+      ])
     );
     warnSpy.mockRestore();
   });
@@ -1417,7 +1627,7 @@ describe("singleLine multi-select Backspace", () => {
     // In singleLine mode, the input shows comma-separated text "Alpha, Beta"
     expect(harness.input.value).toBe("Alpha, Beta");
 
-    // Focus the input and press Backspace — edits text, not chip removal
+    // Focus the input and press Backspace, edits text, not chip removal
     harness.input.focus();
     await userEvent.keyboard("[Backspace]");
 
@@ -1434,7 +1644,7 @@ describe("singleLine multi-select Backspace", () => {
 
 describe("pointer open target", () => {
   // These tests are about which DOM node receives the press, so they have to
-  // walk to specific nodes rather than query by role — hence the targeted
+  // walk to specific nodes rather than query by role, hence the targeted
   // `no-node-access` exemptions on the helpers below.
   const pointerOptions = [
     { value: 0, label: "Cosmos" },
@@ -1470,7 +1680,7 @@ describe("pointer open target", () => {
   const chipGroup = (label: string) =>
     // eslint-disable-next-line testing-library/no-node-access
     chipBody(label).parentElement!;
-  /** The field wrapper around the selection region — the field's own padding. */
+  /** The field wrapper around the selection region, the field's own padding. */
   const fieldPadding = () =>
     // eslint-disable-next-line testing-library/no-node-access
     screen.getByRole("combobox").parentElement!;
@@ -1990,12 +2200,178 @@ describe("focus after a removal empties the selection", () => {
 
     await userEvent.click(chipRemoveControl(cosmos.label));
 
-    // One fewer tabbable button — the removed chip's — and no replacement.
+    // One fewer tabbable button, the removed chip's, and no replacement.
     expect(field()).toHaveAttribute("tabindex", "0");
     expect(
       screen
         .queryAllByRole("button", { hidden: true })
         .filter(el => el.tabIndex >= 0)
     ).toHaveLength(tabbableBefore - 1);
+  });
+});
+
+// Spec: adornment-icon-sizing, "Stable ComboBox start adornment sizing
+// reaches EDS icons only".
+describe("start adornment sizing", () => {
+  let errorSpy: jest.SpyInstance;
+  beforeEach(() => {
+    errorSpy = jest.spyOn(console, "error").mockImplementation();
+  });
+  afterEach(() => {
+    errorSpy.mockRestore();
+  });
+
+  const sizeVarWarnings = () =>
+    (errorSpy.mock.calls as unknown[][])
+      .map(args => args.map(String).join(" "))
+      .filter(msg => msg.includes("_sizeVar"));
+
+  // Forwards every prop to the DOM, like a consumer layout component.
+  const Forwarding = React.forwardRef<
+    HTMLDivElement,
+    React.ComponentProps<"div">
+  >((props, ref) => <div ref={ref} data-testid="adornment" {...props} />);
+  Forwarding.displayName = "Forwarding";
+
+  const received: Record<string, unknown>[] = [];
+  const SpyIcon = React.forwardRef<SVGSVGElement, Record<string, unknown>>(
+    (props, ref) => {
+      received.push(props);
+      return <svg ref={ref} data-testid="spy-icon" />;
+    }
+  );
+  SpyIcon.displayName = "SpyIcon";
+
+  it("does not pass _sizeVar to a non-icon element", () => {
+    render(
+      <ComboBox
+        label="Product"
+        placeholder="Pick one"
+        options={[]}
+        startAdornment={<Forwarding>All</Forwarding>}
+      />
+    );
+    const adornment = screen.getByTestId("adornment");
+    expect(adornment).not.toHaveAttribute("_sizeVar");
+    expect(adornment).toHaveClass(styles.startAdornment({ size: "md" }));
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it("passes no _sizeVar to a Fragment start adornment", () => {
+    render(
+      <ComboBox
+        label="Product"
+        placeholder="Pick one"
+        options={[]}
+        startAdornment={
+          <>
+            <span data-testid="fragment-child">{"<"}</span>
+          </>
+        }
+      />
+    );
+    expect(screen.getByTestId("fragment-child")).toBeInTheDocument();
+    expect(sizeVarWarnings()).toEqual([]);
+  });
+
+  it("still passes _sizeVar to an EDS icon", () => {
+    received.length = 0;
+    render(
+      <ComboBox
+        label="Product"
+        placeholder="Pick one"
+        options={[]}
+        startAdornment={<SpyIcon />}
+      />
+    );
+    expect(screen.getByTestId("spy-icon")).toBeInTheDocument();
+    expect(received.at(-1)?._sizeVar).toEqual(themeVars.input.icon.md);
+  });
+});
+
+describe("option list", () => {
+  it("applies menuProps to the listbox", async () => {
+    const menuRef = React.createRef<HTMLDivElement>();
+    const menuProps = {
+      className: "consumer-list",
+      "data-consumer": "list",
+      style: { fontSize: "24px", padding: "4px" },
+      ref: menuRef,
+    } as React.ComponentPropsWithRef<"div">;
+    render(
+      <ComboBox
+        label="Label"
+        options={props.options}
+        value={null}
+        noOptionsLabel="No results"
+        menuProps={menuProps}
+      />
+    );
+    await userEvent.click(harness.dropdownButton);
+
+    const listbox = harness.list!;
+    expect(listbox).toHaveClass("consumer-list");
+    expect(listbox).toHaveAttribute("data-consumer", "list");
+    expect(listbox).toHaveStyle({ fontSize: "24px", padding: "4px" });
+    expect(menuRef.current).toBe(listbox);
+  });
+
+  it("points the field's aria-controls at the listbox", async () => {
+    render(template());
+    await userEvent.click(harness.dropdownButton);
+
+    const listbox = harness.list!;
+    expect(listbox.id).not.toBe("");
+    expect(harness.input).toHaveAttribute("aria-controls", listbox.id);
+  });
+
+  it("shows no list when there is nothing to show", async () => {
+    render(<ComboBox label="Label" options={[]} value={null} />);
+    await userEvent.click(harness.dropdownButton);
+
+    expect(screen.getByRole("listbox", { hidden: true })).not.toBeVisible();
+  });
+
+  it("scrolls only the listbox when ArrowUp wraps a virtualized list to its end", async () => {
+    // jsdom has no scrolling, so stand in for the browser's scrollTo and record
+    // which elements were asked to scroll.
+    const scrolled = new Set<Element>();
+    const original = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "scrollTo"
+    );
+    Object.defineProperty(HTMLElement.prototype, "scrollTo", {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement) {
+        scrolled.add(this);
+      },
+    });
+    try {
+      const manyOptions = Array.from({ length: 50 }, (_, i) => ({
+        label: `Option ${i}`,
+        value: i,
+      }));
+      render(
+        <ComboBox
+          label="Label"
+          options={manyOptions}
+          value={null}
+          virtualized
+          noOptionsLabel="No results"
+        />
+      );
+      await userEvent.click(harness.input);
+      await userEvent.keyboard("{ArrowDown}");
+      await userEvent.keyboard("{ArrowUp}");
+
+      await waitFor(() => expect([...scrolled]).toEqual([harness.list]));
+    } finally {
+      if (original) {
+        Object.defineProperty(HTMLElement.prototype, "scrollTo", original);
+      } else {
+        delete (HTMLElement.prototype as { scrollTo?: unknown }).scrollTo;
+      }
+    }
   });
 });

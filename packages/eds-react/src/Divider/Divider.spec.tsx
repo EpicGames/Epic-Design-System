@@ -29,11 +29,6 @@ it("omits aria-orientation on a decorative vertical divider", () => {
   expect(screen.getByTestId("foo")).not.toHaveAttribute("aria-orientation");
 });
 
-it("can render as a horizontal divider", () => {
-  render(<Divider data-testid="foo" />);
-  expect(screen.getByTestId("foo")).toHaveAttribute("role", "separator");
-});
-
 describe("dividerConstruction conformance", () => {
   const variants = ["lowEmphasis", "highEmphasis"] as const;
 

@@ -5,10 +5,7 @@ import { cx } from "classix";
 import ChevronLeftIcon from "@epicgames/eds-react/icons/ChevronLeftIcon";
 import ChevronRightIcon from "@epicgames/eds-react/icons/ChevronRightIcon";
 import { type PolymorphicProps } from "../internal/htmlProps";
-import {
-  noInlineLink,
-  paginationItemForIconAlignment,
-} from "../internal/specialCases.css";
+import { noInlineLink } from "../internal/specialCases.css";
 import { Text } from "../Text";
 import { Button, type ButtonProps } from "../Button";
 import { themeVars } from "../theme/themeVars.css";
@@ -81,7 +78,6 @@ export const PaginationItem: <C extends React.ElementType = DefaultElement>(
               disabled: !!disabled,
             }),
             noInlineLink,
-            paginationItemForIconAlignment,
             className
           )}
           {...rootProps}
@@ -104,7 +100,6 @@ export const PaginationItem: <C extends React.ElementType = DefaultElement>(
               type,
             }),
             noInlineLink,
-            paginationItemForIconAlignment,
             className
           )}
           disabled={disabled}
@@ -125,7 +120,6 @@ export const PaginationItem: <C extends React.ElementType = DefaultElement>(
           className={cx(
             styles.root({ selected: !!selected, size, type }),
             noInlineLink,
-            paginationItemForIconAlignment,
             className
           )}
           disabled={disabled}
@@ -153,7 +147,6 @@ export const PaginationItem: <C extends React.ElementType = DefaultElement>(
           className={cx(
             styles.root({ selected: !!selected, size, type }),
             noInlineLink,
-            paginationItemForIconAlignment,
             className
           )}
           disabled={disabled}

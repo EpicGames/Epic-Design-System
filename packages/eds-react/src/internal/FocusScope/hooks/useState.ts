@@ -25,8 +25,7 @@ export type UseStateOptionsCallbackArg<T extends BaseNode = BaseNode> = (
   node: T
 ) => Options;
 export type UseStateOptionsArg<T extends BaseNode = BaseNode> =
-  | Options
-  | UseStateOptionsCallbackArg<T>;
+  Options | UseStateOptionsCallbackArg<T>;
 
 export type State = Skip &
   Active &

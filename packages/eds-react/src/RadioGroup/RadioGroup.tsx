@@ -14,28 +14,10 @@ import type { Props } from "../internal/htmlProps";
 import { isRadio } from "../internal/isRadio";
 import { type RestrictedChildren } from "../internal/restrictedChildren";
 import { Text } from "../Text";
-import {
-  radioGroupOwnClasses,
-  type SizeVariant,
-  type RadioGroupLabelVariant,
-} from "./radioGroupConstruction";
+import type { RadioGroupOwnProps } from "./RadioGroupOwnProps";
+import { radioGroupOwnClasses } from "./radioGroupConstruction";
 
-type RadioGroupOwnProps = {
-  /** Label for the radio group. Optionally, you can pass your own label element via `aria-labelledby`, or `aria-label` if no visible label is needed. */
-  label?: React.ReactNode;
-  /**
-   * `Text` variant used for the label.
-   * @default "headingMD"
-   */
-  labelVariant?: RadioGroupLabelVariant;
-  /** The value of the currently selected radio button in controlled mode, or `null` when no radio button has been selected yet. */
-  value?: string;
-  /** Initially selected value in uncontrolled mode. */
-  defaultValue?: string;
-  /** Event handler called when the value changes. */
-  onChange?: (value: string) => void;
-  /** When `true`, prevents the user from interacting with the radio items. */
-  disabled?: boolean;
+type LocalRadioGroupOwnProps = RadioGroupOwnProps<React.ReactNode> & {
   /**
    * Radio button components.
    *
@@ -51,19 +33,12 @@ type RadioGroupOwnProps = {
    * ```
    */
   children?: RestrictedChildren<RadioProps>;
-  /** The name of the group. Required for `FormData`. */
-  name?: string;
-  /**
-   * Size.
-   * @default "md"
-   */
-  size?: SizeVariant;
 };
 
 export type RadioGroupProps = Props<
   "div",
-  RadioGroupOwnProps &
-    Omit<StackProps, keyof RadioGroupOwnProps | "defaultChecked">
+  LocalRadioGroupOwnProps &
+    Omit<StackProps, keyof LocalRadioGroupOwnProps | "defaultChecked">
 >;
 
 export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
@@ -93,8 +68,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       React.Children.forEach(children, child => {
         if (React.isValidElement(child) && !isRadio(child)) {
           const childType = child.type as
-            | string
-            | (React.ComponentType & { displayName?: string });
+            string | (React.ComponentType & { displayName?: string });
           const displayName =
             typeof childType === "string"
               ? childType

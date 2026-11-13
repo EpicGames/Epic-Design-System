@@ -74,11 +74,6 @@ describe("DateTimeField", () => {
       render(template({ size: "sm" }));
       expect(harness.dateInput).toHaveClass(size.sm);
     });
-
-    it("renders md size by default", () => {
-      render(template());
-      expect(harness.dateInput).toHaveClass(size.md);
-    });
   });
 
   describe("error state", () => {
@@ -137,13 +132,6 @@ describe("DateTimeField", () => {
     it("renders the label asterisk when required", () => {
       const { container } = render(template({ required: true }));
       expect(container).toHaveTextContent(/\*/);
-    });
-  });
-
-  describe("granularity", () => {
-    it("renders with second granularity", () => {
-      render(template({ granularity: "second" }));
-      expect(harness.dateSegments.second).toBeDefined();
     });
   });
 

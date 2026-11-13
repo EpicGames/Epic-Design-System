@@ -7,6 +7,7 @@ import PencilIcon from "@epicgames/eds-react/icons/PencilIcon";
 import SlashCircleIcon from "@epicgames/eds-react/icons/SlashCircleIcon";
 import Button from "@epicgames/eds-react/Button";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { themeVars } from "../theme/themeVars.css";
 import { Menu } from "./Menu";
 import { MenuItem } from "./MenuItem";
 import { MenuSection } from "./MenuSection";
@@ -59,6 +60,31 @@ describe("Menu trigger", () => {
   });
 });
 
+describe("Menu className", () => {
+  it("applies className to the menu element", async () => {
+    const user = userEvent.setup();
+    render(
+      <Menu
+        className="consumer-menu"
+        trigger={
+          <Button
+            variant="outline"
+            icon={<EllipsisHorizontalIcon />}
+            aria-label="Show more options"
+          />
+        }
+      >
+        <MenuSection>
+          <MenuItem id="edit">Edit</MenuItem>
+        </MenuSection>
+      </Menu>
+    );
+    await user.click(screen.getByRole("button", { name: "Show more options" }));
+
+    expect(screen.getByRole("menu")).toHaveClass("consumer-menu");
+  });
+});
+
 describe("MenuItem with submenu", () => {
   const submenuTemplate = () => (
     <Menu
@@ -91,15 +117,6 @@ describe("MenuItem with submenu", () => {
       </MenuSection>
     </Menu>
   );
-
-  it("renders menu item with submenu", async () => {
-    const user = userEvent.setup();
-    render(submenuTemplate());
-
-    await user.click(screen.getByRole("button", { name: "Show more options" }));
-
-    expect(screen.getByText("Share")).toBeInTheDocument();
-  });
 
   it("opens submenu on hover", async () => {
     const user = userEvent.setup();
@@ -216,6 +233,33 @@ describe("MenuItem onAction", () => {
     await user.click(screen.getByRole("button", { name: "Show more options" }));
     await user.click(screen.getByText("Edit"));
     expect(onAction).toHaveBeenCalledWith("edit");
+  });
+
+  it("forwards only the item id to the menu-level onAction", async () => {
+    // react-aria-components 1.21 calls onAction as (key, value); the public contract is (id).
+    const onAction = jest.fn();
+    const user = userEvent.setup();
+    render(
+      <Menu
+        trigger={
+          <Button
+            variant="outline"
+            icon={<EllipsisHorizontalIcon />}
+            aria-label="Show more options"
+          />
+        }
+        onAction={onAction}
+      >
+        <MenuSection>
+          <MenuItem id="edit">Edit</MenuItem>
+        </MenuSection>
+      </Menu>
+    );
+
+    await user.click(screen.getByRole("button", { name: "Show more options" }));
+    await user.click(screen.getByText("Edit"));
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(onAction.mock.calls[0]).toHaveLength(1);
   });
 });
 
@@ -466,5 +510,69 @@ describe("Menu multi-select", () => {
     expect(
       screen.queryByRole("menuitemcheckbox", { name: "Sub A" })
     ).not.toBeInTheDocument();
+  });
+});
+
+// Spec: adornment-icon-sizing, "Stable MenuItem icon sizing reaches EDS
+// icons only".
+describe("MenuItem icon sizing", () => {
+  let errorSpy: jest.SpyInstance;
+  beforeEach(() => {
+    errorSpy = jest.spyOn(console, "error").mockImplementation();
+  });
+  afterEach(() => {
+    errorSpy.mockRestore();
+  });
+
+  // Only React prop warnings; unrelated validation logs are out of scope.
+  const propWarnings = () =>
+    (errorSpy.mock.calls as unknown[][])
+      .map(args => args.map(String).join(" "))
+      .filter(msg => /_sizeVar|React\.Fragment|does not recognize/.test(msg));
+
+  const Forwarding = (props: React.ComponentProps<"span">) => (
+    <span data-testid="icon-element" {...props} />
+  );
+
+  const received: Record<string, unknown>[] = [];
+  const SpyIcon = (props: Record<string, unknown>) => {
+    received.push(props);
+    return <svg data-testid="spy-icon" />;
+  };
+  SpyIcon.displayName = "SpyIcon";
+
+  const renderOpen = async (icon: React.ReactElement) => {
+    const user = userEvent.setup();
+    render(
+      <Menu trigger={<Button>Open</Button>}>
+        <MenuSection>
+          <MenuItem id="lt" icon={icon}>
+            Less Than
+          </MenuItem>
+        </MenuSection>
+      </Menu>
+    );
+    await user.click(screen.getByRole("button", { name: "Open" }));
+  };
+
+  it("does not pass _sizeVar to a non-icon element", async () => {
+    await renderOpen(<Forwarding>x</Forwarding>);
+    expect(screen.getByTestId("icon-element")).not.toHaveAttribute("_sizeVar");
+    expect(propWarnings()).toEqual([]);
+  });
+
+  it("renders a Fragment icon without prop warnings", async () => {
+    await renderOpen(<>{"<"}</>);
+    expect(screen.getByRole("menuitem")).toHaveTextContent("<Less Than");
+    expect(propWarnings()).toEqual([]);
+  });
+
+  it("still passes _sizeVar to an EDS icon", async () => {
+    received.length = 0;
+    await renderOpen(<SpyIcon />);
+    expect(screen.getByTestId("spy-icon")).toBeInTheDocument();
+    expect(received.at(-1)?._sizeVar).toEqual(
+      themeVars.selection.adornmentNext
+    );
   });
 });

@@ -21,6 +21,9 @@ export const link = recipe({
     verticalAlign: iconAlignVar,
     textDecoration: "none",
     cursor: "pointer",
+    transitionProperty: "color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&:focus-visible": {
         // Compensate outline offset

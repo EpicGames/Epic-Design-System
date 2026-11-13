@@ -8,7 +8,7 @@ commonTests(<NumberStepperInput inputProps={{ "aria-label": "number" }} />);
 
 describe("NumberStepperInput", () => {
   it("renders with error state and shows error icon", () => {
-    // Compare SVG counts between error (aria-invalid=true) and baseline —
+    // Compare SVG counts between error (aria-invalid=true) and baseline,
     // the delta is the exclamation icon rendered by the hasError branch.
     const { container: noError, unmount } = render(
       <NumberStepperInput inputProps={{ "aria-label": "number" }} />
@@ -83,22 +83,6 @@ describe("NumberStepperInput", () => {
     expect(zeroGapStyle).not.toBe(normalGapStyle);
   });
 
-  it("renders with error state, readOnly, and has a value (normal gap)", () => {
-    render(
-      <NumberStepperInput
-        inputProps={{
-          "aria-label": "number",
-          "aria-invalid": true,
-          readOnly: true,
-          value: "42",
-        }}
-        size="md"
-      />
-    );
-    const input = screen.getByLabelText("number");
-    expect(input).toHaveValue(42);
-  });
-
   it("forwards onClick and focuses input", async () => {
     const onClick = jest.fn();
     render(
@@ -170,7 +154,7 @@ describe("NumberStepperInput", () => {
       } else {
         // jsdom defines offsetWidth on Element.prototype, not
         // HTMLElement.prototype, so the original own-descriptor is
-        // undefined — delete the shadowing property to expose the
+        // undefined, delete the shadowing property to expose the
         // inherited getter again.
         delete (HTMLElement.prototype as { offsetWidth?: number }).offsetWidth;
       }
@@ -217,7 +201,7 @@ describe("NumberStepperInput", () => {
       } else {
         // jsdom defines offsetWidth on Element.prototype, not
         // HTMLElement.prototype, so the original own-descriptor is
-        // undefined — delete the shadowing property to expose the
+        // undefined, delete the shadowing property to expose the
         // inherited getter again.
         delete (HTMLElement.prototype as { offsetWidth?: number }).offsetWidth;
       }
@@ -231,10 +215,5 @@ describe("NumberStepperInput", () => {
       </NumberStepperInput>
     );
     expect(screen.getByTestId("child")).toBeInTheDocument();
-  });
-
-  it("renders with no size (undefined gapVar)", () => {
-    render(<NumberStepperInput inputProps={{ "aria-label": "number" }} />);
-    expect(screen.getByLabelText("number")).toBeInTheDocument();
   });
 });

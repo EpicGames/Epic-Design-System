@@ -14,46 +14,14 @@ import { useLocalization } from "../internal/useLocalization";
 import { overrideProps } from "../internal/overrideProps";
 import { type IconProps } from "../Icon";
 import { themeVars } from "../theme/themeVars.css";
-import { linkOwnClasses, type Variants } from "./linkConstruction";
+import { linkOwnClasses } from "./linkConstruction";
+import type { LinkOwnProps } from "./LinkOwnProps";
 
 const _defaultElement = "a";
 type DefaultElement = typeof _defaultElement;
 
-type LinkOwnProps = {
-  /** Icon. */
-  icon?: React.ReactNode;
-  /**
-   * Open the link in a new tab. Use when linking to a different website, a document, etc.
-   * External links should also specify `externalLabel` to indicate to the user that they open in a new tab.
-   */
-  external?: boolean;
-  /**
-   * Accessibility label for external links. Should be something like "opens in a new tab".
-   * Will also be visually shown after the label text if the link doesn't have an icon (to indicate that it opens in a new tab).
-   */
-  externalLabel?: string;
-  /**
-   * Size.
-   * @default "md"
-   */
-  size?: Variants["size"];
-  /**
-   * Control visited link color styling.
-   * - `true`: Force show visited state (purple color)
-   * - `false`: Force hide visited state
-   * - `undefined`: Use default behavior (show for inline links, hide for standalone)
-   * @default undefined
-   */
-  visitedLinkColor?: boolean;
-  /**
-   * Variant.
-   * @default "primary"
-   */
-  variant?: Variants["variant"];
-};
-
 export type LinkProps<C extends React.ElementType = DefaultElement> =
-  BaseLinkProps<C> & LinkOwnProps;
+  BaseLinkProps<C> & LinkOwnProps<React.ReactNode>;
 
 // @ts-ignore Type annotation needed for polymorphic props but incompatible with forwardRef return type
 export const Link: <C extends React.ElementType = DefaultElement>(
@@ -109,6 +77,11 @@ export const Link: <C extends React.ElementType = DefaultElement>(
       {icon &&
         overrideProps<IconProps>(icon, {
           _sizeVar: themeVars.navigation.icon.md,
+          className: cx(
+            React.isValidElement<{ className?: string }>(icon) &&
+              icon.props.className,
+            linkOwnClasses.icon
+          ),
         })}
       {external && !icon && icon !== null && <span aria-hidden="true">↗</span>}
       {external &&

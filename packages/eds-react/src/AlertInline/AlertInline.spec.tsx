@@ -127,10 +127,10 @@ describe("AlertInline theme-token regression", () => {
   // `@supports` rule contents reliably, so we assert against the source.
   //
   // Both halves of the fix must remain present:
-  //   1. A base `rgba(...)` declaration — required so the Launcher CEF
+  //   1. A base `rgba(...)` declaration, required so the Launcher CEF
   //      runtime (no `color-mix()` parser) keeps rendering today's look.
   //   2. A `@supports (color: color-mix(...))` override with
-  //      `themeVars.color.foreground.<status>` — required so browsers
+  //      `themeVars.color.foreground.<status>`: required so browsers
   //      that flip `lightModeClass` get theme-aware colors and pass
   //      WCAG 1.4.11.
   // Reintroducing one-sided rgba (no override) would silently break light
@@ -159,7 +159,7 @@ describe("AlertInline theme-token regression", () => {
   );
 
   it("each low-emphasis compound variant keeps a base palette-alpha fallback for non-color-mix runtimes (Launcher)", () => {
-    // Count the base (outside-@supports) borderColor declarations — one per
+    // Count the base (outside-@supports) borderColor declarations, one per
     // status (4 total). The fallback uses `themeVars.color.transparent
     // .paletteAlpha.<color>["040"]` so the Launcher CEF runtime (no
     // `color-mix()` parser) still renders the dark-mode-tuned border.
@@ -183,16 +183,6 @@ describe("AlertInline content", () => {
     expect(screen.getByText("Alert message")).toBeInTheDocument();
   });
 
-  it("renders a single link", () => {
-    render(
-      <AlertInline
-        message="Alert message"
-        links={<a href="https://example.com">Learn more</a>}
-      />
-    );
-    expect(screen.getByText("Learn more")).toBeInTheDocument();
-  });
-
   it("renders multiple links as array", () => {
     render(
       <AlertInline
@@ -214,7 +204,7 @@ describe("AlertInline content", () => {
   it("renders without any <a> when no links are passed", () => {
     render(<AlertInline message="Alert message" />);
     // Absence of anchor elements is the observable signal that no links
-    // were rendered — `container.firstChild` is trivially present.
+    // were rendered, `container.firstChild` is trivially present.
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });
@@ -229,7 +219,7 @@ describe("AlertInline message line-length cap", () => {
   );
 
   it("caps the reading column (contentContainer) at max-width 90ch", () => {
-    // The contentContainer holds the title, message, and links — capping it
+    // The contentContainer holds the title, message, and links, capping it
     // (not the root box) keeps the alert full-width while limiting line length.
     const block = cssSource.match(
       /export const contentContainer = style\(\{[\s\S]*?\}\);/
@@ -260,7 +250,7 @@ describe("alertInlineConstruction conformance", () => {
   );
 
   it.each(combos)(
-    // Every combination below hits a compound-variant entry — `status` ×
+    // Every combination below hits a compound-variant entry, `status` ×
     // `emphasis` has no combination that isn't one.
     "matches the rendered root for status=$status emphasis=$emphasis",
     ({ status, emphasis }) => {
@@ -364,7 +354,7 @@ describe("alertInlineConstruction conformance", () => {
     );
     const linkEl = screen.getByText("Learn more");
     // With no consumer className, AlertInline's own contribution is the
-    // complete value — see the `links` bullet in alertInlineConstruction's
+    // complete value, see the `links` bullet in alertInlineConstruction's
     // "DOM requirements" for composing with a real `Link` element.
     expect(linkEl).toHaveAttribute("class", alertInlineConstruction.link);
     // eslint-disable-next-line testing-library/no-node-access

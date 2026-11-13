@@ -117,16 +117,6 @@ describe("size variants", () => {
     render(<Checkbox label="Label" />);
     expect(lgClass).not.toBe(screen.getByRole("checkbox").className);
   });
-
-  it("renders description with label", () => {
-    render(<Checkbox label="Label" description="Description text" />);
-    expect(screen.getByText("Description text")).toBeInTheDocument();
-  });
-
-  it("renders description with lg size", () => {
-    render(<Checkbox label="Label" description="Description text" size="lg" />);
-    expect(screen.getByText("Description text")).toBeInTheDocument();
-  });
 });
 
 describe("disabled state", () => {

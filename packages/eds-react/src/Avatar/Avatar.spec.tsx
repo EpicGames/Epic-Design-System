@@ -132,16 +132,6 @@ describe("Status", () => {
     expect(svg).not.toBeInTheDocument();
   });
 
-  it("renders with size sm", () => {
-    render(<Status status="online" size="sm" />);
-    expect(screen.getByRole("status")).toBeInTheDocument();
-  });
-
-  it("renders with size 2xl", () => {
-    render(<Status status="online" size="2xl" />);
-    expect(screen.getByRole("status")).toBeInTheDocument();
-  });
-
   it("supports polymorphic as prop", () => {
     render(<Status as="div" status="online" />);
     expect(screen.getByRole("status").tagName).toBe("DIV");

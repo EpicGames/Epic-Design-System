@@ -3,6 +3,7 @@
 import React, { lazy, type ComponentType } from "react";
 import { cx } from "classix";
 import { type PolymorphicProps } from "../internal/htmlProps";
+import { getDisabledClickHandlers } from "../internal/disabledClickHandlers";
 import { overrideProps } from "../internal/overrideProps";
 import { type TooltipProps } from "../Tooltip";
 /* eslint-disable @typescript-eslint/no-explicit-any -- Type assertion needed for React 18 compatibility - lazy() has stricter types in React 18 */
@@ -70,6 +71,7 @@ export const Tab: <C extends React.ElementType = DefaultElement>(
       className={cx(className, tabOwnClasses.root({ size, selected }))}
       ref={ref}
       role={rootProps.content ? undefined : "tab"}
+      {...getDisabledClickHandlers(rootProps.disabled)}
       aria-disabled={rootProps.disabled}
       tabIndex={rootProps.disabled ? -1 : rootProps.tabIndex}
     >

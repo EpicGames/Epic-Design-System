@@ -34,10 +34,10 @@ import { useModalPortalContainer } from "../../internal/ModalPortalContext";
 import * as styles from "./1-ComboBox.css";
 import {
   analyzeProps,
-  findMatchingOptions,
   formatDisplayText,
   isFreeSoloDuplicate,
   printErrors,
+  resolveSingleLineSelection,
   isSelected,
   estimateListItemHeight,
 } from "./utils";
@@ -55,10 +55,11 @@ import {
   ComboBoxListItemContainer,
 } from "./components";
 import { useFloatingList } from "./hooks";
+import { listboxStyle } from "./hooks/popupSizing";
 
 // @ts-ignore - forwardRef returns non-generic type
 export const ComboBox: <
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsSearchable extends boolean = true,
   IsClearable extends boolean = false,
@@ -76,7 +77,7 @@ export const ComboBox: <
     IsFreeSolo
   >
 ) => React.ReactElement | null = React.forwardRef(function ComboBox<
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsSearchable extends boolean = true,
   IsClearable extends boolean = false,
@@ -523,6 +524,9 @@ export const ComboBox: <
       const newDisplay = getMultiSingleLineDisplay(value);
       if (inputValue !== newDisplay) {
         setInputValue(newDisplay);
+        // A Tab keydown closes the list before focus moves, so this effect,
+        // not the blur handler, restores the text when tabbing out. It reports
+        // "valueChange" there too: released behavior consumers may rely on.
         onInputChangeProp?.(newDisplay, "valueChange");
       }
     }
@@ -573,7 +577,7 @@ export const ComboBox: <
           : "freeSoloAdd" in filteredOptions[index]
             ? `freeSoloAdd-${index}`
             : filteredOptions[index].value,
-    getScrollElement: () => floatingRefs.floating.current,
+    getScrollElement: (): HTMLElement | null => listContainerRef.current,
     estimateSize: () => virtualizationConfig.estimatedHeight!,
     enabled: virtualized,
     overscan: virtualizationConfig.overscan,
@@ -656,11 +660,11 @@ export const ComboBox: <
           setActiveIndex(count - 1);
 
           // Virtualizer doesn't scroll exactly to the bottom, it scrolls to the item, but it has padding below it, so we need this fix:
-          if (!floatingRefs?.floating?.current) break;
+          if (!listContainerRef.current) break;
           setTimeout(() => {
-            floatingRefs.floating.current?.scrollTo(
+            listContainerRef.current?.scrollTo(
               0,
-              floatingRefs.floating.current?.scrollHeight
+              listContainerRef.current?.scrollHeight
             );
           }, 0);
         }
@@ -673,29 +677,13 @@ export const ComboBox: <
       const rawOptions = (options as Option<Value>[]).filter(
         (o): o is Option<Value> => "value" in o && !("divider" in o)
       );
-      const matched = findMatchingOptions(text, rawOptions);
-      const currentValues = typeCast.multiValue(value);
-      const currentKeys = new Set(currentValues.map(o => o.value));
-      // Don't allow selecting disabled options by typing their label —
-      // only keep disabled matches that were already selected.
-      const filtered = matched.filter(
-        o => !o.disabled || currentKeys.has(o.value)
+      const next = resolveSingleLineSelection(
+        text,
+        rawOptions,
+        typeCast.multiValue(value)
       );
-      const disabledSelections = currentValues.filter(o => o.disabled);
-      const filteredKeys = new Set(filtered.map(o => o.value));
-      const combined = [
-        ...disabledSelections.filter(o => !filteredKeys.has(o.value)),
-        ...filtered,
-      ];
-      const combinedKeys = new Set(combined.map(o => o.value));
-      if (
-        combinedKeys.size !== currentKeys.size ||
-        [...combinedKeys].some(k => !currentKeys.has(k))
-      ) {
-        onChange(typeCast.onChangeValue(combined));
-        return combined;
-      }
-      return null;
+      if (next) onChange(typeCast.onChangeValue(next));
+      return next;
     },
     [onChange, options, typeCast, value]
   );
@@ -963,9 +951,8 @@ export const ComboBox: <
     floatingRefs.setReference,
   ]);
 
-  const mergedListContainerFloatingRef = useMergeRefs([
+  const mergedListContainerRef = useMergeRefs([
     listContainerRef,
-    floatingRefs.setFloating,
     menuProps?.ref,
   ]);
 
@@ -1034,7 +1021,7 @@ export const ComboBox: <
           // Can be an SVGElement or a nested <path>, so narrow before .closest.
           const target = e.target instanceof Element ? e.target : null;
           // A nested control owns its own press. The searchable field's <input>
-          // is deliberately excluded — pressing it must still open the menu.
+          // is deliberately excluded, pressing it must still open the menu.
           const isNestedControl = Boolean(
             target?.closest('button, [role="button"], a[href]')
           );
@@ -1073,14 +1060,20 @@ export const ComboBox: <
         <>
           {startAdornment &&
             overrideProps(startAdornment, {
-              ...adornmentProps(startAdornment, undefined, undefined, disabled),
+              ...adornmentProps(
+                startAdornment,
+                {
+                  _sizeVar: {
+                    lg: themeVars.input.icon.lg,
+                    md: themeVars.input.icon.md,
+                    sm: themeVars.input.icon.sm,
+                  }[size],
+                },
+                undefined,
+                disabled
+              ),
               className: styles.startAdornment({ size }),
               ref: startAdornmentRef,
-              _sizeVar: {
-                lg: themeVars.input.icon.lg,
-                md: themeVars.input.icon.md,
-                sm: themeVars.input.icon.sm,
-              }[size],
             })}
           <div
             {...(searchable
@@ -1243,18 +1236,14 @@ export const ComboBox: <
             <div
               aria-hidden={true}
               data-prevent-modal-close={true}
-              ref={mergedListContainerFloatingRef}
+              ref={floatingRefs.setFloating}
               className={cx(
                 themeClass,
-                menuStyles.menu({
+                menuStyles.menuClip({
                   size: inline ? "md" : size,
                   fieldBased: true,
                 }),
-                menuStyles.menuSection({
-                  size: inline ? "md" : size,
-                  fieldBased: true,
-                }),
-                menuProps?.className
+                styles.popup
               )}
               style={{
                 opacity: 0,
@@ -1262,47 +1251,63 @@ export const ComboBox: <
                 zIndex: -1,
               }}
             >
-              {clearable && (
-                <XButton
-                  aria-hidden={true}
-                  aria-label={clearLabel}
-                  variant="solid"
-                  size={size === "sm" ? "xs" : "sm"}
-                  ref={clearButtonRef}
-                  style={{
-                    position: "absolute",
-                    visibility: "hidden",
-                    pointerEvents: "none",
-                  }}
-                />
-              )}
-              <ComboBoxListItemContainer
-                {...{
-                  activeIndex,
-                  hasSelection: true,
-                  renderListItem,
-                  multiple,
-                  searchHighlight:
-                    searchHighlight &&
-                    !(
-                      !multiple &&
-                      value &&
-                      typeCast.singleValue(value).label === displayValue
-                    ),
-                  inputValue: highlightInputValue,
-                  virtualizer: false,
-                }}
+              <div
+                ref={mergedListContainerRef}
+                style={listboxStyle(menuProps?.style)}
+                className={cx(
+                  menuStyles.menu({
+                    size: inline ? "md" : size,
+                    fieldBased: true,
+                  }),
+                  menuStyles.menuSection({
+                    size: inline ? "md" : size,
+                    fieldBased: true,
+                  }),
+                  menuProps?.className
+                )}
               >
-                {measurementOptions.map((option, index) => (
-                  <ComboBoxItem
-                    index={index}
-                    selected={true}
-                    id={`combobox-item-${option.value}`}
-                    {...option}
-                    key={option.value}
+                {clearable && (
+                  <XButton
+                    aria-hidden={true}
+                    aria-label={clearLabel}
+                    variant="solid"
+                    size={size === "sm" ? "xs" : "sm"}
+                    ref={clearButtonRef}
+                    style={{
+                      position: "absolute",
+                      visibility: "hidden",
+                      pointerEvents: "none",
+                    }}
                   />
-                ))}
-              </ComboBoxListItemContainer>
+                )}
+                <ComboBoxListItemContainer
+                  {...{
+                    activeIndex,
+                    hasSelection: true,
+                    renderListItem,
+                    multiple,
+                    searchHighlight:
+                      searchHighlight &&
+                      !(
+                        !multiple &&
+                        value &&
+                        typeCast.singleValue(value).label === displayValue
+                      ),
+                    inputValue: highlightInputValue,
+                    virtualizer: false,
+                  }}
+                >
+                  {measurementOptions.map((option, index) => (
+                    <ComboBoxItem
+                      index={index}
+                      selected={true}
+                      id={`combobox-item-${option.value}`}
+                      {...option}
+                      key={option.value}
+                    />
+                  ))}
+                </ComboBoxListItemContainer>
+              </div>
             </div>
           </>
         )}
@@ -1314,82 +1319,138 @@ export const ComboBox: <
           >
             <div
               data-prevent-modal-close={true}
-              {...getFloatingProps({
-                "aria-multiselectable": multiple || undefined,
-                ...menuProps,
-                ref: mergedListContainerFloatingRef,
-                className: cx(
-                  themeClass,
-                  menuStyles.menu({
-                    size: inline ? "md" : size,
-                    fieldBased: true,
-                  }),
-                  menuStyles.menuSection({
-                    size: inline ? "md" : size,
-                    fieldBased: true,
-                  }),
-                  menuProps?.className
-                ),
-                style: {
-                  opacity:
-                    menuPlacement === "auto" && hasEnoughSpaceOnBottom === null
-                      ? 0
-                      : undefined, // Hide menu before measurements are done.
-                  ...floatingStyles,
-                  ...(virtualized && {
-                    contain: "strict",
-                    height: "100%",
-                  }),
-                  zIndex,
-                  display:
-                    !noOptionsLabel &&
-                    (!loading || loadingLabel) &&
-                    !filteredOptions.length
-                      ? "none"
-                      : undefined,
-                },
-              })}
+              ref={floatingRefs.setFloating}
+              className={cx(
+                themeClass,
+                menuStyles.menuClip({
+                  size: inline ? "md" : size,
+                  fieldBased: true,
+                }),
+                styles.popup
+              )}
+              style={{
+                opacity:
+                  menuPlacement === "auto" && hasEnoughSpaceOnBottom === null
+                    ? 0
+                    : undefined, // Hide menu before measurements are done.
+                ...floatingStyles,
+                ...(virtualized && { height: "100%" }),
+                zIndex,
+                display:
+                  !noOptionsLabel &&
+                  (!loading || loadingLabel) &&
+                  !filteredOptions.length
+                    ? "none"
+                    : undefined,
+              }}
             >
-              {loading ? (
-                <Text
-                  variant="uiMD"
-                  className={menuStyles.menuItem({ infoMessage: true })}
-                >
-                  {loadingLabel}
-                </Text>
-              ) : noOptionsLabel && !filteredOptions.length ? (
-                <Text
-                  variant="uiMD"
-                  className={menuStyles.menuItem({ infoMessage: true })}
-                >
-                  {noOptionsLabel}
-                </Text>
-              ) : (
-                <ComboBoxListItemContainer
-                  {...{
-                    activeIndex,
-                    hasSelection,
-                    renderListItem,
-                    multiple,
-                    searchHighlight:
-                      searchHighlight &&
-                      !(
-                        !multiple &&
-                        value &&
-                        typeCast.singleValue(value).label === displayValue
-                      ),
-                    inputValue: highlightInputValue,
-                    virtualizer: virtualized ? virtualizer : false,
-                  }}
-                >
-                  {virtualized
-                    ? virtualizer.getVirtualItems().map(({ index, ...row }) => {
-                        const option = filteredOptions[index];
-                        if ("divider" in option) return null; // Divider option not supported in virtualized mode.
-                        if ("selectAll" in option) return null; // Select all option not supported in virtualized mode, because it's only for multi-select mode Select and browser would probably freeze if so many Tags were added.
-                        if ("freeSoloAdd" in option) {
-                          const freeSoloVirtualizationProps =
-                            getFloatingItemProps({
+              <div
+                {...getFloatingProps({
+                  "aria-multiselectable": multiple || undefined,
+                  ...menuProps,
+                  ref: mergedListContainerRef,
+                  className: cx(
+                    menuStyles.menu({
+                      size: inline ? "md" : size,
+                      fieldBased: true,
+                    }),
+                    menuStyles.menuSection({
+                      size: inline ? "md" : size,
+                      fieldBased: true,
+                    }),
+                    styles.listbox,
+                    menuProps?.className
+                  ),
+                  style: {
+                    // This key overwrites `...menuProps` above, so fold the
+                    // consumer's styles back in, first, since the virtualized
+                    // scroller's containment below cannot be given up. Their
+                    // box sizing sizes the wrapper, which the listbox fills.
+                    ...listboxStyle(menuProps?.style),
+                    // Inline, so a consumer class cannot override the width or
+                    // max-height the wrapper sets for the listbox to fill.
+                    width: "100%",
+                    maxHeight: "none",
+                    ...(virtualized && {
+                      contain: "strict",
+                      height: "100%",
+                    }),
+                  },
+                })}
+              >
+                {loading ? (
+                  <Text
+                    variant="uiMD"
+                    className={menuStyles.menuItem({ infoMessage: true })}
+                  >
+                    {loadingLabel}
+                  </Text>
+                ) : noOptionsLabel && !filteredOptions.length ? (
+                  <Text
+                    variant="uiMD"
+                    className={menuStyles.menuItem({ infoMessage: true })}
+                  >
+                    {noOptionsLabel}
+                  </Text>
+                ) : (
+                  <ComboBoxListItemContainer
+                    {...{
+                      activeIndex,
+                      hasSelection,
+                      renderListItem,
+                      multiple,
+                      searchHighlight:
+                        searchHighlight &&
+                        !(
+                          !multiple &&
+                          value &&
+                          typeCast.singleValue(value).label === displayValue
+                        ),
+                      inputValue: highlightInputValue,
+                      virtualizer: virtualized ? virtualizer : false,
+                    }}
+                  >
+                    {virtualized
+                      ? virtualizer
+                          .getVirtualItems()
+                          .map(({ index, ...row }) => {
+                            const option = filteredOptions[index];
+                            if ("divider" in option) return null; // Divider option not supported in virtualized mode.
+                            if ("selectAll" in option) return null; // Select all option not supported in virtualized mode, because it's only for multi-select mode Select and browser would probably freeze if so many Tags were added.
+                            if ("freeSoloAdd" in option) {
+                              const freeSoloVirtualizationProps =
+                                getFloatingItemProps({
+                                  key: `${row.key}`,
+                                  style: {
+                                    transform: `translateY(${row.start - virtualizer.options.scrollMargin}px)`,
+                                  },
+                                  ref(node) {
+                                    listRefs.current[index] = node;
+                                    if (virtualizationConfig.mode === "dynamic")
+                                      virtualizer.measureElement(node);
+                                  },
+                                  onClick() {
+                                    onFreeSoloAdd(option);
+                                  },
+                                  onMouseMove() {
+                                    clearActiveIndexIfSet();
+                                  },
+                                });
+                              return (
+                                <ComboBoxItem
+                                  index={index}
+                                  selected={false}
+                                  id={`${labelId}-freeSoloAdd`}
+                                  value="combobox-item-freeSoloAdd"
+                                  label={option.label}
+                                  freeSoloAdd
+                                  createOptionLabel={createOptionLabel}
+                                  {...freeSoloVirtualizationProps}
+                                  key={`${row.key}`}
+                                />
+                              );
+                            }
+                            const virtualizationProps = getFloatingItemProps({
                               key: `${row.key}`,
                               style: {
                                 transform: `translateY(${row.start - virtualizer.options.scrollMargin}px)`,
@@ -1400,13 +1461,56 @@ export const ComboBox: <
                                   virtualizer.measureElement(node);
                               },
                               onClick() {
-                                onFreeSoloAdd(option);
+                                onItemClick(option);
                               },
                               onMouseMove() {
                                 clearActiveIndexIfSet();
                               },
                             });
-                          return (
+                            return (
+                              <ComboBoxItem
+                                index={index}
+                                selected={isSelected(option, value)}
+                                id={`combobox-item-${option.value}`}
+                                {...option}
+                                {...virtualizationProps}
+                                key={`${row.key}`}
+                              />
+                            );
+                          })
+                      : filteredOptions.map((option, index) =>
+                          "divider" in option ? (
+                            <div
+                              key={`divider-${index}`}
+                              role="separator"
+                              className={cx(
+                                menuStyles.menuDivider,
+                                styles.divider({ size: inline ? "md" : size })
+                              )}
+                            />
+                          ) : "selectAll" in option ? (
+                            <ComboBoxItem
+                              index={index}
+                              selected={selectionStatus === "all"}
+                              indeterminate={selectionStatus === "some"}
+                              id="combobox-item-selectAll"
+                              value="combobox-item-selectAll"
+                              label={selectAllLabel}
+                              {...getFloatingItemProps({
+                                key: `combobox-item-selectAll`,
+                                ref(node) {
+                                  listRefs.current[index] = node;
+                                },
+                                onClick() {
+                                  onSelectAllClick();
+                                },
+                                onMouseMove() {
+                                  clearActiveIndexIfSet();
+                                },
+                              })}
+                              key="combobox-item-selectAll"
+                            />
+                          ) : "freeSoloAdd" in option ? (
                             <ComboBoxItem
                               index={index}
                               selected={false}
@@ -1415,117 +1519,44 @@ export const ComboBox: <
                               label={option.label}
                               freeSoloAdd
                               createOptionLabel={createOptionLabel}
-                              {...freeSoloVirtualizationProps}
-                              key={`${row.key}`}
+                              {...getFloatingItemProps({
+                                ref(node) {
+                                  listRefs.current[index] = node;
+                                },
+                                onClick() {
+                                  onFreeSoloAdd(option);
+                                },
+                                onMouseMove() {
+                                  clearActiveIndexIfSet();
+                                },
+                              })}
+                              key="combobox-item-freeSoloAdd"
                             />
-                          );
-                        }
-                        const virtualizationProps = getFloatingItemProps({
-                          key: `${row.key}`,
-                          style: {
-                            transform: `translateY(${row.start - virtualizer.options.scrollMargin}px)`,
-                          },
-                          ref(node) {
-                            listRefs.current[index] = node;
-                            if (virtualizationConfig.mode === "dynamic")
-                              virtualizer.measureElement(node);
-                          },
-                          onClick() {
-                            onItemClick(option);
-                          },
-                          onMouseMove() {
-                            clearActiveIndexIfSet();
-                          },
-                        });
-                        return (
-                          <ComboBoxItem
-                            index={index}
-                            selected={isSelected(option, value)}
-                            id={`combobox-item-${option.value}`}
-                            {...option}
-                            {...virtualizationProps}
-                            key={`${row.key}`}
-                          />
-                        );
-                      })
-                    : filteredOptions.map((option, index) =>
-                        "divider" in option ? (
-                          <div
-                            key={`divider-${index}`}
-                            role="separator"
-                            className={cx(
-                              menuStyles.menuDivider,
-                              styles.divider({ size: inline ? "md" : size })
-                            )}
-                          />
-                        ) : "selectAll" in option ? (
-                          <ComboBoxItem
-                            index={index}
-                            selected={selectionStatus === "all"}
-                            indeterminate={selectionStatus === "some"}
-                            id="combobox-item-selectAll"
-                            value="combobox-item-selectAll"
-                            label={selectAllLabel}
-                            {...getFloatingItemProps({
-                              key: `combobox-item-selectAll`,
-                              ref(node) {
-                                listRefs.current[index] = node;
-                              },
-                              onClick() {
-                                onSelectAllClick();
-                              },
-                              onMouseMove() {
-                                clearActiveIndexIfSet();
-                              },
-                            })}
-                            key="combobox-item-selectAll"
-                          />
-                        ) : "freeSoloAdd" in option ? (
-                          <ComboBoxItem
-                            index={index}
-                            selected={false}
-                            id={`${labelId}-freeSoloAdd`}
-                            value="combobox-item-freeSoloAdd"
-                            label={option.label}
-                            freeSoloAdd
-                            createOptionLabel={createOptionLabel}
-                            {...getFloatingItemProps({
-                              ref(node) {
-                                listRefs.current[index] = node;
-                              },
-                              onClick() {
-                                onFreeSoloAdd(option);
-                              },
-                              onMouseMove() {
-                                clearActiveIndexIfSet();
-                              },
-                            })}
-                            key="combobox-item-freeSoloAdd"
-                          />
-                        ) : (
-                          <ComboBoxItem
-                            index={index}
-                            selected={isSelected(option, value)}
-                            id={`combobox-item-${option.value}`}
-                            {...option}
-                            {...getFloatingItemProps({
-                              key: option.value,
-                              ref(node) {
-                                listRefs.current[index] = node;
-                              },
-                              onClick() {
-                                onItemClick(option);
-                              },
-                              onMouseMove() {
-                                clearActiveIndexIfSet();
-                              },
-                            })}
-                            key={option.value}
-                          />
-                        )
-                      )}
-                </ComboBoxListItemContainer>
-              )}
+                          ) : (
+                            <ComboBoxItem
+                              index={index}
+                              selected={isSelected(option, value)}
+                              id={`combobox-item-${option.value}`}
+                              {...option}
+                              {...getFloatingItemProps({
+                                key: option.value,
+                                ref(node) {
+                                  listRefs.current[index] = node;
+                                },
+                                onClick() {
+                                  onItemClick(option);
+                                },
+                                onMouseMove() {
+                                  clearActiveIndexIfSet();
+                                },
+                              })}
+                              key={option.value}
+                            />
+                          )
+                        )}
+                  </ComboBoxListItemContainer>
+                )}
+              </div>
             </div>
           </FloatingFocusManager>
         )}

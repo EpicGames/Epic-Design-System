@@ -14,21 +14,10 @@ import { Text } from "../Text";
 import { UiHeavyCheckIconMD } from "../internal/HeavyCheckIcon";
 import { UiHeavyDashIconSM } from "../internal/HeavyDashIcon";
 import type { Props } from "../internal/htmlProps";
-import { checkboxOwnClasses, type SizeVariant } from "./checkboxConstruction";
+import { checkboxOwnClasses } from "./checkboxConstruction";
+import type { CheckboxOwnProps as SharedCheckboxOwnProps } from "./CheckboxOwnProps";
 
 type CheckboxOwnProps = {
-  /** Label text. */
-  label?: React.ReactNode;
-  /** Description text displayed below the label. */
-  description?: React.ReactNode;
-  /** Hide checkbox from screen readers. Use discretionally. */
-  "aria-hidden"?: boolean;
-  /** Specify a custom label element for the checkbox. */
-  "aria-labelledby"?: string;
-  /** Specify aria-label for screen readers. This will override `aria-labelledby` prop. */
-  "aria-label"?: string;
-  /** Specify a custom description element for the checkbox. */
-  "aria-describedby"?: string;
   /** Custom props for the underlying `<button>` element. */
   buttonProps?: Omit<
     React.ComponentPropsWithoutRef<"button">,
@@ -43,12 +32,7 @@ type CheckboxOwnProps = {
     | "data-state"
     | "data-disabled"
   >;
-  /**
-   * Size.
-   * @default "md"
-   */
-  size?: SizeVariant;
-} & Pick<BaseCheckboxProps, "disabled" | "name" | "value">;
+};
 
 export type CheckboxProps<
   CheckedState extends NonNullable<BaseCheckboxProps["checked"]> = NonNullable<
@@ -56,13 +40,7 @@ export type CheckboxProps<
   >,
 > = Props<
   "div",
-  CheckboxOwnProps & {
-    /** Value in controlled mode. */
-    checked?: CheckedState;
-    /** Initial value in uncontrolled mode.  */
-    defaultChecked?: CheckedState;
-    onChange?: (checked: CheckedState) => void;
-  }
+  CheckboxOwnProps & SharedCheckboxOwnProps<React.ReactNode, CheckedState>
 >;
 
 // @ts-ignore - forwardRef returns non-generic type

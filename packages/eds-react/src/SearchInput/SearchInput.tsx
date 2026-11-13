@@ -7,67 +7,23 @@ import type { Props } from "../internal/htmlProps";
 import { useControlled } from "../internal/useControlled";
 import { XButton, type XButtonProps } from "../XButton";
 import { useLocalization } from "../internal/useLocalization";
-import {
-  searchInputOwnClasses,
-  type Variants,
-} from "./searchInputConstruction";
+import { searchInputOwnClasses } from "./searchInputConstruction";
+import type { SearchInputOwnProps } from "./SearchInputOwnProps";
 
 type DefaultElement = "div";
 
-type SearchInputOwnProps = {
-  /** ARIA label for the clear button, e.g. "clear". */
-  clearLabel?: string;
-  /** Label used as placeholder when input is empty. */
-  label: string;
-  /** Current value of the search input in controlled mode. */
-  value?: string;
-  /** Initial value when component is uncontrolled. */
-  defaultValue?: string;
-  /** Change event handler. */
-  onChange?: (
-    value: string,
-    event?: React.ChangeEvent<HTMLInputElement>
-  ) => void;
-  /**
-   * Clear event handler. This is called when the clear button is pressed.
-   * If this prop is used, `onChange` is not called when clearing with clear button.
-   **/
-  onClear?: () => void;
-  /** Native props for underlying `input` element. Use with caution as modifying these might break the `SearchInput` implementation. */
-  inputProps?: React.ComponentPropsWithRef<"input">;
-  /**
-   * Props for the underlying clear button, e.g. `data-*` attributes, a `ref`, or extra event
-   * handlers for focus and navigation management. Use with caution as modifying these might break
-   * the `SearchInput` implementation.
-   *
-   * `SearchInput`'s own clear button props take precedence, so `className`, `disabled`, `variant`,
-   * `size`, `aria-label`, and `onClick` cannot be overridden through this prop.
-   */
-  clearButtonProps?: XButtonProps & {
+type SearchInputReactOwnProps = SearchInputOwnProps<
+  React.ChangeEvent<HTMLInputElement>,
+  React.ComponentPropsWithRef<"input">,
+  XButtonProps & {
     // `XButtonProps` is built from React's HTML attribute types, which do not model
     // arbitrary `data-*` keys, so an explicit template-literal index signature is needed
     // for `clearButtonProps={{ "data-testid": "clear" }}` to type-check.
     [dataAttribute: `data-${string}`]: unknown;
-  };
-  /** Disabled state. */
-  disabled?: boolean;
-  /** Makes the field required. */
-  required?: boolean;
-  /** `name` prop passed to underlying `<input>` element for using with forms. */
-  name?: React.ComponentPropsWithoutRef<"input">["name"];
-  /**
-   * Size.
-   * @default "md"
-   */
-  size?: Variants["size"];
-  /**
-   * Variant.
-   * @default "highEmphasis"
-   */
-  variant?: Variants["variant"];
-};
+  }
+>;
 
-export type SearchInputProps = Props<DefaultElement, SearchInputOwnProps>;
+export type SearchInputProps = Props<DefaultElement, SearchInputReactOwnProps>;
 
 export const SearchInput = React.forwardRef<HTMLDivElement, SearchInputProps>(
   function SearchInput(props, ref) {

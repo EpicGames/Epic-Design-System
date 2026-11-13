@@ -32,11 +32,6 @@ describe("Data attribute informs if a component is wrapped in a tooltip", () => 
     );
     expect(screen.getByText("wrapped")).toBeInTheDocument();
   });
-
-  it("but not when component is not wrapped", () => {
-    render(<CustomComponent />);
-    expect(screen.queryByText("wrapped")).not.toBeInTheDocument();
-  });
 });
 
 describe("accessible description chain", () => {

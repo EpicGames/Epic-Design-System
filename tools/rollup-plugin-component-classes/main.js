@@ -7,7 +7,7 @@ import { evaluateDeclaration } from "rollup-plugin-theme-vars/evaluateDeclaratio
  * @param {string} code
  */
 const parseClasses = (code, variableName) => {
-  // Evaluate the declaration as data via the TS AST — no eval/vm.
+  // Evaluate the declaration as data via the TS AST: no eval/vm.
   const parsed = evaluateDeclaration(code, variableName);
 
   if (!parsed) return null;

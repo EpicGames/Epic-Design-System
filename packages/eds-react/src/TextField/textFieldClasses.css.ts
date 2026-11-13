@@ -1,4 +1,9 @@
-import { characterCounter } from "./CharacterCounter.css";
+import { labelRow } from "../internal/BaseField/BaseField.css";
+import {
+  characterCounter,
+  disabled,
+  excessCharacters,
+} from "./CharacterCounter.css";
 import {
   root,
   field,
@@ -17,7 +22,7 @@ export interface TextFieldClasses {
   /** The root TextField element. */
   root: string;
   /**
-   * The field surface element — the bordered box around the input.
+   * The field surface element: the bordered box around the input.
    *
    * This is the `field` recipe's **own** class only. The class `TextField`
    * actually applies also carries the reset styles composed into the recipe's
@@ -35,7 +40,7 @@ export interface TextFieldClasses {
   /**
    * The native `<input>` / `<textarea>` element.
    *
-   * As with `field`, this is the recipe's own class only — the applied value also
+   * As with `field`, this is the recipe's own class only, the applied value also
    * carries the base and reset styles composed into the recipe's base. Use
    * `textFieldConstruction.input()` for the complete value.
    */
@@ -62,6 +67,14 @@ export interface TextFieldClasses {
   floatingLabel: string;
   /** The minus/plus stepper container, rendered for `type="number"`. */
   minusPlusContainer: string;
+  /** The label row base class, composed with a layout variant. */
+  labelRow: string;
+  /** The label row variant for a label above the control. */
+  labelRowBlock: string;
+  /** Disabled presentation of the character counter. */
+  characterCounterDisabled: string;
+  /** Exceeded presentation of the enabled character counter. */
+  characterCounterExceeded: string;
   /** The character counter element. */
   characterCounter: string;
 }
@@ -74,9 +87,9 @@ const inputSize = input.classNames.variants.size;
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS selector.
- * For the resolved multi-class strings to apply to `className` — including the
+ * For the resolved multi-class strings to apply to `className`, including the
  * compound variants and the classes `TextField` composes from `internal/Label`,
- * `Stack`, `Text`, `HelperText`, and `internal/BaseField` — use
+ * `Stack`, `Text`, `HelperText`, and `internal/BaseField`, use
  * `textFieldConstruction` instead.
  */
 export const textFieldClasses: TextFieldClasses = {
@@ -102,4 +115,8 @@ export const textFieldClasses: TextFieldClasses = {
   floatingLabel: floatingLabel.classNames.base,
   minusPlusContainer: minusPlusContainer.classNames.base,
   characterCounter,
+  labelRow: labelRow.classNames.base,
+  labelRowBlock: labelRow.classNames.variants.inline.false,
+  characterCounterDisabled: disabled,
+  characterCounterExceeded: excessCharacters,
 };

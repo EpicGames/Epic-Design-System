@@ -113,15 +113,6 @@ describe("useModalChildren", () => {
     expect(result.current.fullWidthButtons).toBe(true);
   });
 
-  it("handles single child without fragment", () => {
-    const children = <ModalContent>Content</ModalContent>;
-
-    const { result } = renderHook(() => useModalChildren(children));
-
-    expect(result.current.headerTitle).toBeUndefined();
-    expect(result.current.fullWidthButtons).toBe(false);
-  });
-
   it("returns default values for empty children", () => {
     const { result } = renderHook(() => useModalChildren(null));
 

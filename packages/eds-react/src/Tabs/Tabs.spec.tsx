@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import Text from "@epicgames/eds-react/Text";
@@ -394,7 +394,7 @@ describe("Tabs", () => {
       expect(tabs[1]).toHaveAttribute("tabindex", "-1");
     });
 
-    it("disabled tab has pointer-events none preventing clicks", async () => {
+    it("does not activate a disabled tab by pointer", async () => {
       const onChange = jest.fn();
       render(
         <Tabs value="home" onChange={onChange}>
@@ -404,42 +404,144 @@ describe("Tabs", () => {
       );
       const tabs = screen.getAllByRole("tab");
       expect(tabs[1]).toHaveAttribute("aria-disabled", "true");
-      // userEvent honors CSS pointer-events: none by refusing to click;
-      // this raised rejection is the positive signal that the component's
-      // CSS-based click prevention is wired up. onChange must also stay
-      // silent.
-      await expect(userEvent.click(tabs[1])).rejects.toThrow(
-        /pointer-events: none/
-      );
+      // The tab stays a pointer target (so its cursor shows); the disabled
+      // attribute is what keeps the click inert.
+      await userEvent.click(tabs[1]);
       expect(onChange).not.toHaveBeenCalled();
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("does not activate a disabled tab by keyboard", async () => {
+      const onChange = jest.fn();
+      render(
+        <Tabs value="home" onChange={onChange}>
+          <Tab value="home" label="Home" />
+          <Tab value="profile" label="Profile" disabled />
+        </Tabs>
+      );
+      const tabs = screen.getAllByRole("tab");
+      tabs[0].focus();
+      await userEvent.keyboard("{ArrowRight}{Enter}{ }");
+      expect(tabs[1]).not.toHaveFocus();
+      // Enter / Space on the focused enabled tab may re-activate "home".
+      expect(onChange).not.toHaveBeenCalledWith("profile", expect.anything());
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("does not activate a disabled link tab", () => {
+      const onChange = jest.fn();
+      const onClick = jest.fn();
+      render(
+        <Tabs value="home" onChange={onChange}>
+          <Tab value="home" label="Home" />
+          <Tab
+            as="a"
+            href="#profile"
+            value="profile"
+            label="Profile"
+            disabled
+            onClick={onClick}
+          />
+        </Tabs>
+      );
+      const link = screen.getAllByRole("tab")[1];
+      const click = new MouseEvent("click", {
+        bubbles: true,
+        cancelable: true,
+      });
+      act(() => {
+        link.dispatchEvent(click);
+      });
+      expect(click.defaultPrevented).toBe(true);
+      expect(onClick).not.toHaveBeenCalled();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("shows the not-allowed cursor on a disabled tab", () => {
+      render(
+        <Tabs value="home">
+          <Tab value="home" label="Home" />
+          <Tab value="profile" label="Profile" disabled />
+        </Tabs>
+      );
+      const tabs = screen.getAllByRole("tab");
+      expect(getComputedStyle(tabs[1]).cursor).toBe("not-allowed");
+      expect(getComputedStyle(tabs[1]).pointerEvents).not.toBe("none");
     });
   });
 
-  describe("aria-label", () => {
-    it("passes aria-label to the wrapper in no-content mode", () => {
-      const { container } = render(
+  describe("tablist accessible name", () => {
+    it("names the tablist from aria-label in no-content mode", () => {
+      render(
         <Tabs aria-label="Navigation tabs">
           <Tab label="Home" />
           <Tab label="Profile" />
         </Tabs>
       );
-      // In no-content mode, aria-label is spread onto the outer wrapper via rootProps
-      // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const wrapper = container.querySelector(`.${tabsClasses.wrapper}`);
-      expect(wrapper).toHaveAttribute("aria-label", "Navigation tabs");
+      expect(
+        screen.getByRole("tablist", { name: "Navigation tabs" })
+      ).toBeInTheDocument();
     });
 
-    it("passes aria-label to the root in content mode", () => {
-      const { container } = render(
-        <Tabs aria-label="Content tabs">
+    it("names the tablist from aria-label in content mode", () => {
+      render(
+        <Tabs aria-label="Content tabs" data-testid="tabs">
           <Tab label="Home" content={<div>Home</div>} />
           <Tab label="Profile" content={<div>Profile</div>} />
         </Tabs>
       );
-      // In content mode, aria-label is spread onto BaseTabs.Root via rootProps
-      // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const root = container.querySelector(`.${tabsClasses.root}`);
-      expect(root).toHaveAttribute("aria-label", "Content tabs");
+      expect(
+        screen.getByRole("tablist", { name: "Content tabs" })
+      ).toBeInTheDocument();
+    });
+
+    it.each([
+      ["no-content", undefined],
+      ["content", <div key="panel">Panel</div>],
+    ])("names the tablist from aria-labelledby in %s mode", (_, content) => {
+      render(
+        <>
+          <h2 id="tabs-heading">Settings</h2>
+          <Tabs aria-labelledby="tabs-heading">
+            <Tab label="Home" content={content} />
+            <Tab label="Profile" content={content} />
+          </Tabs>
+        </>
+      );
+      const tablist = screen.getByRole("tablist", { name: "Settings" });
+      expect(tablist).toHaveAttribute("aria-labelledby", "tabs-heading");
+    });
+
+    it.each([
+      ["no-content", undefined],
+      ["content", <div key="panel">Panel</div>],
+    ])(
+      "keeps other root props and the ref on the outermost element in %s mode",
+      (_, content) => {
+        const ref = React.createRef<HTMLDivElement>();
+        render(
+          <Tabs aria-label="Tabs" data-testid="tabs" ref={ref}>
+            <Tab label="Home" content={content} />
+            <Tab label="Profile" content={content} />
+          </Tabs>
+        );
+        const outer = screen.getByTestId("tabs");
+        expect(ref.current).toBe(outer);
+        expect(outer).not.toHaveAttribute("aria-label");
+        expect(outer).not.toHaveAttribute("role", "tablist");
+      }
+    );
+
+    it("renders no aria name attributes when none is supplied", () => {
+      render(
+        <Tabs>
+          <Tab label="Home" />
+          <Tab label="Profile" />
+        </Tabs>
+      );
+      const tablist = screen.getByRole("tablist");
+      expect(tablist).not.toHaveAttribute("aria-label");
+      expect(tablist).not.toHaveAttribute("aria-labelledby");
     });
   });
 
@@ -584,19 +686,6 @@ describe("Tabs", () => {
       expect(mockScrollReturn.handleScroll).toHaveBeenCalledWith("start");
     });
 
-    it("uses start alignment when not overflown", () => {
-      render(
-        <Tabs align="center">
-          <Tab label="Tab 1" />
-          <Tab label="Tab 2" />
-        </Tabs>
-      );
-
-      const tablist = screen.getByRole("tablist");
-      // When not overflown, uses the align prop (center)
-      expect(tablist).toHaveClass(tabsClasses.align.center);
-    });
-
     it("overrides alignment to start when overflown", () => {
       mockScrollReturn.isOverflown = true;
 
@@ -623,7 +712,7 @@ describe("Tabs", () => {
         </Tabs>
       );
       // Tabs render as role="tab". The scroll chevrons, when shown, are
-      // role="button". With disableScroll they must be absent — even though
+      // role="button". With disableScroll they must be absent, even though
       // useTabsScroll is mocked to report overflow.
       expect(screen.getAllByRole("tab")).toHaveLength(2);
       expect(screen.queryAllByRole("button")).toHaveLength(0);
@@ -678,19 +767,6 @@ describe("Tabs", () => {
   });
 
   describe("Tab value edge cases", () => {
-    it("handles tabs without explicit value (uses index)", () => {
-      const onChange = jest.fn();
-      render(
-        <Tabs onChange={onChange}>
-          <Tab label="Home" />
-          <Tab label="Profile" />
-        </Tabs>
-      );
-      // First tab should be selected by default (index 0)
-      const tabs = screen.getAllByRole("tab");
-      expect(tabs[0]).toHaveClass(tabClasses.selected);
-    });
-
     it("handles Tab with value=0 and content mode", () => {
       render(
         <Tabs defaultValue={0}>
@@ -741,20 +817,6 @@ describe("Tabs", () => {
       );
       expect(customStyle).not.toBe(defaultStyle);
       expect(customStyle ?? "").toMatch(/32/);
-    });
-  });
-
-  describe("Tab divider in no-content mode", () => {
-    it("renders divider correctly", () => {
-      const { container } = render(
-        <Tabs divider>
-          <Tab label="Home" />
-          <Tab label="Profile" />
-        </Tabs>
-      );
-      // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-      const dividerEl = container.querySelector(`.${tabsClasses.divider}`);
-      expect(dividerEl).toBeInTheDocument();
     });
   });
 });

@@ -2,10 +2,7 @@
 
 import React, { useId } from "react";
 import { cx } from "classix";
-import {
-  Switch as BaseSwitch,
-  type SwitchProps as BaseSwitchProps,
-} from "../base/Switch";
+import { Switch as BaseSwitch } from "../base/Switch";
 import { Text } from "../Text";
 import { getDisabledClickHandlers } from "../internal/disabledClickHandlers";
 import type { Props } from "../internal/htmlProps";
@@ -20,47 +17,13 @@ import {
 } from "../internal/CheckIcon";
 import { UiXIconSM, UiXIconXS, UiXIcon2XS } from "../internal/XIcon";
 import { useControlled } from "../internal/useControlled";
-import { switchOwnClasses, type Variants } from "./switchConstruction";
+import { switchOwnClasses } from "./switchConstruction";
+import type { SwitchOwnProps } from "./SwitchOwnProps";
 
-type SwitchOwnProps = {
-  label?: React.ReactNode;
-  /** Value when used as controlled component. */
-  checked?: BaseSwitchProps["checked"];
-  /** Initial value when used as uncontrolled component. */
-  defaultChecked?: BaseSwitchProps["checked"];
-  disabled?: BaseSwitchProps["disabled"];
-  name?: BaseSwitchProps["name"];
-  onChange?: BaseSwitchProps["onChange"];
-  required?: BaseSwitchProps["required"];
-  value?: BaseSwitchProps["value"];
-  withIcon?: boolean;
-  /** Specify a custom label element for the switch. */
-  "aria-labelledby"?: string;
-  /** Specify aria-label for screen readers. This will override `aria-labelledby` prop. */
-  "aria-label"?: string;
-  /** Custom props for the underlying `<button>` element. */
-  buttonProps?: Omit<
-    React.ComponentPropsWithoutRef<"button">,
-    | "aria-labelledby"
-    | "aria-label"
-    | "disabled"
-    | "value"
-    | "role"
-    | "type"
-    | "aria-checked"
-    | "data-state"
-    | "data-disabled"
-  >;
-  /**
-   * Size. Pass `false` to remove the built-in size styles so they can be driven
-   * responsively via `className` (see `switchClasses`). This also drops the
-   * label's built-in typography.
-   * @default "md"
-   */
-  size?: Variants["size"] | false;
-};
-
-export type SwitchProps = Props<"div", SwitchOwnProps>;
+export type SwitchProps = Props<
+  "div",
+  SwitchOwnProps<React.ReactNode, React.ComponentPropsWithoutRef<"button">>
+>;
 
 export const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
   function Switch(
@@ -95,7 +58,7 @@ export const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
     // `size={false}` opts out of the built-in size styles for responsive use.
     const sizeVariant = size === false ? undefined : size;
     // The check and cross glyphs are artwork rather than geometry, so an
-    // opted-out switch still renders one — at the default size, sized by the
+    // opted-out switch still renders one, at the default size, sized by the
     // consumer's own CSS.
     const iconSize = sizeVariant ?? "md";
     const showCheckIcon = checked && withIcon;

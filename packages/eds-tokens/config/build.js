@@ -20,9 +20,8 @@ Object.keys(config.paths).forEach(path => {
 });
 
 // Import all custom transforms, transform groups, and formatters
-const jsonTransformGroup = await import(
-  "./transformGroups/custom/json.js"
-).then(m => m.default);
+const jsonTransformGroup =
+  await import("./transformGroups/custom/json.js").then(m => m.default);
 const xmlTransformGroup = await import("./transformGroups/custom/xml.js").then(
   m => m.default
 );
@@ -38,9 +37,8 @@ const jsObjectEsmFormatter = await import("./formatters/jsObjectEsm.js").then(
 const tsTypesFormatter = await import("./formatters/tsTypes.js").then(
   m => m.default
 );
-const cssScopedVariablesFormatter = await import(
-  "./formatters/cssScopedVariables.js"
-).then(m => m.default);
+const cssScopedVariablesFormatter =
+  await import("./formatters/cssScopedVariables.js").then(m => m.default);
 const scssMapDeepFormatter = await import("./formatters/scssMapDeep.js").then(
   m => m.default
 );

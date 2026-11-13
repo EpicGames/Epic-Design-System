@@ -32,7 +32,7 @@ export type ModalHeaderProps = {
    * The X is auto-wired to the parent `<Modal>`'s `onOpenChange(false)` via
    * `ModalContext`, so most callsites can omit this prop entirely. Pass
    * `close` explicitly only for advanced cases that need to interrupt or
-   * extend the default close behaviour — e.g. "confirm before closing"
+   * extend the default close behaviour, e.g. "confirm before closing"
    * flows, custom analytics on dismiss, or modals where the X should do
    * something different from the parent's onOpenChange.
    */
@@ -63,7 +63,7 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
 
   // The X button uses the explicit `close` prop when provided, otherwise
   // falls back to the close handler derived from the parent Modal's
-  // `onOpenChange`. If neither is available the X is dead — surface it.
+  // `onOpenChange`. If neither is available the X is dead, surface it.
   const handleClose = close ?? contextClose;
   if (!hideXButton && !handleClose) {
     logger.error(

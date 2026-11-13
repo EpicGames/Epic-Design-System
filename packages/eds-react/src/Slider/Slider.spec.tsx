@@ -19,11 +19,6 @@ const harness = {
   },
 };
 
-it("renders with its initial value", () => {
-  render(<Slider label="Slider" value={33} />);
-  expect(harness.slider).toHaveAttribute("aria-valuenow", "33");
-});
-
 it("clamps values correctly", () => {
   render(<Slider label="Slider" value={33} min={0} max={32} />);
   expect(harness.slider).toHaveAttribute("aria-valuenow", "32");

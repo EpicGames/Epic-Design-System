@@ -24,8 +24,8 @@ const contentOwnClass = content.split(" ")[0];
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class string — including the typography
- * classes composed into `content` — use `tooltipConstruction` instead.
+ * selector. For the resolved multi-class string, including the typography
+ * classes composed into `content`, use `tooltipConstruction` instead.
  */
 export const tooltipClasses: TooltipClasses = {
   content: contentOwnClass,

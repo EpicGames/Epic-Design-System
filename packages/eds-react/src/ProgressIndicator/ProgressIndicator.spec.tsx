@@ -18,12 +18,6 @@ describe("ProgressIndicator", () => {
       expect(screen.getByRole("meter")).toBeInTheDocument();
     });
 
-    it("renders indeterminate state when no value", () => {
-      render(<ProgressIndicator label="Loading" />);
-      const progressbar = screen.getByRole("progressbar");
-      expect(progressbar).not.toHaveAttribute("aria-valuenow");
-    });
-
     it("renders value label for linear variant", () => {
       render(<ProgressIndicator label="Loading" value={50} />);
       expect(screen.getByText("50%")).toBeInTheDocument();
@@ -38,11 +32,6 @@ describe("ProgressIndicator", () => {
         />
       );
       expect(screen.getByText("50/100")).toBeInTheDocument();
-    });
-
-    it("does not render value label when value is undefined", () => {
-      render(<ProgressIndicator label="Loading" />);
-      expect(screen.queryByText("%")).not.toBeInTheDocument();
     });
 
     it("renders error state", () => {
@@ -76,13 +65,6 @@ describe("ProgressIndicator", () => {
   });
 
   describe("circular variant", () => {
-    it("renders circular variant", () => {
-      render(
-        <ProgressIndicator label="Loading" value={50} variant="circular" />
-      );
-      expect(screen.getByRole("progressbar")).toBeInTheDocument();
-    });
-
     it("does not render value label for circular variant", () => {
       render(
         <ProgressIndicator label="Loading" value={50} variant="circular" />

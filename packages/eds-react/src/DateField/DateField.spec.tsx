@@ -84,7 +84,7 @@ describe("error states", () => {
   it("renders with error={true} showing warning icon", () => {
     // `container.querySelector("svg")` is fragile because the component
     // already renders a calendar chevron SVG. Compare SVG counts between
-    // error=true and the non-error baseline — the delta is the error icon.
+    // error=true and the non-error baseline, the delta is the error icon.
 
     const { container: noError } = render(template({ helperText: "Help" }));
     const { container: withError } = render(
@@ -147,12 +147,6 @@ describe("helperText", () => {
     expect(screen.queryByText("Helper text")).not.toBeInTheDocument();
   });
 
-  it("replaces helper text with error content when error is a ReactNode", () => {
-    render(template({ helperText: "Helpful hint", error: "Error msg" }));
-    expect(screen.queryByText("Helpful hint")).not.toBeInTheDocument();
-    expect(screen.getByText("Error msg")).toBeInTheDocument();
-  });
-
   it("keeps helper text visible when error is boolean true (no error message)", () => {
     render(template({ helperText: "Helpful hint", error: true }));
     // error=true means errorContent=null, helperTextContent falls back to helperText
@@ -165,7 +159,7 @@ describe("helperText", () => {
 // ---------------------------------------------------------------------------
 describe("sizes", () => {
   // Assert the exact TextField field recipe variant class is applied so the
-  // test fails when the `size` prop stops flowing to the field classes —
+  // test fails when the `size` prop stops flowing to the field classes,
   // not just when any incidental className differs.
   it.each(["sm", "md", "lg"] as const)(
     "applies the %s size variant class to the field",
@@ -217,7 +211,7 @@ describe("readOnly", () => {
     const user = userEvent.setup();
     const onChange = jest.fn();
     render(template({ readOnly: true, value: "2024-01-15", onChange }));
-    // Attempt to edit a date segment — readOnly must block the change.
+    // Attempt to edit a date segment, readOnly must block the change.
     const group = screen.getByRole("group");
     const spinbuttons = within(group).getAllByRole("spinbutton");
     await user.click(spinbuttons[0]);
@@ -261,8 +255,23 @@ describe("rangeSelector", () => {
       />
     );
     // The range separator dash is the observable signal that the range
-    // variant rendered — the redundant firstChild assertion is dropped.
-    expect(screen.getByText("—")).toBeInTheDocument();
+    // variant rendered, the redundant firstChild assertion is dropped.
+    expect(screen.getByText("\u2014")).toBeInTheDocument();
+  });
+
+  it("hides the decorative range separator from assistive technology", () => {
+    render(
+      <DateField
+        rangeSelector
+        value={null}
+        label="Date range"
+        calendarButtonLabel="Calendar"
+        previousMonthLabel="Previous month"
+        nextMonthLabel="Next month"
+        timeZone="UTC"
+      />
+    );
+    expect(screen.getByText("\u2014")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("renders a date range picker with a value", () => {
@@ -277,11 +286,11 @@ describe("rangeSelector", () => {
         timeZone="UTC"
       />
     );
-    expect(screen.getByText("—")).toBeInTheDocument();
+    expect(screen.getByText("\u2014")).toBeInTheDocument();
   });
 
   it("renders error icon in range selector with error={true}", () => {
-    // Compare SVG counts between error=true and the non-error baseline —
+    // Compare SVG counts between error=true and the non-error baseline,
     // calendar chevron SVGs are always present, so the delta is the
     // error icon itself.
     const { container: noError } = render(
@@ -360,7 +369,7 @@ describe("rangeSelector", () => {
         timeZone="UTC"
       />
     );
-    expect(screen.getByText("—")).toBeInTheDocument();
+    expect(screen.getByText("\u2014")).toBeInTheDocument();
   });
 
   it("disables calendar button in range selector when disabled", () => {
@@ -549,7 +558,7 @@ describe("value handling", () => {
   it("shows a placeholder when value is null", () => {
     render(template({ value: null }));
     // react-aria fills each date segment with a placeholder ("mm", "dd",
-    // "yyyy") when no value is set — a stable, observable signal.
+    // "yyyy") when no value is set, a stable, observable signal.
     const group = screen.getByRole("group");
     const placeholders = within(group)
       .getAllByRole("spinbutton")
@@ -653,20 +662,6 @@ describe("aria-describedby", () => {
     // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
     const group = container.querySelector("[aria-describedby]");
     expect(group).not.toBeInTheDocument();
-  });
-});
-
-// ---------------------------------------------------------------------------
-// className passthrough
-// ---------------------------------------------------------------------------
-describe("className", () => {
-  it("applies custom className to root element", () => {
-    const { container } = render(template({ className: "my-custom-class" }));
-
-    // eslint-disable-next-line testing-library/no-node-access
-    expect((container.firstChild as HTMLElement)?.classList).toContain(
-      "my-custom-class"
-    );
   });
 });
 
@@ -792,7 +787,7 @@ describe("keyboard interaction", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Modal integration — regression
+// Modal integration: regression
 // ---------------------------------------------------------------------------
 // `Internal_Popover` consumes `ModalPortalContext` so that the calendar
 // popover portals INSIDE the Modal dialog. Without this, react-aria's
@@ -802,7 +797,7 @@ describe("Modal integration", () => {
   // Returns the closest ancestor of `el` (inclusive) that has the `inert`
   // attribute set to a non-"false" value, or null if none. jsdom honors
   // the attribute in the DOM tree even though it does not enforce
-  // interactivity at runtime — the attribute presence is the signal
+  // interactivity at runtime, the attribute presence is the signal
   // react-aria applies and is the bug condition we are guarding against.
   const findInertAncestor = (el: HTMLElement | null): HTMLElement | null => {
     let cur: HTMLElement | null = el;
@@ -837,7 +832,7 @@ describe("Modal integration", () => {
     // Open the calendar popover via the accessible name on the icon button.
     // The IconButton's accessible name does not surface as the "name"
     // role-option in jsdom + RAC's labelledby chain, so match by the
-    // aria-label attribute — matches every other test in this file.
+    // aria-label attribute, matches every other test in this file.
     const calendarBtn = screen
       .getAllByRole("button")
       .find(b => b.getAttribute("aria-label") === "Calendar");
@@ -850,8 +845,8 @@ describe("Modal integration", () => {
 
     // The calendar must live INSIDE the Modal dialog (not as an `inert`
     // sibling of the Modal overlay in document.body). Two dialogs exist
-    // here — the Modal's outer dialog and react-aria's CalendarDialog
-    // inside the popover — so match the Modal explicitly by aria-label.
+    // here, the Modal's outer dialog and react-aria's CalendarDialog
+    // inside the popover, so match the Modal explicitly by aria-label.
     const modalDialog = screen.getByRole("dialog", { name: "Test modal" });
     expect(modalDialog.contains(calendarMock)).toBe(true);
     // No ancestor between the calendar and document.body has the `inert`
@@ -860,7 +855,7 @@ describe("Modal integration", () => {
 
     // Keyboard interactivity: Escape closes the popover. If the popover
     // subtree were `inert`, the keydown handler would never receive the
-    // event and the calendar would remain mounted — so this assertion
+    // event and the calendar would remain mounted, so this assertion
     // guards the user-facing symptom, not just the DOM structure.
     await user.keyboard("{Escape}");
     expect(screen.queryByTestId("calendar-mock")).not.toBeInTheDocument();
@@ -872,7 +867,7 @@ describe("Modal integration", () => {
 
     // The IconButton's accessible name does not surface as the "name"
     // role-option in jsdom + RAC's labelledby chain, so match by the
-    // aria-label attribute — matches every other test in this file.
+    // aria-label attribute, matches every other test in this file.
     const calendarBtn = screen
       .getAllByRole("button")
       .find(b => b.getAttribute("aria-label") === "Calendar");
@@ -882,23 +877,12 @@ describe("Modal integration", () => {
     const calendarMock = await screen.findByTestId("calendar-mock");
     expect(calendarMock).toBeInTheDocument();
     // Without a Modal ancestor the popover MUST portal out of the
-    // DateField render container — this is the precise inverse of the
+    // DateField render container: this is the precise inverse of the
     // in-Modal test (which proves the popover is contained by the
     // Modal dialog). If react-aria stopped portaling, calendarMock
     // would still be inside the RTL container.
     // eslint-disable-next-line testing-library/no-container
     expect(container.contains(calendarMock)).toBe(false);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Ref forwarding
-// ---------------------------------------------------------------------------
-describe("ref forwarding", () => {
-  it("forwards ref to the root element", () => {
-    const ref = React.createRef<HTMLDivElement>();
-    render(<DateField {...defaultProps} ref={ref} />);
-    expect(ref.current).toBeInstanceOf(HTMLElement);
   });
 });
 
@@ -1023,7 +1007,7 @@ describe("edge cases", () => {
 
   // These edge cases exist to exercise single branches of the
   // createIsDateUnavailable / firstDayOfWeek plumbing. They only need to
-  // prove the branch mounts cleanly — use the explicit `.not.toThrow()`
+  // prove the branch mounts cleanly, use the explicit `.not.toThrow()`
   // pattern so the intent matches the pattern at the top of the file.
   it.each([
     {

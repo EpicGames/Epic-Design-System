@@ -121,8 +121,7 @@ export const ToggleGroup = React.forwardRef(function ToggleGroup(
     React.Children.forEach(children, child => {
       if (React.isValidElement(child) && !isToggle(child)) {
         const childType = child.type as
-          | string
-          | (React.ComponentType & { displayName?: string });
+          string | (React.ComponentType & { displayName?: string });
         const displayName =
           typeof childType === "string"
             ? childType

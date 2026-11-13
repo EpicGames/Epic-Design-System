@@ -13,7 +13,7 @@ type SelectionStatus = "single" | "some" | "all" | "none";
 
 // Calculates some things needed for rendering based on props.
 const analyzeProps: <
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsSearchable extends boolean = true,
   IsClearable extends boolean = false,
@@ -49,7 +49,7 @@ const analyzeProps: <
     | ComboBoxFreeSoloAddOption
   )[];
 } = function analyzeProps<
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsSearchable extends boolean = true,
   IsClearable extends boolean = false,
@@ -86,14 +86,14 @@ const analyzeProps: <
 
   const hasSelection = Boolean(
     (!multiple && value !== null) ||
-      (value && multiple && (value as Option<Value>[]).length !== 0)
+    (value && multiple && (value as Option<Value>[]).length !== 0)
   );
 
   const hasSelectionNotDisabled = Boolean(
     (multiple &&
       value &&
       (value as Option<Value>[]).filter(val => !val.disabled).length > 0) ||
-      (!multiple && value && !(value as Option<Value>).disabled)
+    (!multiple && value && !(value as Option<Value>).disabled)
   );
 
   // Text field label / value.
@@ -148,7 +148,7 @@ const analyzeProps: <
         : inputValue;
 
     if (searchTerm === "") {
-      // No active search term (e.g. input is "Apple, " with trailing comma) — show all options.
+      // No active search term (e.g. input is "Apple, " with trailing comma), show all options.
       filteredOptions = selectAllOption ? [...options] : options;
     } else {
       filteredOptions = options.filter(

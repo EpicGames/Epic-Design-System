@@ -26,11 +26,12 @@ export const stackClasses = recipe({
       // Chromium builds (notably the Epic Games Launcher's) do not recognise the
       // CSS Box Alignment `start` / `end` keywords and discard the whole
       // declaration at parse time, silently dropping cross-axis alignment. On a
-      // flex container — which a Stack always is — `flex-start` / `flex-end`
+      // flex container, which a Stack always is, `flex-start` / `flex-end`
       // resolve identically on modern engines.
       start: { alignItems: "flex-start" },
       center: { alignItems: "center" },
       end: { alignItems: "flex-end" },
+      baseline: { alignItems: "baseline" },
       stretch: { alignItems: "stretch" },
     },
     justify: {

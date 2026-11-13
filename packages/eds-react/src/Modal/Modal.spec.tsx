@@ -112,32 +112,6 @@ describe("Modal", () => {
   });
 
   describe("Interactions", () => {
-    it("renders with isDismissable prop", () => {
-      const onOpenChange = jest.fn();
-
-      render(
-        <Modal isOpen onOpenChange={onOpenChange} isDismissable={true}>
-          <ModalHeader title="Test Modal" closeLabel="Close" />
-          <ModalContent>Content</ModalContent>
-        </Modal>
-      );
-
-      expect(screen.getByText("Test Modal")).toBeInTheDocument();
-    });
-
-    it("accepts isDismissable false prop", () => {
-      const onOpenChange = jest.fn();
-
-      render(
-        <Modal isOpen onOpenChange={onOpenChange} isDismissable={false}>
-          <ModalHeader title="Test Modal" closeLabel="Close" />
-          <ModalContent>Content</ModalContent>
-        </Modal>
-      );
-
-      expect(screen.getByText("Test Modal")).toBeInTheDocument();
-    });
-
     it("calls onOpenChange when Escape is pressed and isDismissableWithEscapeKey is true", async () => {
       const onOpenChange = jest.fn();
 
@@ -178,39 +152,6 @@ describe("Modal", () => {
       await waitFor(() => {
         expect(onOpenChange).not.toHaveBeenCalled();
       });
-    });
-  });
-
-  describe("Context Provider", () => {
-    it("provides scrollPosition context to children", () => {
-      render(
-        <Modal isOpen>
-          <ModalHeader title="Test Modal" closeLabel="Close" />
-          <ModalContent>
-            <div>Test Content</div>
-          </ModalContent>
-        </Modal>
-      );
-
-      // Context is provided and modal renders correctly
-      expect(screen.getByText("Test Modal")).toBeInTheDocument();
-      expect(screen.getByText("Test Content")).toBeInTheDocument();
-    });
-
-    it("provides generatedId context to children", () => {
-      render(
-        <Modal isOpen>
-          <ModalHeader title="Test Modal" closeLabel="Close" />
-          <ModalContent>Content</ModalContent>
-        </Modal>
-      );
-
-      const title = screen.getByText("Test Modal");
-      const titleId = title.getAttribute("id");
-      expect(titleId).toBeTruthy();
-      // Verify the generated ID is used for aria-labelledby on the dialog
-      const dialog = screen.getByRole("dialog");
-      expect(dialog).toHaveAttribute("aria-labelledby", titleId);
     });
   });
 

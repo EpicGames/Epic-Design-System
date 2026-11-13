@@ -1,7 +1,7 @@
 import { cx } from "classix";
 import { solid, ghost } from "../Button/variants";
 // `iconButtonClasses`'s `iconColor` variant must be emitted after `solid` /
-// `ghost` so its `color` wins the equal-specificity tie against theirs —
+// `ghost` so its `color` wins the equal-specificity tie against theirs,
 // overriding the variant's default color is the whole point of `iconColor`.
 import { iconButtonClasses, type Variants } from "./IconButton.css";
 // This import must still follow the raw `./IconButton.css` module above it, so
@@ -53,7 +53,7 @@ export interface IconButtonConstruction {
    * the icon-only `width` and `paddingInline` compound variant that
    * `base/Button` applies for every size.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as a
+   * Returns a multi-class string: apply it to `className`, never use it as a
    * CSS selector. Use `iconButtonClasses` for selector-safe single class
    * names.
    */
@@ -79,7 +79,7 @@ export interface IconButtonConstruction {
  * - An accessible name is required: `IconButton` renders only an icon, so
  *   there is no visible label to associate one with. `base/Button` accepts
  *   any of `aria-label`, `aria-labelledby`, `data-tooltip-trigger` (set by
- *   wrapping in a `Tooltip`), or `aria-hidden` — dev-warns otherwise.
+ *   wrapping in a `Tooltip`), or `aria-hidden`, dev-warns otherwise.
  * - While loading, `aria-disabled="true"` is set and `aria-label` is replaced
  *   with the loading label.
  *
@@ -97,7 +97,7 @@ export interface IconButtonConstruction {
  *
  * ## Not covered
  *
- * `loadingIndicator` positions the spinner but does not describe it —
+ * `loadingIndicator` positions the spinner but does not describe it,
  * `IndicatorCircular` supplies its own markup and classes, and has no
  * contract in this change. There is no `label` slot: `IconButtonProps`
  * carries no `children`, so `base/Button` never applies its `label` class.

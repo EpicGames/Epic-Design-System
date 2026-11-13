@@ -1,7 +1,8 @@
 "use client";
 
 import React, { lazy, Suspense, type ComponentType } from "react";
-import { DirectionProvider } from "@radix-ui/react-direction";
+import { DirectionProvider as RadixDirectionProvider } from "@radix-ui/react-direction";
+import { EDSDirectionProvider } from "../internal/direction";
 import { lowDensityThemeClass } from "../theme/lowDensity.css";
 import { highDensityThemeClass } from "../theme/highDensity.css";
 import {
@@ -54,7 +55,11 @@ export const EDSProvider = ({
   noI18nProvider,
 }: EDSProviderProps) => {
   if (dir)
-    children = <DirectionProvider dir={dir}>{children}</DirectionProvider>;
+    children = (
+      <EDSDirectionProvider dir={dir}>
+        <RadixDirectionProvider dir={dir}>{children}</RadixDirectionProvider>
+      </EDSDirectionProvider>
+    );
 
   let densityMode: "low" | "high" | null = null;
   const themeClasses = themeClass?.split(" ");

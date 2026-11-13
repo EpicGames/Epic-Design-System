@@ -14,7 +14,7 @@ import {
 export interface TabsClasses {
   /** The outermost element's static class. */
   wrapper: string;
-  /** Applied to whichever element is `Tabs`' outer boundary — see `tabsConstruction`'s `root` for which one. */
+  /** Applied to whichever element is `Tabs`' outer boundary, see `tabsConstruction`'s `root` for which one. */
   root: string;
   /** The tablist row's own recipe base class. */
   list: string;
@@ -24,7 +24,7 @@ export interface TabsClasses {
     center: string;
     end: string;
   };
-  /** `list`'s scroll-enablement variant classes — `false` still carries the overflow/scrollbar styles used when scrolling is enabled. */
+  /** `list`'s scroll-enablement variant classes: `false` still carries the overflow/scrollbar styles used when scrolling is enabled. */
   disableScroll: {
     true: string;
     false: string;
@@ -37,7 +37,7 @@ export interface TabsClasses {
     md: string;
     sm: string;
   };
-  /** The element positioning one scroll button — base variant classes only, not its `dir`/`side` compound refinements. */
+  /** The element positioning one scroll button, base variant classes only, not its `dir`/`side` compound refinements. */
   scrollButtonContainer: {
     dir: {
       ltr: string;
@@ -66,9 +66,9 @@ const scrollButtonContainerVariants = scrollButtonContainer.classNames.variants;
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
  * selector. `scrollButtonContainer`'s compound `dir`×`side` refinements have
- * no name of their own — apply `tabsConstruction.scrollButtonContainer`'s
+ * no name of their own, apply `tabsConstruction.scrollButtonContainer`'s
  * resolved multi-class string to get them. `align`'s and `columnGap`'s base
- * recipe class, and `list` alone, are similarly partial — for the resolved
+ * recipe class, and `list` alone, are similarly partial, for the resolved
  * multi-class string, use `tabsConstruction` instead.
  */
 export const tabsClasses: TabsClasses = {

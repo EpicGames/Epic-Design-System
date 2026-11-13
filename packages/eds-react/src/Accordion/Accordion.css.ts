@@ -17,6 +17,9 @@ export const headerButton = style([
     cursor: "pointer",
     flexWrap: "nowrap",
     position: "relative", // for focus indicator
+    transitionProperty: "background-color",
+    transitionDuration: themeVars.animation.hover.lg,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       [`${root.classNames.variants.disabled.false} &:focus-visible::before`]: {
         content: "''",

@@ -1,6 +1,6 @@
 /**
  * The last single-class `font-weight` rule, across `document.styleSheets`,
- * whose selector is one of `classNames` — the rule that wins on an element
+ * whose selector is one of `classNames`, the rule that wins on an element
  * carrying all of them. Test-only.
  *
  * Reads the stylesheets directly instead of `getComputedStyle`: the shared test

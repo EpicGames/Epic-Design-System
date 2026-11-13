@@ -264,36 +264,6 @@ describe("Radio description", () => {
   });
 });
 
-describe("Radio size", () => {
-  it("applies distinct classNames for lg vs default md size via the group", () => {
-    // RadioGroup clones children and forces the group's size onto them,
-    // so a Radio's own `size` prop is ignored inside a group. Set the size
-    // at the group level to observe the class change.
-    const { unmount } = renderControlled(
-      <RadioGroup value="default" size="lg">
-        <Radio value="default" label="Option" />
-      </RadioGroup>
-    );
-    const lgClass = screen.getByRole("radio").className;
-    unmount();
-    renderControlled(
-      <RadioGroup value="default">
-        <Radio value="default" label="Option" />
-      </RadioGroup>
-    );
-    expect(lgClass).not.toBe(screen.getByRole("radio").className);
-  });
-
-  it("renders with lg size and description", () => {
-    renderControlled(
-      <RadioGroup value="default">
-        <Radio value="default" label="Option" description="Desc" size="lg" />
-      </RadioGroup>
-    );
-    expect(screen.getByText("Desc")).toBeInTheDocument();
-  });
-});
-
 describe("radioGroupConstruction conformance", () => {
   const sizes = ["lg", "md", "sm"] as const;
 

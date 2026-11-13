@@ -35,7 +35,7 @@ export const alertInlineClasses = recipe({
     // Low-emphasis status compound variants.
     //
     // The base palette-alpha token values stay in place so the Launcher CEF
-    // runtime (which does not parse CSS `color-mix()` — see the workaround in
+    // runtime (which does not parse CSS `color-mix()`, see the workaround in
     // `theme/internalTokens.css.ts`) still renders the dark-mode-tuned border
     // and tint. Browsers that support `color-mix()` (Chrome 111+, Firefox 113+,
     // Safari 16.2+) get a theme-aware override derived from the same status
@@ -245,6 +245,12 @@ export const link = style({
   fontWeight: themeVars.font.weight.regular,
   textDecoration: "underline",
   selectors: {
+    // `Link` keeps a transparent underline at rest in an equally specific class, so
+    // the winner would depend on CSS load order; the root ancestor out-specifies it.
+    [`${alertInlineClasses.classNames.base} &`]: {
+      textDecorationLine: "underline",
+      textDecorationColor: "currentColor",
+    },
     [`&:hover`]: {
       textDecoration: "underline",
     },

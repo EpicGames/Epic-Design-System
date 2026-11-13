@@ -54,6 +54,9 @@ export const input = style([
     borderRadius: themeVars.size.borderRadius.full,
     background: themeVars.color.background.fill.input,
     color: themeVars.color.foreground.primary,
+    transitionProperty: "border-color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
 
     selectors: {
       "&:not(:disabled)": {

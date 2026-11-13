@@ -1,7 +1,9 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import { useDirection as useRadixDirection } from "@radix-ui/react-direction";
 import { VisuallyHidden } from "../base/VisuallyHidden";
 import { useLocalization } from "../internal/useLocalization";
+import { useEDSDirection } from "../internal/direction";
 import { EDSProvider } from "./EDSProvider";
 
 const LocalizedLink: React.FC<{ externalLabel?: string }> = props => {
@@ -64,5 +66,31 @@ describe("useLocalization tests", () => {
       </EDSProvider>
     );
     expect(harness.externalLabel).toHaveTextContent(propLabel);
+  });
+});
+
+describe("EDSProvider direction", () => {
+  const DirectionProbe = () => {
+    const edsDir = useEDSDirection();
+    const radixDir = useRadixDirection();
+    return <span data-testid="probe">{`${edsDir}/${radixDir}`}</span>;
+  };
+
+  it("provides dir to both the EDS and the Radix direction context", () => {
+    render(
+      <EDSProvider dir="rtl" themeClass={null} noI18nProvider={true}>
+        <DirectionProbe />
+      </EDSProvider>
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent("rtl/rtl");
+  });
+
+  it("defaults to ltr without dir", () => {
+    render(
+      <EDSProvider themeClass={null} noI18nProvider={true}>
+        <DirectionProbe />
+      </EDSProvider>
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent("ltr/ltr");
   });
 });

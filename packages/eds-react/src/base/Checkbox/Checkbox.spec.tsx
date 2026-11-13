@@ -18,7 +18,7 @@ it("should call `onChange` prop", () => {
   expect(onChange).toHaveBeenCalled();
 });
 
-// See https://github.com/radix-ui/primitives/blob/004bcdc2d4affa5856d37c82ce278dc700d652f2/packages/react/checkbox/src/Checkbox.test.tsx#L123
+// Adapted from radix-ui/primitives' Checkbox tests (packages/react/checkbox/src/Checkbox.test.tsx).
 function CheckboxTest(props: React.ComponentProps<typeof Checkbox>) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {

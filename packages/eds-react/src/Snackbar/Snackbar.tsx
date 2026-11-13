@@ -82,18 +82,22 @@ export const Snackbar = React.forwardRef<HTMLLIElement, SnackbarProps>(
     if (icon && status !== "neutral")
       logger.error("`icon` prop is ignored if `status` is " + status + ".");
 
-    const snackbarInnerRef = React.useRef<HTMLDivElement>(null);
     const [snackbarInnerHeight, setSnackbarInnerHeight] =
       React.useState<number>(0);
 
-    // Measure content height after initial render.
-    React.useEffect(() => {
-      if (snackbarInnerRef.current)
-        setSnackbarInnerHeight(
-          snackbarInnerRef.current.getBoundingClientRect().height +
-            parseInt(dimension_px_16) // To be able to have the gap between snackbars (with margin-bottom)
-        );
-    }, []);
+    // Measure content height when the content node attaches. Radix Toast may
+    // render the root's content one or more commits after this component
+    // mounts (it registers its viewport in a transition), so a one-shot mount
+    // effect can run before the node exists and leave the height at 0.
+    const measureSnackbarInner = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        if (node)
+          setSnackbarInnerHeight(
+            node.getBoundingClientRect().height + parseInt(dimension_px_16) // To be able to have the gap between snackbars (with margin-bottom)
+          );
+      },
+      []
+    );
 
     const statusIcon = {
       neutral: (icon &&
@@ -153,7 +157,7 @@ export const Snackbar = React.forwardRef<HTMLLIElement, SnackbarProps>(
         data-testid="eds-snackbar"
       >
         <Stack
-          ref={snackbarInnerRef}
+          ref={measureSnackbarInner}
           justify="space-between"
           direction="row"
           _gapVar={themeVars.feedback.gap}

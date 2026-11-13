@@ -200,6 +200,12 @@ export const actionLink = style({
   fontWeight: themeVars.font.weight.medium,
   paddingBlockStart: themeVars.feedback.padding.message,
   selectors: {
+    // `Link` keeps a transparent underline at rest in an equally specific class, so
+    // the winner would depend on CSS load order; the root ancestor out-specifies it.
+    [`${root} &`]: {
+      textDecorationLine: "underline",
+      textDecorationColor: "currentColor",
+    },
     [`&:focus-visible`]: {
       textDecoration: "underline",
     },

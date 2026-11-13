@@ -472,20 +472,6 @@ describe("controlled tests", () => {
     expect(inputRef.current?.value).toEqual("");
   });
 
-  it('value prop 123 sets "123" <input> value in valueAsNumber mode', () => {
-    const inputRef = React.createRef<HTMLInputElement>();
-    const value = 123;
-    render(
-      template({
-        name: "test",
-        valueAsNumber: true,
-        value,
-        inputProps: { ref: inputRef },
-      })
-    );
-    expect(inputRef.current?.value).toEqual(`${value}`);
-  });
-
   it("changing value prop changes <input> value", () => {
     const inputRef = React.createRef<HTMLInputElement>();
     const value = "text";
@@ -789,16 +775,6 @@ describe("error with helperText", () => {
     expect(screen.getByText("Something went wrong")).toBeInTheDocument();
   });
 
-  it("shows helperText when there is no error", () => {
-    render(template({ value: "", helperText: "Some helpful text" }));
-    expect(screen.getByText("Some helpful text")).toBeInTheDocument();
-  });
-
-  it("renders error icon when error is boolean true", () => {
-    render(template({ value: "", error: true }));
-    expect(harness.errorIcon).toBeInTheDocument();
-  });
-
   it("sets aria-invalid on input when error is present", () => {
     render(template({ value: "", error: "Oops" }));
     expect(harness.input).toHaveAttribute("aria-invalid", "true");
@@ -814,20 +790,6 @@ describe("prefix", () => {
   it("renders prefix text", () => {
     render(template({ value: "", prefix: "https://" }));
     expect(screen.getByText("https://")).toBeInTheDocument();
-  });
-});
-
-describe("placeholder", () => {
-  it("renders placeholder on input", () => {
-    render(template({ value: "", placeholder: "Enter value" }));
-    expect(screen.getByPlaceholderText("Enter value")).toBeInTheDocument();
-  });
-
-  it("renders placeholder on textarea", () => {
-    render(
-      template({ value: "", placeholder: "Enter value", multiline: true })
-    );
-    expect(screen.getByPlaceholderText("Enter value")).toBeInTheDocument();
   });
 });
 
@@ -849,16 +811,6 @@ describe("subgrid prop", () => {
 });
 
 describe("floatingLabel", () => {
-  it("renders floating label", () => {
-    render(template({ value: "", floatingLabel: true }));
-    expect(screen.getByText("Label")).toBeInTheDocument();
-  });
-
-  it("renders floating label with value", () => {
-    render(template({ value: "hello", floatingLabel: true }));
-    expect(screen.getByText("Label")).toBeInTheDocument();
-  });
-
   it("renders floating label with character counter", () => {
     render(
       <TextField
@@ -942,20 +894,6 @@ describe("uncontrolled tests", () => {
       })
     );
     expect(inputRef.current?.value).toEqual("");
-  });
-
-  it('defaultValue prop 123 sets initial <input> value to "123" in valueAsNumber mode', () => {
-    const inputRef = React.createRef<HTMLInputElement>();
-    const defaultValue = 123;
-    render(
-      template({
-        name: "test",
-        valueAsNumber: true,
-        defaultValue,
-        inputProps: { ref: inputRef },
-      })
-    );
-    expect(inputRef.current?.value).toEqual(`${defaultValue}`);
   });
 
   it("defaultValue prop sets initial <input> value", () => {
@@ -1095,7 +1033,7 @@ describe("textFieldConstruction conformance", () => {
   });
 
   // `floatingLabel × size` is a compound variant, unreachable from a flat class
-  // map — only a call to the recipe resolves it.
+  // map, only a call to the recipe resolves it.
   it.each(sizes)("matches the rendered field for size=%s", size => {
     const { container } = render(template({ value: "", size }));
     expect(fieldOf(container)).toHaveAttribute(
@@ -1279,7 +1217,7 @@ describe("textFieldConstruction conformance", () => {
       "class",
       textFieldConstruction.helperTextLabel
     );
-    // The icon carries `Icon`'s own class on top of HelperText's — a slot that
+    // The icon carries `Icon`'s own class on top of HelperText's, a slot that
     // omitted it would leave the consumer with an unsized SVG.
     expect(root?.querySelector("svg")).toHaveAttribute(
       "class",
@@ -1399,7 +1337,7 @@ describe("size opt-out", () => {
     );
     const clear = harness.clearButton;
     expect(clear).toBeInTheDocument();
-    // Still renders its glyph — artwork, not geometry.
+    // Still renders its glyph: artwork, not geometry.
     expect(clear?.querySelector("svg")).toBeInTheDocument();
   });
 

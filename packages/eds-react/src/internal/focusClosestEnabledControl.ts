@@ -40,8 +40,8 @@ const focusContainerOnce = (container: HTMLElement) => {
  * control is skipped rather than ending the search. When none has one, focus
  * falls back to the container so the user keeps their place in the document.
  *
- * Runs against the pre-removal DOM — it is called from the removal handler,
- * before React re-renders — hence the index rather than a node.
+ * Runs against the pre-removal DOM, it is called from the removal handler,
+ * before React re-renders, hence the index rather than a node.
  */
 export const focusClosestEnabledControl = (
   containerRef: React.RefObject<HTMLElement | null>,

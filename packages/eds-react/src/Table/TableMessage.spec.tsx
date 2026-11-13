@@ -65,19 +65,8 @@ describe("TableMessage", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
-  it("renders with icon and iconIllustrationProps", () => {
-    render(
-      <TableMessage
-        icon={MockIcon}
-        iconIllustrationProps={{ className: "custom-icon" }}
-        title="Info"
-      />
-    );
-    expect(screen.getByTestId("mock-icon")).toBeInTheDocument();
-  });
-
   it("renders an empty TableMessage without crashing", () => {
-    // With no props there is no title, message, or icon — the component
+    // With no props there is no title, message, or icon, the component
     // should still mount. Asserting .not.toThrow() + an empty textContent
     // is stronger than firstChild (which is trivially present).
     expect(() => render(<TableMessage />)).not.toThrow();

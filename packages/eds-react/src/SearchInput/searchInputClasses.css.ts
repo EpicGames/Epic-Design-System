@@ -42,8 +42,8 @@ const rootVariants = searchInput.classNames.variants;
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class strings to apply to `className` —
- * including the reset and typography classes composed into `input` — use
+ * selector. For the resolved multi-class strings to apply to `className`,
+ * including the reset and typography classes composed into `input`, use
  * `searchInputConstruction` instead.
  */
 export const searchInputClasses: SearchInputClasses = {

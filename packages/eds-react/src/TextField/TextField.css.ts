@@ -70,6 +70,9 @@ export const field = recipe({
       borderColor: themeVars.color.border.strong.default,
       cursor: "text",
       backgroundColor: themeVars.color.background.fill.input,
+      transitionProperty: "border-color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       selectors: {
         "&:has(:is(input, textarea):focus-visible)": {
           outline: `${themeVars.size.borderWidth.focus} solid ${themeVars.color.border.focus.default}`,

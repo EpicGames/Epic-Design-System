@@ -18,7 +18,7 @@ const headerButton = headerButtonStyle.split(" ")[0];
 
 // There is no `header` entry: `header` composes only `resetStyles` and adds
 // no rules of its own, so Vanilla Extract prunes it to `resetStyles`'
-// classes verbatim — there is no Accordion-specific class to extract. Use
+// classes verbatim, there is no Accordion-specific class to extract. Use
 // `accordionConstruction.header` for the heading element's complete value.
 
 export interface AccordionClasses {
@@ -63,9 +63,9 @@ export interface AccordionClasses {
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class strings to apply to `className` —
+ * selector. For the resolved multi-class strings to apply to `className`,
  * including the classes `Accordion` composes from `base/Accordion`, `Stack`,
- * `Text`, and `Icon` — use `accordionConstruction` instead.
+ * `Text`, and `Icon`, use `accordionConstruction` instead.
  */
 export const accordionClasses: AccordionClasses = {
   root: root.classNames.base,

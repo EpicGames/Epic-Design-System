@@ -38,7 +38,7 @@ export default {
       composite: false,
     }),
     babel({
-      // "bundled" — the React Compiler only emits `_c()` imports from
+      // "bundled", the React Compiler only emits `_c()` imports from
       // `react-compiler-runtime`, not standard Babel helpers, so "runtime" is unnecessary.
       babelHelpers: "bundled",
       extensions: [".js", ".ts", ".tsx"],

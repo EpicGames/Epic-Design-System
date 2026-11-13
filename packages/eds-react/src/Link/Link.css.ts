@@ -1,7 +1,7 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { calc } from "@vanilla-extract/css-utils";
 import type { RecipeVariants } from "@vanilla-extract/recipes";
-import { globalStyle } from "@vanilla-extract/css";
+import { generateIdentifier, globalStyle } from "@vanilla-extract/css";
 import { themeVars } from "../theme";
 import { textClasses } from "../Text/Text.css";
 import * as paragraphClasses from "../Text/variant-styles/paragraph.css";
@@ -15,6 +15,13 @@ export const linkFontSizes = {
   sm: themeVars.typography.text.size["sm"],
 };
 
+/**
+ * Marks the icon `Link` renders from its own `icon` prop. `Icon.css.ts` keys
+ * the inline-icon alignment on it, so an icon nested anywhere else in a link's
+ * children (a `Button`'s, a `Tag`'s) renders as it does outside the link.
+ */
+export const linkIconSlot = generateIdentifier("linkIcon");
+
 export const linkClasses = recipe({
   base: [
     baseStyles,
@@ -23,11 +30,16 @@ export const linkClasses = recipe({
       alignItems: "center",
       position: "relative", // For focus highlight and touch target absolute positioning
       maxWidth: "fit-content",
+      textDecorationLine: "underline",
+      textDecorationColor: "transparent",
       textUnderlineOffset: themeVars.size.dimension[3],
+      transitionProperty: "color, text-decoration-color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       selectors: {
         "&:hover": {
           cursor: "pointer",
-          textDecoration: "underline",
+          textDecorationColor: "currentColor",
         },
         "&:focus-visible": {
           // We use outline instead of border so we need to adjust the radius based on outline width and offset
@@ -40,7 +52,19 @@ export const linkClasses = recipe({
           outlineStyle: "solid",
           outlineWidth: themeVars.size.borderWidth.focus,
           outlineOffset: themeVars.size.dimension[4],
-          textDecoration: "none", // To hide it from inline link
+          textDecorationLine: "none", // To hide it from inline link
+        },
+      },
+      "@media": {
+        // Forced colours replace a transparent underline colour with a system colour, so
+        // the line itself has to toggle there.
+        "(forced-colors: active)": {
+          textDecorationLine: "none",
+          selectors: {
+            "&:hover:not(:focus-visible)": {
+              textDecorationLine: "underline",
+            },
+          },
         },
       },
     },
@@ -160,7 +184,8 @@ const inlineLinkSelector = `:where(h1, h2, h3, h4, h5, h6, p, span, ul:not(.${no
 // Inline link styles
 globalStyle(inlineLinkSelector, {
   display: "inline",
-  textDecoration: "underline",
+  textDecorationLine: "underline",
+  textDecorationColor: "currentColor",
   fontFamily: "inherit",
   fontWeight: "inherit",
   lineHeight: "inherit",

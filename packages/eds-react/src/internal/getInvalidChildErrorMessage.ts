@@ -46,8 +46,7 @@ export const getInvalidChildErrorMessage = (
   } else {
     // Handle React elements with wrong type
     const childType = child.type as
-      | string
-      | (React.ComponentType & { displayName?: string });
+      string | (React.ComponentType & { displayName?: string });
 
     if (typeof childType === "string") {
       receivedType = childType;

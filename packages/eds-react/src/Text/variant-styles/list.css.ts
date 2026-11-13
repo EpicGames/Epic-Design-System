@@ -49,7 +49,7 @@ export const listMD = style([baseList, listMDRamp]);
 export const listSM = style([baseList, listSMRamp]);
 export const listXS = style([baseList, listXSRamp]);
 
-/** See `headingRamps` — the selector-safe single class per list ramp. */
+/** See `headingRamps`: the selector-safe single class per list ramp. */
 export const listRamps = {
   list2XL: list2XLRamp,
   listXL: listXLRamp,

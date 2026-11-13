@@ -46,7 +46,7 @@ export const useSideNavNavigation = (): UseSideNavNavigationReturn => {
   const registerItem = React.useCallback(
     (index: number, el: HTMLElement) => {
       mountedItemsRef.current.set(index, el);
-      // Re-anchor only when the active item is missing — otherwise a newly
+      // Re-anchor only when the active item is missing, otherwise a newly
       // mounting item would steal the anchor from an item the user is already
       // interacting with.
       setActiveItemIndex(prev => {
@@ -68,7 +68,7 @@ export const useSideNavNavigation = (): UseSideNavNavigationReturn => {
     setActiveItemIndex(prev => (prev === index ? -1 : prev));
   }, []);
 
-  // Fallback for the "active unmounted, nothing new mounted" case — the
+  // Fallback for the "active unmounted, nothing new mounted" case, the
   // registerItem path would otherwise never run, leaving the nav with no
   // tabbable item.
   React.useEffect(() => {

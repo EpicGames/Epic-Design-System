@@ -7,46 +7,22 @@ import { type PolymorphicProps } from "../internal/htmlProps";
 import { overrideProps } from "../internal/overrideProps";
 import { useLocalization } from "../internal/useLocalization";
 import { DevConsole } from "../internal/devConsole";
+import { VisuallyHidden } from "../base/VisuallyHidden";
+import type { CounterOwnProps } from "./CounterOwnProps";
+import { CounterSizeMap } from "./counterSizeMap";
 
 const logger = new DevConsole("Counter");
-import { VisuallyHidden } from "../base/VisuallyHidden";
-import { counterOwnClasses, type Variants } from "./counterConstruction";
+import { counterOwnClasses } from "./counterConstruction";
 
 const defaultElement = "div";
 type DefaultElement = typeof defaultElement;
 
-const sizeMap: Record<NonNullable<Variants["size"]>, number> = {
-  lg: 24,
-  md: 20,
-  sm: 16,
-};
-
 export type CounterProps<C extends React.ElementType = DefaultElement> =
   PolymorphicProps<
     C,
-    {
-      /** The value. */
-      value: number | string;
-      /** The Counter will be rendered relative to this node. */
-      children?: React.ReactElement;
+    CounterOwnProps<React.ReactElement, React.ReactNode> & {
       /** Calculate a custom position (default position is top right). */
       calculatePosition?: (children: HTMLElement) => React.CSSProperties;
-      /** Hidden label to be displayed for screen readers when using the dot variant. */
-      dotLabel?: React.ReactNode;
-      /**
-       * Size
-       * @default "md"
-       */
-      size?: Variants["size"];
-      /** Display a box-shadow. */
-      shadow?: boolean;
-      /** Display only a dot without visible value. */
-      dot?: boolean;
-      /**
-       * Variant.
-       * @default "primary"
-       **/
-      variant?: Variants["variant"];
     }
   >;
 
@@ -83,12 +59,14 @@ export const Counter: <C extends React.ElementType = DefaultElement>(
 
   const childrenRef = React.useRef<HTMLElement>(null);
 
+  /* eslint-disable react-hooks/refs -- mergeRefs only composes the refs into a callback ref; neither is read during render */
   const childrenWithRef = overrideProps(children, {
     ref: mergeRefs(
       childrenRef,
       (children?.props as { ref?: React.Ref<HTMLElement> })?.ref
     ),
   });
+  /* eslint-enable react-hooks/refs */
   const [position, setPosition] = React.useState<React.CSSProperties>({});
 
   // Using layout effect to avoid rendering the counter at wrong position.
@@ -103,7 +81,7 @@ export const Counter: <C extends React.ElementType = DefaultElement>(
         const overflow = 4;
         return {
           insetBlockStart: `-${overflow}px`,
-          insetInlineStart: `${childWidth - sizeMap[size] + overflow}px`,
+          insetInlineStart: `${childWidth - CounterSizeMap[size] + overflow}px`,
         };
       };
       setPosition(

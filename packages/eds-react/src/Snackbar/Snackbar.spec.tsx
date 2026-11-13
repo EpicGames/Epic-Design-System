@@ -42,13 +42,6 @@ const Wrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 describe("Snackbar status variants", () => {
-  it("renders neutral status by default", () => {
-    render(<Snackbar message="Hello" closeLabel="Close" />, {
-      wrapper: Wrapper,
-    });
-    expect(screen.getByText("Hello")).toBeInTheDocument();
-  });
-
   it("renders with title", () => {
     render(<Snackbar message="Body" title="Title" closeLabel="Close" />, {
       wrapper: Wrapper,
@@ -294,7 +287,7 @@ describe("Snackbar animation callbacks", () => {
     );
     const snackbar = screen.getByTestId("eds-snackbar");
     // Without an onCloseAnimationEnd prop the component must not throw
-    // when the close animation ends — the generic handler still fires.
+    // when the close animation ends, the generic handler still fires.
     expect(() =>
       fireEvent.animationEnd(snackbar, { animationName: "shrink" })
     ).not.toThrow();
@@ -399,7 +392,7 @@ describe("Snackbar auto-dismiss timer lifecycle", () => {
   });
 
   afterEach(() => {
-    // Drop anything still queued rather than running it — running a leaked timer
+    // Drop anything still queued rather than running it, running a leaked timer
     // here would move the failure into an unrelated test.
     jest.clearAllTimers();
     jest.useRealTimers();
@@ -556,4 +549,90 @@ describe("SnackbarProvider dispatchers", () => {
       expect(screen.getByText(`${status} message`)).toBeInTheDocument();
     }
   );
+});
+
+// Radix Toast registers its viewport in a transition, so a snackbar shown
+// during the first render gets its content one commit late. jsdom has no
+// layout, so the content height is stubbed and the tests assert the root's
+// inline height, which must reflect it however late the content appears.
+describe("Snackbar content height on first render", () => {
+  const CONTENT_HEIGHT = 106;
+  const expectedHeight = `${CONTENT_HEIGHT + 16}px`; // content + stacking gap
+
+  let rectSpy: jest.SpyInstance;
+  beforeEach(() => {
+    rectSpy = jest
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({
+        height: CONTENT_HEIGHT,
+        width: 300,
+        top: 0,
+        left: 0,
+        bottom: CONTENT_HEIGHT,
+        right: 300,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      });
+  });
+  afterEach(() => {
+    rectSpy.mockRestore();
+  });
+
+  it("lays out a snackbar dispatched with useSnackbar() from a mount effect", async () => {
+    const DispatchOnMount = () => {
+      const snackbar = useSnackbar();
+      React.useEffect(() => {
+        snackbar.warning({
+          title: "Warning!",
+          message: "Shown on mount",
+          closeLabel: "Close",
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, []);
+      return null;
+    };
+
+    render(<DispatchOnMount />, { wrapper: Wrapper });
+
+    const snackbar = await screen.findByTestId("eds-snackbar");
+    expect(snackbar).toHaveStyle({ height: expectedHeight });
+  });
+
+  it("lays out a declarative Snackbar rendered from state set in a mount effect", async () => {
+    const RenderAfterMount = () => {
+      const [open, setOpen] = React.useState(false);
+      React.useEffect(() => setOpen(true), []);
+      return open ? (
+        <Snackbar message="Shown on mount" title="Info" closeLabel="Close" />
+      ) : null;
+    };
+
+    render(<RenderAfterMount />, { wrapper: Wrapper });
+
+    const snackbar = await screen.findByTestId("eds-snackbar");
+    expect(snackbar).toHaveStyle({ height: expectedHeight });
+  });
+
+  it("lays out a snackbar dispatched after the page has settled", async () => {
+    const DispatchOnClick = () => {
+      const snackbar = useSnackbar();
+      return (
+        <button
+          type="button"
+          onClick={() =>
+            snackbar.warning({ message: "Shown on click", closeLabel: "Close" })
+          }
+        >
+          Trigger
+        </button>
+      );
+    };
+
+    render(<DispatchOnClick />, { wrapper: Wrapper });
+    await userEvent.click(screen.getByText("Trigger"));
+
+    const snackbar = await screen.findByTestId("eds-snackbar");
+    expect(snackbar).toHaveStyle({ height: expectedHeight });
+  });
 });

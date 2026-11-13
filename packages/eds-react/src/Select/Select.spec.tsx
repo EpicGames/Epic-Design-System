@@ -123,19 +123,19 @@ describe("typeahead tests", () => {
 
     await userEvent.keyboard("[Tab]");
 
-    // First "T" — matches "The cosmos awaits" (index 0)
+    // First "T": matches "The cosmos awaits" (index 0)
     await userEvent.keyboard("T");
     expect(
       screen.getByRole("option", { name: "The cosmos awaits" })
     ).toHaveAttribute("data-focus", "true");
 
-    // Second "T" — cycles to "The ash of stellar alchemy" (index 5)
+    // Second "T": cycles to "The ash of stellar alchemy" (index 5)
     await userEvent.keyboard("T");
     expect(
       screen.getByRole("option", { name: "The ash of stellar alchemy" })
     ).toHaveAttribute("data-focus", "true");
 
-    // Third "T" — skips disabled "The universe vastness..." and wraps to "The cosmos awaits"
+    // Third "T": skips disabled "The universe vastness..." and wraps to "The cosmos awaits"
     await userEvent.keyboard("T");
     expect(
       screen.getByRole("option", {
@@ -176,23 +176,6 @@ describe("typeahead tests", () => {
     await userEvent.keyboard("C");
 
     expect(harness.list).not.toBeInTheDocument();
-  });
-
-  it("typeahead skips disabled options", async () => {
-    render(template(null));
-
-    await userEvent.keyboard("[Tab]");
-
-    // Type "T" three times — should cycle through non-disabled T options and skip the disabled one
-    await userEvent.keyboard("T");
-    await userEvent.keyboard("T");
-    await userEvent.keyboard("T");
-
-    expect(harness.list).toBeInTheDocument();
-    // Should wrap back to first T match, skipping disabled "The universe vastness..."
-    expect(
-      screen.getByRole("option", { name: "The cosmos awaits" })
-    ).toHaveAttribute("data-focus", "true");
   });
 });
 

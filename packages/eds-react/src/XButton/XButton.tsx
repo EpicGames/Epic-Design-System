@@ -10,26 +10,14 @@ import {
   UiXIconXS,
   UiXIcon2XS,
 } from "../internal/XIcon";
-import { xButtonOwnClasses, type Variants } from "./xButtonConstruction";
+import { xButtonOwnClasses } from "./xButtonConstruction";
+import type { XButtonOwnProps } from "./XButtonOwnProps";
 
 const defaultElement = "button";
 type DefaultElement = typeof defaultElement;
 
 export type XButtonProps<C extends React.ElementType = DefaultElement> =
-  PolymorphicProps<
-    C,
-    Omit<Variants, "size"> & {
-      disabled?: boolean;
-      /**
-       * Size. Pass `false` to remove the built-in size styles so they can be
-       * driven responsively via `className`. The icon still renders, at the
-       * default size's artwork, for you to scale.
-       * @default "sm"
-       */
-      size?: Variants["size"] | false;
-    },
-    "children"
-  >;
+  PolymorphicProps<C, XButtonOwnProps, "children">;
 
 // @ts-ignore Type annotation needed for polymorphic props but incompatible with forwardRef return type
 export const XButton: <C extends React.ElementType = DefaultElement>(

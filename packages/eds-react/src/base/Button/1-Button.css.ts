@@ -20,7 +20,7 @@ export const baseButtonClasses = recipe({
     textDecoration: "none",
     paddingBlock: 0,
     selectors: {
-      // Focus ring — always in DOM, shown on :focus-visible
+      // Focus ring: always in DOM, shown on :focus-visible
       "&::before": {
         content: "",
         position: "absolute",

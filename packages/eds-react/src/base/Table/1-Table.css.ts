@@ -21,6 +21,9 @@ export const th = style([
     padding: `0 ${themeVars.table.paddingStartEnd.cell}`,
     textAlign: "start",
     position: "relative", // For focus highlight absolute positioning
+    transitionProperty: "background-color",
+    transitionDuration: themeVars.animation.hover.lg,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&&": {
         backgroundColor: themeVars.color.background.fill.transparent.default,
@@ -114,6 +117,9 @@ export const td = style({
   outline: "none",
   position: "relative", // For focus highlight absolute positioning
   padding: `${themeVars.table.paddingTopBottom.bodyCell} ${themeVars.table.paddingStartEnd.cell}`,
+  transitionProperty: "background-color",
+  transitionDuration: themeVars.animation.hover.lg,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
   selectors: {
     [`${tbody.classNames.variants.size.lg} &`]: {
       paddingTop: themeVars.size.dimension[20],

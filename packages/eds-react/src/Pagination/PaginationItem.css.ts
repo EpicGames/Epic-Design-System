@@ -4,6 +4,17 @@ import { themeVars } from "../theme";
 import { uiMD } from "../Text/variant-styles/ui.css";
 import { linkForPagination } from "../internal/specialCases.css";
 
+/** Lets a page button grow to fit its label, keeping `minWidth` as its smallest size. */
+const growingPageStyle = (minWidth: string, paddingInline: string) => ({
+  selectors: {
+    "&&": {
+      width: "auto",
+      minWidth,
+      paddingInline,
+    },
+  },
+});
+
 export const root = recipe({
   base: [
     uiMD,
@@ -125,6 +136,26 @@ export const root = recipe({
         lineHeight: themeVars.action.area["3xl"],
       },
     },
+    {
+      variants: {
+        size: "md",
+        type: "page",
+      },
+      style: growingPageStyle(
+        themeVars.action.area["4xl"],
+        themeVars.size.dimension[8]
+      ),
+    },
+    {
+      variants: {
+        size: "sm",
+        type: "page",
+      },
+      style: growingPageStyle(
+        themeVars.action.area["3xl"],
+        themeVars.size.dimension[6]
+      ),
+    },
   ],
   variants: {
     selected: {
@@ -161,7 +192,7 @@ export const root = recipe({
       page: {
         selectors: {
           "&&": {
-            padding: 0,
+            paddingBlock: 0,
           },
         },
       },

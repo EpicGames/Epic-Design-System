@@ -15,6 +15,9 @@ export const root = recipe({
     display: "inline-block",
     position: "relative",
     borderRadius: themeVars.feedback.radius.object.lg,
+    transitionProperty: "background-color",
+    transitionDuration: themeVars.animation.hover.lg,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
   },
   variants: {
     variant: {
@@ -163,6 +166,9 @@ export const imageContainer = recipe({
           calc.multiply(themeVars.feedback.padding.md, 2)
         ),
         padding: themeVars.feedback.padding.md,
+        transitionProperty: "background-color",
+        transitionDuration: themeVars.animation.hover.lg,
+        transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
         selectors: {
           [`${root.classNames.variants.variant.ghost} &`]: {
             backgroundColor: themeVars.color.background.fill.faint,
@@ -198,6 +204,9 @@ globalStyle(`${imageContainer.classNames.variants.imageMode.single} img`, {
   objectFit: "cover",
   width: "100%",
   height: "100%",
+  transitionProperty: "filter",
+  transitionDuration: themeVars.animation.hover.lg,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
 });
 globalStyle(
   `${root.classNames.variants.variant.ghost}:hover:not(:active):not(:has(${customContentContainer}:hover)) ${imageContainer.classNames.variants.imageMode.single} img`,

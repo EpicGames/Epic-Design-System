@@ -22,6 +22,8 @@ export type StackOwnProps = {
   align?: Variants["align"];
   /**
    * The CSS justify-content property defines how the browser distributes space between and around content items along the main axis of a flex container and the inline axis of grid and multicol containers.
+   *
+   * `"baseline"` is deprecated: `justify-content` has no baseline value, so it lays children out like `"start"`. Use `align="baseline"` to align children on their text baseline.
    * @default "start"
    */
   justify?: Variants["justify"];

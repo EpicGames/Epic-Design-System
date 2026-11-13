@@ -93,17 +93,17 @@ export interface TabsConstruction {
   wrapper: string;
   /**
    * The static class carrying `width: 100%` and `box-sizing: content-box`.
-   * Which element it belongs on depends on whether any `Tab` has `content` —
+   * Which element it belongs on depends on whether any `Tab` has `content`,
    * see DOM requirements. `list` and `outerContainer` each fold it in
    * through their own variant options rather than requiring it be applied
    * separately.
    */
   root: string;
   /**
-   * Complete class string for the tablist row — the element carrying
+   * Complete class string for the tablist row, the element carrying
    * `role="tablist"`, the individual `Tab` elements, and `indicator`.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as
+   * Returns a multi-class string: apply it to `className`, never use it as
    * a CSS selector.
    */
   list: (variants?: TabsListVariants) => string;
@@ -123,14 +123,14 @@ export interface TabsConstruction {
    * `Tabs.tsx` passes: `{ size: "sm", round: true }`, with `variant` and
    * `iconColor` left at `IconButton`'s own defaults (`"solid"` and
    * `"primary"`). `IconButton`'s `icon` and `loadingIndicator` slots are not
-   * restated here — the scroll button never enters a loading state.
+   * restated here, the scroll button never enters a loading state.
    */
   scrollButton: string;
   /** The full-width divider between the list and the tab panels, present only when the `divider` prop is set. */
   divider: string;
   /**
    * The animated selection indicator. A real child of `list`, positioned
-   * with inline styles at runtime — see Runtime-set attributes.
+   * with inline styles at runtime, see Runtime-set attributes.
    */
   indicator: string;
   /** The tabpanel element, present only in content mode. */
@@ -150,10 +150,10 @@ export interface TabsConstruction {
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`,
+ * Callable slots return multi-class strings, apply them to `className`,
  * never use them as CSS selectors.
  *
- * `Tabs` renders `Tab` — see `@epicgames/eds-react/classes/Tab` for its slots, not
+ * `Tabs` renders `Tab`: see `@epicgames/eds-react/classes/Tab` for its slots, not
  * restated here.
  *
  * ## DOM requirements
@@ -165,9 +165,9 @@ export interface TabsConstruction {
  *   list is overflowing; the start and end buttons are independently gated
  *   on whether the list can still scroll further in that direction. With
  *   `disableScroll` true, or with no overflow, no scroll button element is
- *   rendered at all — there is no hidden/disabled state to fall back on.
+ *   rendered at all, there is no hidden/disabled state to fall back on.
  * - `divider` exists only when the `divider` prop is `true`.
- * - Content mode — when at least one `Tab` has a `content` prop — inserts
+ * - Content mode, when at least one `Tab` has a `content` prop, inserts
  *   `outerContainer` around `list` and the tab panels, and moves `root` from
  *   `list` onto `outerContainer`. Without content mode, `list` is a direct
  *   child of `wrapper` and carries `root` itself. `content` elements (the
@@ -177,12 +177,12 @@ export interface TabsConstruction {
  *
  * ## ARIA
  *
- * - `list` carries `role="tablist"` in both modes — set directly outside
+ * - `list` carries `role="tablist"` in both modes, set directly outside
  *   content mode, supplied by Radix's `Tabs.List` (`asChild`, onto the same
  *   element) inside it.
  * - Rest props passed to `Tabs` (including `aria-label`) land on `wrapper`
  *   outside content mode, and on `outerContainer` inside it.
- * - Each scroll button carries `aria-hidden` and `tabIndex={-1}` — it is
+ * - Each scroll button carries `aria-hidden` and `tabIndex={-1}`, it is
  *   never reachable by keyboard navigation; scrolling by button is a
  *   pointer-only affordance.
  *
@@ -190,7 +190,7 @@ export interface TabsConstruction {
  *
  * - `align` on `list` is forced to `"start"` whenever the list is
  *   overflowing, regardless of the `align` prop's value.
- * - The selection indicator has no class-only equivalent — reproducing it
+ * - The selection indicator has no class-only equivalent, reproducing it
  *   needs all of the following, kept in sync:
  *   - `list`'s `animating` variant reflects whether a selection-change
  *     transition is in progress. It starts `false`, becomes `true`
@@ -201,7 +201,7 @@ export interface TabsConstruction {
  *     underline (from `@epicgames/eds-react/classes/Tab`) is the visible indicator,
  *     and `indicator` is transparent.
  *   - While `animating` is `true`, `indicator` becomes visible and animates
- *     via **inline `style`** — not a CSS custom property — set to
+ *     via **inline `style`**, not a CSS custom property, set to
  *     `{ transform: "translateX(<x>px)", width: "<w>px" }`, recalculated on
  *     every DOM mutation of `list` (via `MutationObserver`) through
  *     `requestAnimationFrame`. For a left-to-right list, `x` is the selected
@@ -224,7 +224,7 @@ export interface TabsConstruction {
  * - The scroll buttons' chevrons are not consumer-supplied: `Tabs.tsx`
  *   always renders `ChevronLeftIcon` or `ChevronRightIcon` (both
  *   `size={20}`) itself, choosing between them to match that button's
- *   `side` (see `scrollButtonContainer`) — `side: "left"` renders
+ *   `side` (see `scrollButtonContainer`): `side: "left"` renders
  *   `ChevronLeftIcon`, `side: "right"` renders `ChevronRightIcon`. Neither
  *   has a class of its own; a reimplementation must render the matching
  *   icon component directly, not a consumer-supplied node.
@@ -248,7 +248,7 @@ export const tabsConstruction: TabsConstruction = {
     cx(
       // `Tabs.tsx` passes these own classes into `Stack`'s `className` prop,
       // and both `Stack` and `base/Stack` append their consumer-passed
-      // `className` after their own classes — so `stackConstruction.root`
+      // `className` after their own classes, so `stackConstruction.root`
       // must come first here too, to match the rendered element's actual
       // class order.
       stackConstruction.root({ direction: "row", noWrap: true, rowGap: true }),

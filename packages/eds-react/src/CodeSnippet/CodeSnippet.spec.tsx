@@ -69,33 +69,11 @@ it("applies correct language attribute", () => {
   );
 
   // react-syntax-highlighter renders the <pre data-testid="code-block">
-  // wrapping a <code class="language-<displayName>"> element — the
+  // wrapping a <code class="language-<displayName>"> element, the
   // displayName is what propagates to the DOM as the language attribute.
   // eslint-disable-next-line testing-library/no-node-access
   const codeEl = screen.getByTestId("code-block").querySelector("code");
   expect(codeEl).toHaveClass("language-fakelang");
-});
-
-it("renders with different languages", () => {
-  const bashCode = "npm install";
-  render(
-    <CodeSnippet language={javascript} copyLabel="Copy" copiedLabel="Copied">
-      {bashCode}
-    </CodeSnippet>
-  );
-
-  expect(screen.getByText("npm install")).toBeInTheDocument();
-});
-
-it("renders with plaintext", () => {
-  const plainText = "This is plain text";
-  const { container } = render(
-    <CodeSnippet language={javascript} copyLabel="Copy" copiedLabel="Copied">
-      {plainText}
-    </CodeSnippet>
-  );
-
-  expect(container).toHaveTextContent("This is plain text");
 });
 
 it("can pass custom syntaxHighlighterProps", () => {

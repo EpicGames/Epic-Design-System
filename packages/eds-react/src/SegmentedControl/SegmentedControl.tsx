@@ -149,6 +149,7 @@ export const SegmentedControl: <T extends SupportedValue>(
     animatedElementRef,
   } = useAnimateSelected<HTMLDivElement, HTMLButtonElement>({
     calculateStyles,
+    dir,
   });
 
   if (!rootProps["aria-label"] && !rootProps["aria-labelledby"]) {
@@ -186,7 +187,7 @@ export const SegmentedControl: <T extends SupportedValue>(
       // `group` to `radiogroup` at 1.1.13, so without this a bump would move a
       // published ARIA contract on its own. The `role="radio"` segments do want
       // a `radiogroup` owner, but that correction changes what consumers query
-      // by, so it is deferred to v4 — see
+      // by, so it is deferred to v4, see
       // `openspec/specs/toggle-group-a11y-contract`. Declared before the spread
       // so a consumer can still override it.
       role="group"

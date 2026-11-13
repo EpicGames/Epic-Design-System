@@ -79,19 +79,6 @@ describe("Pagination", () => {
     expect(screen.getByText("…")).toBeInTheDocument();
   });
 
-  it("renders with sm size", () => {
-    render(
-      <Pagination
-        goToPageLabel="Go to page"
-        nextPageLabel="Go to next page"
-        prevPageLabel="Go to previous page"
-        count={5}
-        size="sm"
-      />
-    );
-    expect(screen.getByText("1")).toBeInTheDocument();
-  });
-
   it("supports controlled page prop", () => {
     render(
       <Pagination

@@ -33,9 +33,9 @@ import { stringToNumberOrNull } from "../internal/stringToNumberOrNull";
 import { modifyNumber } from "../internal/modifyNumber";
 import {
   textFieldOwnClasses,
-  type Variants,
   type FloatingLabelVariants,
 } from "./textFieldConstruction";
+import type { TextFieldOwnProps } from "./TextFieldOwnProps";
 import { CharacterCountContext } from "./CharacterCountContext";
 import { CharacterCounter } from "./CharacterCounter";
 
@@ -46,111 +46,14 @@ const CopyableAdornment = React.lazy(() =>
 
 const logger = new DevConsole("TextField");
 
-type TextFieldOwnProps = {
-  /** The label content. */
-  label?: React.ReactNode;
-  /** Enable floating label behavior. */
-  floatingLabel?: boolean;
-  /**
-   * Label to show when input is empty.
-   * When the `mask` property is present, it uses the `placeholder` property as a mask placeholder.
-   */
-  placeholder?: string;
-  /** The helper text content. */
-  helperText?: React.ReactNode;
-  /** If `true`, the label is displayed as required and the input element is required. */
-  required?: boolean;
-  /**
-   * The maximum number of characters allowed. Note that this counts the
-   * characters, not the code units (unlike `.length`).
-   */
-  characterLimit?: number;
-  /**
-   * The error message to be displayed when the character limit is reached.
-   */
-  characterLimitError?: React.ReactNode;
-  /** Accessibility label for character counter, e.g. "characters left" as in "5 characters left". Use in conjunction with `characterLimit`. */
-  charactersLeftLabel?: string;
-  /** Accessibility label for character counter when the character limit is reached, e.g. "character limit exceeded". Use in conjunction with `characterLimit`. */
-  charactersExceededLabel?: string;
-  /** Show current count with limit (e.g., "0 / 50") instead of remaining count. */
-  showCurrentCount?: boolean;
-  /** Divider for character counter when showCurrentCount is true. @default "/" */
-  characterLimitDivider?: string;
-  /**
-   * Display copy button. Overrides `endAdornment`.
-   */
-  copyable?: boolean;
-  /**
-   * Label for tooltip when copyable.
-   */
-  copyLabel?: string;
-  /**
-   * On copy label for tooltip when copyable.
-   */
-  copiedLabel?: string;
-  /**
-   * Reset interval in milliseconds for the copied state when copyable.
-   * @default 3000
-   */
-  copyResetInterval?: number;
-  /**
-   * Error message for the component in error state.
-   * The error message will be rendered in place of the helper text.
-   * If `true`, the component is displayed in error state without a message.
-   **/
-  error?: React.ReactNode;
-  /** Disable. */
-  disabled?: boolean;
-  /** Name for the underlying `input` or `textarea` element. */
-  name?: string;
-  /** Enable native autocompletion. */
-  autoComplete?: AutoFill;
-  /**
-   * Type for the native `<input>` or `<textarea>` under  the hood. If you want to use number values, use `valueAsNumber`.
-   */
-  type?: "text" | "password" | "email" | "tel" | "url" | "number";
-  /**
-   * Mask format string, or array of regexes/strings.
-   * For more info, see [react-input-mask](https://github.com/sanniassin/react-input-mask?tab=readme-ov-file#mask).
-   */
-  mask?: string | Array<string | RegExp>;
-  /** A non-editable text with symbols or abbreviations that help users enter the proper type of information. */
-  prefix?: React.ReactNode;
-  /** Adds a clear button. This will override `endAdornment`. */
-  clearable?: boolean;
-  /** ARIA label for the clear button, e.g. "clear". */
-  clearLabel?: string;
-  /** Add start adornment. */
-  startAdornment?: React.ReactNode;
-  /** Add end adornment. */
-  endAdornment?: React.ReactNode;
-  /** Adds a button for showing/hiding the value, only used for password fields i.e. when `type` is set to `"password"`". This will override `endAdornment`. */
-  showable?: boolean;
-  /** Label for toggling value visibility when `showable` is set to true, e.g. "Show password". */
-  showableLabel?: string;
-  /** Make the field read-only. */
-  readOnly?: boolean;
-  /**
-   * Whether the field is a grid with a subgrid row template to align field elements.
-   * @default false
-   */
-  subgrid?: boolean;
-  /**
-   * Size. Pass `false` to remove the built-in size styles so they can be driven
-   * responsively via `className` (see `textFieldClasses`). The field's own
-   * children — clear button, helper text, visibility toggle — opt out with it.
-   * @default "md"
-   */
-  size?: Variants["size"] | false;
-};
-
 export type TextFieldProps<
   Multiline extends boolean = false,
   ValueAsNumber extends boolean = false,
 > = Props<
   "div",
-  TextFieldOwnProps & {
+  TextFieldOwnProps<React.ReactNode> & {
+    /** Enable native autocompletion. */
+    autoComplete?: AutoFill;
     /** The current value of the text field in controlled mode. */
     value?: ValueAsNumber extends true ? number | null : string;
     /** Default value for uncontrolled mode. */
@@ -406,7 +309,7 @@ export const TextField: <
   }
 
   const updateScreenReaderCount = React.useCallback(() => {
-    // For more information, see https://github.com/alphagov/govuk-frontend/blob/a781c134e51dd5b022dda6c54a6b8fc38ec9b7a5/packages/govuk-frontend/src/govuk/components/character-count/character-count.mjs#L214
+    // Mirrors govuk-frontend's character-count component (packages/govuk-frontend/src/govuk/components/character-count/character-count.mjs).
     if (!lastInputTimestamp || Date.now() - 500 >= lastInputTimestamp) {
       // Update the screen reader count only if there has been changes. Best would be to compare the text value itself but there were some issues..
       const currentCount = getCharacterCount(inputRef.current?.value || "");
@@ -645,7 +548,7 @@ export const TextField: <
                   // Opted out: inject no sizing at all. An adornment is the
                   // consumer's own element, and `_sizeVar` becomes an inline
                   // style they could only beat with `!important`. Passing `{}`
-                  // rather than `{_sizeVar: undefined}` matters — `cloneElement`
+                  // rather than `{_sizeVar: undefined}` matters, `cloneElement`
                   // would overwrite their own value with the undefined.
                   sizeVariant
                     ? {
@@ -723,8 +626,8 @@ export const TextField: <
                       type={type === "password" && showPassword ? "text" : type}
                       readOnly={readOnly}
                       {...(commonProps as React.ComponentProps<"input">)}
-                      // react-input-mask API typings and docs are wrong: `ref` should be used instead of `inputRef`:
-                      // https://github.com/sanniassin/react-input-mask/blob/565475b8c55d5ccdd20dfe26a3a8e893f61a4c08/src/index.js
+                      // react-input-mask API typings and docs are wrong: `ref` should be used instead of `inputRef`
+                      // (see the component's `render` in react-input-mask's src/index.js).
                       // @ts-ignore
                       ref={commonProps.ref}
                     />

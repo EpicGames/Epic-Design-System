@@ -46,7 +46,7 @@ export interface ButtonConstruction {
    * `size × iconPosition="alone"` compound variants that control icon-only
    * `width` and `paddingInline`.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as a
+   * Returns a multi-class string: apply it to `className`, never use it as a
    * CSS selector. Use `buttonClasses` for selector-safe single class names.
    */
   root: (variants?: ButtonRootVariants) => string;
@@ -70,7 +70,7 @@ export interface ButtonConstruction {
  *
  * ## ARIA
  *
- * - `aria-label` is required when `iconPosition` is `"alone"` — there is no
+ * - `aria-label` is required when `iconPosition` is `"alone"`, there is no
  *   visible label.
  * - While loading, `aria-disabled="true"` is set and `aria-label` is replaced
  *   with the loading label.
@@ -88,7 +88,7 @@ export interface ButtonConstruction {
  *
  * ## Not covered
  *
- * `loadingIndicator` positions the spinner but does not describe it —
+ * `loadingIndicator` positions the spinner but does not describe it,
  * `IndicatorCircular` supplies its own markup and classes, and has no contract
  * in this change.
  */

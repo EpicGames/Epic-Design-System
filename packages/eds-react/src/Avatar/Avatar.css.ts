@@ -91,15 +91,6 @@ export const avatarWrapper = recipe({
   },
 });
 
-const noOverlayOnHover = {
-  selectors: {
-    [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
-      {
-        content: "none",
-      },
-  },
-};
-
 export const image = style({
   width: "100%",
   height: "100%",
@@ -148,16 +139,31 @@ export const avatarClasses = recipe({
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
+    // Makes the thumbnail a stacking context so the overlay's negative z-index lands
+    // above its fill rather than behind it.
+    isolation: "isolate",
+    transitionProperty: "background-color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       [`${avatarWrapper.classNames.variants.disabled.true}:hover &`]: {
         cursor: "not-allowed",
       },
+      "&::after": {
+        content: "",
+        position: "absolute",
+        inset: 0,
+        background: themeVars.color.background.fill.subtle.hover,
+        zIndex: -1, // the label should not be affected by the overlay
+        opacity: 0,
+        pointerEvents: "none",
+        transitionProperty: "opacity",
+        transitionDuration: themeVars.animation.hover.sm,
+        transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
+      },
       [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
         {
-          content: "",
-          position: "absolute",
-          background: themeVars.color.background.fill.subtle.hover,
-          zIndex: -1, // the label should not be affected by the overlay
+          opacity: 1,
         },
     },
   },
@@ -168,13 +174,6 @@ export const avatarClasses = recipe({
         {
           width: themeVars.identity.thumbnail["2xl"],
           height: themeVars.identity.thumbnail["2xl"],
-          selectors: {
-            [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
-              {
-                width: themeVars.identity.thumbnail["2xl"],
-                height: themeVars.identity.thumbnail["2xl"],
-              },
-          },
         },
       ],
       xl: [
@@ -182,13 +181,6 @@ export const avatarClasses = recipe({
         {
           width: themeVars.identity.thumbnail.xl,
           height: themeVars.identity.thumbnail.xl,
-          selectors: {
-            [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
-              {
-                width: themeVars.identity.thumbnail.xl,
-                height: themeVars.identity.thumbnail.xl,
-              },
-          },
         },
       ],
       lg: [
@@ -196,13 +188,6 @@ export const avatarClasses = recipe({
         {
           width: themeVars.identity.thumbnail.lg,
           height: themeVars.identity.thumbnail.lg,
-          selectors: {
-            [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
-              {
-                width: themeVars.identity.thumbnail.lg,
-                height: themeVars.identity.thumbnail.lg,
-              },
-          },
         },
       ],
       md: [
@@ -210,13 +195,6 @@ export const avatarClasses = recipe({
         {
           width: themeVars.identity.thumbnail.md,
           height: themeVars.identity.thumbnail.md,
-          selectors: {
-            [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
-              {
-                width: themeVars.identity.thumbnail.md,
-                height: themeVars.identity.thumbnail.md,
-              },
-          },
         },
       ],
       sm: [
@@ -224,13 +202,6 @@ export const avatarClasses = recipe({
         {
           width: themeVars.identity.thumbnail.sm,
           height: themeVars.identity.thumbnail.sm,
-          selectors: {
-            [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
-              {
-                width: themeVars.identity.thumbnail.sm,
-                height: themeVars.identity.thumbnail.sm,
-              },
-          },
         },
       ],
     },
@@ -239,6 +210,10 @@ export const avatarClasses = recipe({
         background: themeVars.color.background.fill.subtle.default,
         color: themeVars.color.foreground.primary,
         selectors: {
+          // Gray swaps its fill on hover instead of taking the overlay.
+          "&::after": {
+            display: "none",
+          },
           [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &`]:
             {
               background: themeVars.color.background.fill.subtle.hover,
@@ -368,11 +343,10 @@ export const avatarClasses = recipe({
     image: {
       true: {
         selectors: {
-          [`${avatarWrapper.classNames.variants.disabled.false}.${interactive}:hover:not(:active) &::after`]:
-            {
-              // reverting the z-index to 0 to have the overlay on top of the image
-              zIndex: "0",
-            },
+          // Unconditional, so the overlay stays above the image while it fades out.
+          "&::after": {
+            zIndex: "0",
+          },
         },
       },
       false: {},
@@ -383,11 +357,6 @@ export const avatarClasses = recipe({
     },
   },
   compoundVariants: [
-    { variants: { size: "2xl", color: "gray" }, style: noOverlayOnHover },
-    { variants: { size: "xl", color: "gray" }, style: noOverlayOnHover },
-    { variants: { size: "lg", color: "gray" }, style: noOverlayOnHover },
-    { variants: { size: "md", color: "gray" }, style: noOverlayOnHover },
-    { variants: { size: "sm", color: "gray" }, style: noOverlayOnHover },
     {
       variants: {
         size: "2xl",

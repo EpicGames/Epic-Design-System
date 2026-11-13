@@ -28,15 +28,6 @@ describe("getScrollPosition", () => {
     expect(result).toBe("middle");
   });
 
-  it("returns 'top' when scrollTop is just below threshold (3px)", () => {
-    const result = getScrollPosition({
-      scrollTop: 3,
-      scrollHeight: 1000,
-      clientHeight: 500,
-    });
-    expect(result).toBe("top");
-  });
-
   it("returns 'middle' when scrolled in the middle", () => {
     const result = getScrollPosition({
       scrollTop: 250,

@@ -1,17 +1,17 @@
 {
   "name": "epic-design-system",
   "version": "0.0.0",
-  "description": "Epic Design System — web packages",
+  "description": "Epic Design System \u2014 web packages",
   "repository": {
     "type": "git",
     "url": "https://github.com/EpicGames/Epic-Design-System.git"
   },
   "license": "MIT",
   "private": true,
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.18.0",
   "engines": {
     "pnpm": "^12.0.0",
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "build": "pnpm build:tokens && pnpm build:icons && pnpm build:react",
@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@types/jest": "30.0.0",
-    "@types/node": "24.5.0",
+    "@types/node": "26.6.6",
     "jest": "30.4.2",
     "jest-environment-jsdom": "30.4.1",
     "ts-jest": "29.1.0",

@@ -24,7 +24,8 @@ const distDir = join(packageRoot, "dist");
 const CLASS_ID = /^eds_[A-Za-z0-9_]+$/;
 /**
  * Whole tokens with leading dashes attached: a custom property `--eds_390_x`
- * must not mark `eds_390_x` alive, nor `eds_390_1n7c7c11a` its prefix.
+ * (still emitted by `createVar`) must not mark `eds_390_x` alive, nor
+ * `eds_390_1n7c7c11a` its prefix.
  */
 const TOKEN = /[A-Za-z0-9_-]+/g;
 
@@ -69,7 +70,7 @@ try {
 const contractModules = files.filter(f => f.endsWith("Classes.styles.js"));
 if (contractModules.length === 0) {
   console.error(
-    "verify-class-contracts: found no *Classes.styles.js modules in dist — the build output looks wrong."
+    "verify-class-contracts: found no *Classes.styles.js modules in dist, the build output looks wrong."
   );
   process.exit(1);
 }
@@ -105,7 +106,7 @@ if (failures.length > 0) {
     `verify-class-contracts: ${total} published class name(s) are never rendered or defined by the built package.\n`
   );
   for (const { module, dead } of failures) {
-    console.error(`  ${module} — ${dead.length} dead value(s):`);
+    console.error(`  ${module}: ${dead.length} dead value(s):`);
     for (const id of dead) console.error(`    ${id}`);
   }
   console.error(
@@ -116,7 +117,7 @@ if (failures.length > 0) {
 
 // --- Ramp precedence ---
 
-const CUSTOM_PROPERTY = /(--eds_[A-Za-z0-9_]+):\s*([^;}]+)/g;
+const CUSTOM_PROPERTY = /(--eds\d+-[A-Za-z0-9-]+):\s*([^;}]+)/g;
 const SIZE_VARYING = ["font-size", "line-height", "letter-spacing"];
 const SINGLE_CLASS = /^\.(eds_[A-Za-z0-9_]+)$/;
 
@@ -166,7 +167,9 @@ const themeScales = files
 
 function tokenOf(declarations, property) {
   const raw = declarations.get(property);
-  return raw ? (/var\((--eds_[A-Za-z0-9_]+)\)/.exec(raw)?.[1] ?? null) : null;
+  return raw
+    ? (/var\((--eds\d+-[A-Za-z0-9-]+)\)/.exec(raw)?.[1] ?? null)
+    : null;
 }
 
 /** Published leaf names by class id, so a failure reads as API, not as a hash. */
@@ -186,7 +189,7 @@ function describe(id) {
 
 /**
  * Ramp pairs, within one family's rules, whose file order puts the smaller
- * metric last across every theme — the collision `orderFailures` reports.
+ * metric last across every theme, the collision `orderFailures` reports.
  */
 function rampOrderFailures(ramps) {
   const pairs = [];
@@ -316,7 +319,7 @@ for (const file of files) {
     perRamp.set(ramp.key, (perRamp.get(ramp.key) ?? 0) + 1);
   if ([...perRamp.values()].some(count => count > 1)) {
     // Larger ramps first, so the smallest ramp on an element is the last rule
-    // defined — what the family rendered before its leaves carried metrics.
+    // defined, what the family rendered before its leaves carried metrics.
     for (const { earlier, later } of rampOrderFailures(ramps)) {
       orderFailures.push({
         file: relative(packageRoot, file).split(sep).join("/"),
@@ -375,7 +378,7 @@ if (orderFailures.length > 0) {
     console.error(`  ${file}`);
     console.error(`    #${earlier.position} ${describe(earlier.id)}`);
     console.error(
-      `    #${later.position} ${describe(later.id)}  — larger ramp, defined later`
+      `    #${later.position} ${describe(later.id)}: larger ramp, defined later`
     );
   }
   if (orderFailures.length > SHOWN) {
@@ -397,10 +400,10 @@ if (weightFailures.length > 0) {
   )) {
     console.error(`  ${file}`);
     console.error(
-      `    ${heavy.name}  — heavier weight ${describe(heavy.weight.id)}`
+      `    ${heavy.name}: heavier weight ${describe(heavy.weight.id)}`
     );
     console.error(
-      `    ${light.name}  — lighter weight ${describe(light.weight.id)}`
+      `    ${light.name}: lighter weight ${describe(light.weight.id)}`
     );
     console.error(
       `    → resolves to ${describe(winnerId)} when both land on one element, not ${heavy.name}'s weight`

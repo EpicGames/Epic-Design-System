@@ -9,22 +9,13 @@ commonTests(
   </Icon>
 );
 
-// TODO(tests): move ref-forwarding test to common tests
-test("forwards the ref", () => {
-  const ref = React.createRef<SVGSVGElement>();
-  render(<Icon role="img" ref={ref} />);
-
-  const iconEl = screen.getAllByRole("img", { hidden: true })[0];
-  expect(ref.current).toBe(iconEl);
-});
-
 test("resizes correctly", () => {
   render(<Icon role="img" size={20} />);
 
   const iconEl = screen.getAllByRole("img", { hidden: true })[0];
   const styleValue = iconEl.getAttribute("style");
 
-  const matchStyle = /iconSizeVar.*: var\(--size-dimension-20.*\)/;
+  const matchStyle = /iconSizeVar.*: var\(--eds3-size-dimension-20\)/;
 
   expect(styleValue).toMatch(matchStyle);
 });

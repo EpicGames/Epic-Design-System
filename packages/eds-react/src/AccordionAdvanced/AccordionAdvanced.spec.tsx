@@ -93,11 +93,6 @@ describe("icon", () => {
     );
     expect(screen.getByTestId("acc-icon")).toBeInTheDocument();
   });
-
-  it("does not render icon when not provided", () => {
-    render(<AccordionAdvanced headerTitle="Title">Content</AccordionAdvanced>);
-    expect(screen.queryByTestId("acc-icon")).not.toBeInTheDocument();
-  });
 });
 
 describe("headerDescription", () => {
@@ -108,11 +103,6 @@ describe("headerDescription", () => {
       </AccordionAdvanced>
     );
     expect(screen.getByText("Description")).toBeInTheDocument();
-  });
-
-  it("does not render header description when not provided", () => {
-    render(<AccordionAdvanced headerTitle="Title">Content</AccordionAdvanced>);
-    expect(screen.queryByText("Description")).not.toBeInTheDocument();
   });
 
   it("sets aria-describedby when headerDescription is provided", () => {

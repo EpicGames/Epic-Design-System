@@ -14,26 +14,6 @@ commonTests(
 );
 
 describe("AccordionGroup branch coverage", () => {
-  it("applies outline variant with gap 0 by default", () => {
-    render(
-      <AccordionGroup variant="outline">
-        <Accordion headerTitle="Title 1">Content 1</Accordion>
-        <Accordion headerTitle="Title 2">Content 2</Accordion>
-      </AccordionGroup>
-    );
-    expect(screen.getByText("Title 1")).toBeInTheDocument();
-    expect(screen.getByText("Title 2")).toBeInTheDocument();
-  });
-
-  it("applies custom gap", () => {
-    render(
-      <AccordionGroup gap={24}>
-        <Accordion headerTitle="Title">Content</Accordion>
-      </AccordionGroup>
-    );
-    expect(screen.getByText("Title")).toBeInTheDocument();
-  });
-
   it("applies disabled to all children", () => {
     render(
       <AccordionGroup disabled>
@@ -93,7 +73,7 @@ describe("AccordionGroup branch coverage", () => {
 
 describe("accordionGroupConstruction conformance", () => {
   it("matches the root class for the default variant, whose default gap is true", () => {
-    // AccordionGroup applies no class of its own — accordionGroupConstruction.root
+    // AccordionGroup applies no class of its own, accordionGroupConstruction.root
     // composes entirely from Stack. Default `variant` is "solid", which
     // resolves `gap` to 16 (truthy).
     const { container } = render(

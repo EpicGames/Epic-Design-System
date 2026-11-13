@@ -5,16 +5,14 @@ import { cx } from "classix";
 import { Text, type TextProps } from "../Text/Text";
 import { VisuallyHidden } from "../base/VisuallyHidden";
 import { characterCounterOwnClasses } from "./characterCounterConstruction";
+import type { CharacterCounterOwnProps } from "./CharacterCounterOwnProps";
 import { CharacterCountContext } from "./CharacterCountContext";
 
-type CharacterCounterProps = Omit<TextProps, "children" | "id" | "variant"> & {
-  id: string; // Make `id` required
-  disabled?: boolean;
-  charactersLeftLabel?: string;
-  charactersExceededLabel?: string;
-  showCurrentCount?: boolean;
-  divider?: string;
-};
+type CharacterCounterProps = Omit<TextProps, "children" | "id" | "variant"> &
+  CharacterCounterOwnProps & {
+    showCurrentCount?: boolean;
+    divider?: string;
+  };
 
 export const CharacterCounter = ({
   className,

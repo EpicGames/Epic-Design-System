@@ -14,12 +14,12 @@ strictPeerDependencies: false
 # React 19 types, pinned so the component library and a consuming app cannot end
 # up compiling against two different copies.
 overrides:
-  "@types/react": "19.2.18"
-  "@types/react-dom": "19.2.7"
+  "@types/react": "19.3.0"
+  "@types/react-dom": "19.3.0"
 
 # pnpm 11 defaults strictDepBuilds to true: any dependency with a build or
 # postinstall script must appear here or install fails. None of these need to be
-# compiled from source — each ships prebuilt platform binaries.
+# compiled from source, each ships prebuilt platform binaries.
 allowBuilds:
   "@parcel/watcher": false
   "@swc/core": false

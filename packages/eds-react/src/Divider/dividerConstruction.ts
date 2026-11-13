@@ -26,7 +26,7 @@ export interface DividerConstruction {
   /**
    * Complete class string for the root element.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as a
+   * Returns a multi-class string: apply it to `className`, never use it as a
    * CSS selector. Use `dividerClasses` for selector-safe single class names.
    */
   root: (variants?: DividerRootVariants) => string;
@@ -42,7 +42,7 @@ export interface DividerConstruction {
  *
  * - Non-decorative dividers carry `role="separator"` on the root; decorative
  *   dividers omit `role` entirely, removing the element from the
- *   accessibility tree. This is not encoded in the class variants — the
+ *   accessibility tree. This is not encoded in the class variants, the
  *   consumer sets `role` directly.
  * - Non-decorative, `vertical: true` dividers additionally carry
  *   `aria-orientation="vertical"`.

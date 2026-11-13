@@ -48,7 +48,7 @@ export interface XButtonConstruction {
    * `variant × inverse` compound variants that control hover and disabled
    * colors, and carrying the reset styles composed into the recipe's base.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as a
+   * Returns a multi-class string: apply it to `className`, never use it as a
    * CSS selector. Use `xButtonClasses` for selector-safe single class names.
    */
   root: (variants?: XButtonRootVariants) => string;
@@ -73,7 +73,7 @@ export interface XButtonConstruction {
  * ## Runtime-set attributes
  *
  * - `data-disabled="true"` on the root. The stylesheet's disabled and hover
- *   selectors key off `[data-disabled="true"]` exclusively — never `:disabled` —
+ *   selectors key off `[data-disabled="true"]` exclusively, never `:disabled`,
  *   so a polymorphic `as` element that renders as something other than
  *   `<button>` still needs the data attribute even though it has no native
  *   `disabled` support.

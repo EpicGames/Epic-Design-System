@@ -1,9 +1,11 @@
 /* eslint-disable jest-dom/prefer-to-have-attribute */
 import React from "react";
+import { cx } from "classix";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Button from "@epicgames/eds-react/Button";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { baseButtonConstruction, buttonClasses } from "../classes/Button";
 import {
   buttonConstruction,
   type ButtonSize,
@@ -156,6 +158,26 @@ describe("buttonConstruction conformance", () => {
     "criticalGhost",
   ];
 
+  it.each(variants)(
+    "composes published base and wrapper layers for variant=%s",
+    variant => {
+      const baseVariants = {
+        size: "lg" as const,
+        fullWidth: true,
+        iconPosition: "start" as const,
+        loading: true,
+      };
+
+      expect(buttonConstruction.root({ ...baseVariants, variant })).toBe(
+        cx(
+          baseButtonConstruction.root(baseVariants),
+          buttonClasses.root,
+          buttonClasses.variant[variant]
+        )
+      );
+    }
+  );
+
   it.each(sizes)("matches the rendered root for size=%s", size => {
     render(
       <Button size={size} data-testid="target">
@@ -197,7 +219,7 @@ describe("buttonConstruction conformance", () => {
   );
 
   // `size × iconPosition="alone"` is a compound variant, unreachable from a
-  // flat class map — only a call to the recipe resolves it.
+  // flat class map, only a call to the recipe resolves it.
   it.each(["xl", "lg", "md", "sm"] as const)(
     "resolves the icon-only compound variant for size=%s",
     size => {

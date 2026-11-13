@@ -3,7 +3,7 @@ import { labelConstruction } from "../internal/Label/labelConstruction";
 import { helperTextConstruction } from "../HelperText/helperTextConstruction";
 import { baseFieldConstruction } from "../internal/BaseField/baseFieldConstruction";
 // `ProgressIndicator`'s own rules never set a property the composed
-// `internal/Label` or `HelperText` rules also set on the same element —
+// `internal/Label` or `HelperText` rules also set on the same element,
 // `label` only adds layout (display/gap/minHeight) on top of Label's
 // typography, and `helperText` only adds `descriptionRow`'s subgrid-scoped
 // margin (inert here, since this component never renders inside a
@@ -96,7 +96,7 @@ export interface ProgressIndicatorConstruction {
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`, never
+ * Callable slots return multi-class strings, apply them to `className`, never
  * use them as CSS selectors. Use `progressIndicatorClasses` for selector-safe
  * single class names.
  *
@@ -106,9 +106,9 @@ export interface ProgressIndicatorConstruction {
  *   are siblings under `root`; `labelPosition` controls whether the indicator
  *   renders before or after `label`, and `helperText` always renders last.
  * - Inside `circularRoot`, `circularTrack` and the progress circle must be, in
- *   that order, direct `<circle>` children — the progress circle paints over
+ *   that order, direct `<circle>` children, the progress circle paints over
  *   the track and relies on being the later sibling.
- * - The linear progress fill must be a child of `linearTrack` — `linearTrack`
+ * - The linear progress fill must be a child of `linearTrack`, `linearTrack`
  *   clips it with `overflow: hidden` and its width is a percentage of
  *   `linearTrack`'s own width.
  * - `helperTextErrorIcon`, when present, must precede `helperTextLabel` inside
@@ -119,7 +119,7 @@ export interface ProgressIndicatorConstruction {
  * - The indicator element (`circularRoot`'s `<svg>` for the circular variant,
  *   `linearTrack`'s `<div>` for the linear variant) carries `role`
  *   (`"progressbar"` or `"meter"`), `aria-valuemin`, `aria-valuemax`, and
- *   `aria-valuenow`. The three are set or omitted together — an indeterminate
+ *   `aria-valuenow`. The three are set or omitted together, an indeterminate
  *   indicator (`value` is `undefined`) omits all three rather than only
  *   `aria-valuenow`.
  * - The indicator carries `aria-labelledby` pointing at `label`, or
@@ -127,26 +127,26 @@ export interface ProgressIndicatorConstruction {
  * - The indicator carries `aria-describedby`, joining `helperText`'s `id`
  *   when an error is present with any consumer-supplied `aria-describedby`.
  *   The attribute is always present in the DOM, even as an empty string when
- *   neither applies — it is never omitted.
+ *   neither applies, it is never omitted.
  *
  * ## Runtime-set attributes
  *
  * - `stroke-dasharray` and `stroke-dashoffset` on the circular progress
  *   circle, computed from `value` and `max` (or a fixed placeholder while
  *   indeterminate). These are SVG presentation attributes, not a class or a
- *   custom property — there is no static hook for the sweep angle, so a
+ *   custom property, there is no static hook for the sweep angle, so a
  *   consumer reproducing the arc from classes alone gets a fixed placeholder
  *   sweep and must compute and set both attributes themselves.
  * - An inline `width` style on the linear progress fill, computed from
  *   `value` and `max` as a percentage, omitted entirely while indeterminate
  *   (the indeterminate animation drives its position instead). Same
- *   reasoning as the circular sweep — no class or custom property expresses
+ *   reasoning as the circular sweep, no class or custom property expresses
  *   it.
  *
  * ## Inline CSS custom properties
  *
  * None. The sweep and fill are runtime-computed presentation attributes and
- * an inline `width` style, not custom properties — see Runtime-set
+ * an inline `width` style, not custom properties, see Runtime-set
  * attributes.
  */
 export const progressIndicatorConstruction: ProgressIndicatorConstruction = {

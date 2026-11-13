@@ -1,10 +1,14 @@
+import { Leaf, serializeWithDocs, tokenDescription } from "./withDocs.js";
+
 const tsTypes = ({ dictionary, options = {} }) => {
   const { moduleName = `tokens` } = options;
   function treeWalker(obj) {
     let type = Object.create(null);
     let has = Object.prototype.hasOwnProperty.bind(obj);
     if (has("$value")) {
-      type = "DesignToken";
+      // Tokens are typed as plain strings; the token's description becomes
+      // the property's JSDoc so editors show it on hover.
+      type = new Leaf({ raw: "string", description: tokenDescription(obj) });
     } else {
       for (var k in obj)
         if (has(k)) {
@@ -18,19 +22,13 @@ const tsTypes = ({ dictionary, options = {} }) => {
   }
 
   const output = `
-declare const ${moduleName}: ${JSON.stringify(
-    treeWalker(dictionary.tokens),
-    null,
-    2
-  )}
+declare const ${moduleName}: ${serializeWithDocs(treeWalker(dictionary.tokens))}
 
 export type Tokens = typeof ${moduleName};
 export { ${moduleName} };
 export default ${moduleName};`;
 
-  // JSON stringify will quote strings, because this is a type we need
-  // it unquoted.
-  return output.replace(/"DesignToken"/g, "string") + "\n";
+  return output + "\n";
 };
 
 export default tsTypes;

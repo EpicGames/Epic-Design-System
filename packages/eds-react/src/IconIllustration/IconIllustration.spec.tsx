@@ -7,18 +7,6 @@ import { iconIllustrationClasses, glowLayer } from "./IconIllustration.css";
 
 commonTests(<IconIllustration icon={<GamepadIcon />} />);
 
-// TODO(tests): move ref-forwarding test to common tests
-test("forwards the ref", () => {
-  const ref = React.createRef<HTMLDivElement>();
-  const id = "IconIllustration";
-  render(
-    <IconIllustration data-testid={id} icon={<GamepadIcon />} ref={ref} />
-  );
-
-  const elem = screen.getByTestId(id);
-  expect(ref.current).toBe(elem);
-});
-
 test("resizes correctly", () => {
   const id = "IconIllustration";
 

@@ -1,6 +1,8 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 import { calc } from "@vanilla-extract/css-utils";
 import { recipe } from "@vanilla-extract/recipes";
+import { popoverRadius, popoverSurface } from "../internal/popoverSurface.css";
+import { menuSurfaceVars } from "../Menu/Menu.css";
 import { themeVars } from "../theme";
 import { menuZIndex } from "../internal/consts";
 import { resetStyles } from "../internal/0-baseStyles.css";
@@ -32,6 +34,7 @@ const menuVars = {
     calc.multiply(cellVars.gap, 6)
   ),
   padding: themeVars.selection.padding.rectangle.xl,
+  radius: themeVars.selection.radius.parent.xlNext,
 };
 
 export const rangeDateSeparator = style({
@@ -104,10 +107,20 @@ export const popover = style([
   { zIndex: menuZIndex },
 ]);
 
+export const popoverClip = style([
+  popoverSurface,
+  {
+    vars: { ...menuSurfaceVars, [popoverRadius]: menuVars.radius },
+    overflow: "hidden",
+    boxShadow: themeVars.shadow.bottom.md,
+    borderRadius: menuVars.radius,
+  },
+]);
+
 export const menu = style({
   paddingBlock: menuVars.padding,
   paddingInline: themeVars.selection.padding.rectangle.xl,
-  borderRadius: themeVars.selection.radius.parent.xlNext,
+  borderRadius: menuVars.radius,
   selectors: {
     "&&": {
       boxSizing: "content-box",
@@ -180,8 +193,11 @@ export const day = style([
     cursor: "pointer",
     borderRadius: themeVars.size.borderRadius.full,
     position: "relative",
+    transitionProperty: "background-color, color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
-      '&:hover:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"])':
+      '&:hover:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]), &[data-hovered]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"])':
         {
           backgroundColor: themeVars.color.background.fill.transparent.hover,
           color: themeVars.color.foreground.primary,
@@ -234,7 +250,7 @@ export const day = style([
         {
           insetInlineEnd: calc.divide(cellVars.size, 2),
         },
-      '&[data-eds-selected="true"]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover, &[data-selected="true"][data-selection-start="true"]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover, &[data-selected="true"][data-selection-end="true"]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover':
+      '&[data-eds-selected="true"]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover, &[data-eds-selected="true"][data-hovered]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]), &[data-selected="true"][data-selection-start="true"]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover, &[data-selected="true"][data-selection-start="true"][data-hovered]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]), &[data-selected="true"][data-selection-end="true"]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover, &[data-selected="true"][data-selection-end="true"][data-hovered]:not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"])':
         {
           backgroundColor: themeVars.color.background.fill.accent.primary.hover,
           color: themeVars.color.foreground.inverse,
@@ -248,7 +264,7 @@ export const day = style([
           backgroundColor: themeVars.color.transparent.light[100],
           color: themeVars.color.foreground.disabled.inverse,
         },
-      [`${grid}[data-range="true"] &[data-selected="true"]:not([data-selection-end="true"]):not([data-selection-start="true"]):not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover`]:
+      [`${grid}[data-range="true"] &[data-selected="true"]:not([data-selection-end="true"]):not([data-selection-start="true"]):not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"]):hover, ${grid}[data-range="true"] &[data-selected="true"][data-hovered]:not([data-selection-end="true"]):not([data-selection-start="true"]):not([data-outside-month="true"]):not([data-disabled="true"]):not([data-unavailable="true"])`]:
         {
           backgroundColor: `rgb(from ${themeVars.color.background.fill.transparent.hover} r g b / 15%)`,
           color: themeVars.color.foreground.primary,

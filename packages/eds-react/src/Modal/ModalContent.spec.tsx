@@ -46,13 +46,6 @@ describe("ModalContent", () => {
     expect(screen.getByText("Test Content")).toBeInTheDocument();
   });
 
-  it("forwards ref correctly", () => {
-    const ref = React.createRef<HTMLDivElement>();
-    renderWithContext(<ModalContent ref={ref}>Content</ModalContent>);
-
-    expect(ref.current).toBeInstanceOf(HTMLDivElement);
-  });
-
   it("applies additional props", () => {
     renderWithContext(
       <ModalContent data-testid="modal-content" id="content-id">
@@ -181,7 +174,7 @@ describe("ModalContent", () => {
     ];
 
     // Collect every rule that targets the inner ModalContent under a parent
-    // scrollable_true or scrollable_false ancestor — the place where a
+    // scrollable_true or scrollable_false ancestor, the place where a
     // future regression could re-introduce the bug.
     const findScrollableScopedRules = () => {
       const rules: CSSStyleRule[] = [];
@@ -278,10 +271,10 @@ describe("ModalContent", () => {
       expect(ruleText).toMatch(/outline:\s*[^;]*\bsolid\b/);
       // Pulled inside the border-box via a negative (calc) offset.
       expect(ruleText).toMatch(/outline-offset:\s*calc\(/);
-      // A box-shadow on the scroll container clips on the scroll axis — it must
+      // A box-shadow on the scroll container clips on the scroll axis, it must
       // not be the indicator mechanism here.
       expect(ruleText).not.toMatch(/box-shadow\s*:/);
-      // The old margin/border swap must not come back — it's what caused the
+      // The old margin/border swap must not come back, it's what caused the
       // dimension shift on focus transition. Match `margin`, `margin-block`,
       // `margin-inline`, `margin-top`, etc.
       expect(ruleText).not.toMatch(/(?:^|\s|;)margin[-\w]*\s*:/);

@@ -65,9 +65,9 @@ const checkboxSize = checkbox.classNames.variants.size;
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class strings to apply to `className` —
+ * selector. For the resolved multi-class strings to apply to `className`,
  * including the classes `Checkbox` composes from `base/Checkbox`, `Stack`,
- * and `Text` — use `checkboxConstruction` instead.
+ * and `Text`, use `checkboxConstruction` instead.
  */
 export const checkboxClasses: CheckboxClasses = {
   root: root.classNames.base,

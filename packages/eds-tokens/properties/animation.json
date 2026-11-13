@@ -11,6 +11,12 @@
       "150": {
         "$value": "150ms"
       },
+      "300": {
+        "$value": "300ms"
+      },
+      "400": {
+        "$value": "400ms"
+      },
       "625": {
         "$value": "625ms"
       },
@@ -34,6 +40,10 @@
       "easeOutQuart": {
         "$value": [0.25, 1, 0.5, 1],
         "comment": "Use on components entering the screen. Starts quickly and finishes with slower speed."
+      },
+      "easeInQuart": {
+        "$value": [0.5, 0, 0.75, 0],
+        "comment": "Use on components exiting the screen. Starts slowly and finishes with a quicker speed."
       }
     },
     "delay": {

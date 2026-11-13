@@ -1676,6 +1676,14 @@
     "filename": "gamepad-check.svg"
   },
   {
+    "name": "Gamepad Code Filled",
+    "filename": "gamepad-code-filled.svg"
+  },
+  {
+    "name": "Gamepad Code",
+    "filename": "gamepad-code.svg"
+  },
+  {
     "name": "Gamepad Cogwheel Filled",
     "filename": "gamepad-cogwheel-filled.svg"
   },
@@ -2300,6 +2308,10 @@
     "filename": "lock.svg"
   },
   {
+    "name": "Lore",
+    "filename": "lore.svg"
+  },
+  {
     "name": "Macro Filled",
     "filename": "macro-filled.svg"
   },
@@ -2362,6 +2374,10 @@
   {
     "name": "Magnifier",
     "filename": "magnifier.svg"
+  },
+  {
+    "name": "MCP",
+    "filename": "mcp.svg"
   },
   {
     "name": "Medal 1 Filled",

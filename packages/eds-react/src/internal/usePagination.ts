@@ -1,4 +1,3 @@
-// Copied from MUI and made some changes for EDS.
 "use client";
 
 import type React from "react";
@@ -83,6 +82,11 @@ interface UsePaginationResult {
   items: UsePaginationItem[];
 }
 
+type ClickEvent = React.MouseEvent<HTMLButtonElement>;
+type Item = UsePaginationItem & { "aria-current"?: "page" | undefined };
+
+const ignoreClick = () => {};
+
 export default function usePagination({
   boundaryCount = 1,
   componentName = "Pagination",
@@ -92,150 +96,86 @@ export default function usePagination({
   disabled = false,
   hideNextButton = false,
   hidePrevButton = false,
-  onChange: handleChange,
+  onChange,
   showFirstButton = false,
   showLastButton = false,
   siblingCount = 1,
-  ...other
-}: UsePaginationProps) {
-  const [page, setPageState] = useControlled<
-    number,
-    number,
-    React.MouseEvent<HTMLButtonElement>
-  >({
+  ...rest
+}: UsePaginationProps): UsePaginationResult {
+  const [currentPage, setPage] = useControlled<number, number, ClickEvent>({
     value: pageProp,
     defaultValue: defaultPage,
     componentName,
     stateVariableName: "page",
   });
+  // Defined unless a controlled `page` prop is later removed, which useControlled warns about.
+  const page = currentPage!;
 
-  const handleClick = (
-    event: React.MouseEvent<HTMLButtonElement>,
-    value: number
-  ) => {
-    if (!pageProp) {
-      setPageState(value);
-    }
-    if (handleChange) {
-      handleChange(value, event);
-    }
+  const list: Item[] = [];
+  const clickTo = (target: number) => (event: ClickEvent) => {
+    if (!pageProp) setPage(target);
+    onChange?.(target, event);
   };
-
-  // https://dev.to/namirsab/comment/2050
-  const range = (start: number, end: number) => {
-    const length = end - start + 1;
-    return Array.from({ length }, (_, i) => start + i);
-  };
-
-  const startPages = range(1, Math.min(boundaryCount, count));
-  const endPages = range(
-    Math.max(count - boundaryCount + 1, boundaryCount + 1),
-    count
-  );
-
-  const siblingsStart = Math.max(
-    Math.min(
-      // Natural start
-      page! - siblingCount,
-      // Lower boundary when page is high
-      count - boundaryCount - siblingCount * 2 - 1
-    ),
-    // Greater than startPages
-    boundaryCount + 2
-  );
-
-  const siblingsEnd = Math.min(
-    Math.max(
-      // Natural end
-      page! + siblingCount,
-      // Upper boundary when page is low
-      boundaryCount + siblingCount * 2 + 2
-    ),
-    // Less than endPages
-    count - boundaryCount - 1
-  );
-
-  // Basic list of items to render
-  // for example itemList = ['first', 'previous', 1, 'ellipsis', 4, 5, 6, 'ellipsis', 10, 'next', 'last']
-  const itemList: (number | string)[] = [
-    ...(showFirstButton ? ["first"] : []),
-    ...(hidePrevButton ? [] : ["previous"]),
-    ...startPages,
-
-    // Start ellipsis
-
-    ...(siblingsStart > boundaryCount + 2
-      ? ["start-ellipsis"]
-      : boundaryCount + 1 < count - boundaryCount
-        ? [boundaryCount + 1]
-        : []),
-
-    // Sibling pages
-    ...range(siblingsStart, siblingsEnd),
-
-    // End ellipsis
-
-    ...(siblingsEnd < count - boundaryCount - 1
-      ? ["end-ellipsis"]
-      : count - boundaryCount > boundaryCount
-        ? [count - boundaryCount]
-        : []),
-
-    ...endPages,
-    ...(hideNextButton ? [] : ["next"]),
-    ...(showLastButton ? ["last"] : []),
-  ];
-
-  // Map the button type to its page number
-  const buttonPage = (type: string) => {
-    switch (type) {
-      case "first":
-        return 1;
-      case "previous":
-        return page! - 1;
-      case "next":
-        return page! + 1;
-      case "last":
-        return count;
-      default:
-        return null;
+  const addPages = (from: number, to: number) => {
+    for (let n = from; n <= to; n++) {
+      const selected = n === page;
+      list.push({
+        onClick: clickTo(n),
+        type: "page",
+        page: n,
+        selected,
+        disabled,
+        "aria-current": selected ? "page" : undefined,
+      });
     }
   };
+  const addButton = (
+    type: "first" | "previous" | "next" | "last",
+    target: number,
+    atEnd: boolean
+  ) =>
+    list.push({
+      onClick: clickTo(target),
+      type,
+      page: target,
+      selected: false,
+      disabled: disabled || atEnd,
+    });
+  const addEllipsis = (type: "start-ellipsis" | "end-ellipsis") =>
+    list.push({
+      onClick: ignoreClick,
+      type,
+      page: null,
+      selected: false,
+      disabled,
+    });
 
-  // Convert the basic item list to PaginationItem props objects
-  const items: UsePaginationItem[] = itemList.map(item => {
-    return typeof item === "number"
-      ? {
-          onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-            handleClick(event, item);
-          },
-          type: "page" as UsePaginationItem["type"],
-          page: item,
-          selected: item === page,
-          disabled,
-          "aria-current": item === page ? "page" : undefined,
-        }
-      : {
-          onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-            const itemPage = buttonPage(item);
-            if (itemPage !== null) handleClick(event, itemPage);
-          },
-          type: item as UsePaginationItem["type"],
-          page: buttonPage(item),
-          selected: false,
-          disabled:
-            disabled ||
-            (!item.includes("ellipsis") &&
-              (item === "next" || item === "last"
-                ? page! >= count
-                : page! <= 1)),
-        };
-  });
+  // Layout: [1..b] [gap] [window around page] [gap] [count-b+1..count].
+  // Each gap slot is one position wide: it shows its page when the window
+  // reaches it and an ellipsis otherwise. The window stays between the gaps.
+  const gapBefore = boundaryCount + 1;
+  const gapAfter = count - boundaryCount;
+  const windowMin = gapBefore + 1;
+  const windowMax = gapAfter - 1;
+  const windowStart = Math.max(
+    windowMin,
+    Math.min(page - siblingCount, windowMax - 2 * siblingCount)
+  );
+  const windowEnd = Math.min(
+    windowMax,
+    Math.max(page + siblingCount, windowMin + 2 * siblingCount)
+  );
 
-  const result: UsePaginationResult = {
-    items,
-    ...other,
-  };
-
-  return result;
+  if (showFirstButton) addButton("first", 1, page <= 1);
+  if (!hidePrevButton) addButton("previous", page - 1, page <= 1);
+  addPages(1, Math.min(boundaryCount, count));
+  if (windowStart > windowMin) addEllipsis("start-ellipsis");
+  else if (gapBefore < gapAfter) addPages(gapBefore, gapBefore);
+  addPages(windowStart, windowEnd);
+  if (windowEnd < windowMax) addEllipsis("end-ellipsis");
+  else if (gapAfter > boundaryCount) addPages(gapAfter, gapAfter);
+  addPages(Math.max(gapAfter + 1, gapBefore), count);
+  if (!hideNextButton) addButton("next", page + 1, page >= count);
+  if (showLastButton) addButton("last", count, page >= count);
+  return { items: list, ...rest };
 }

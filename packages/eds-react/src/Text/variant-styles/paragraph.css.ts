@@ -43,7 +43,7 @@ export const paragraphMD = style([baseParagraph, paragraphMDRamp]);
 export const paragraphSM = style([baseParagraph, paragraphSMRamp]);
 export const paragraphXS = style([baseParagraph, paragraphXSRamp]);
 
-/** See `headingRamps` — the selector-safe single class per paragraph ramp. */
+/** See `headingRamps`: the selector-safe single class per paragraph ramp. */
 export const paragraphRamps = {
   paragraph2XL: paragraph2XLRamp,
   paragraphXL: paragraphXLRamp,

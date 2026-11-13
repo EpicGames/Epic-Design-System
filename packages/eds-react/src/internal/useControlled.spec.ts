@@ -118,7 +118,7 @@ describe("useControlled", () => {
 
   describe("development warnings", () => {
     // Use jest.spyOn so the mock is tracked by Jest and can be cleaned up by
-    // jest.restoreAllMocks() — direct console.error = jest.fn() bypasses that.
+    // jest.restoreAllMocks(), direct console.error = jest.fn() bypasses that.
     let consoleErrorSpy: jest.SpyInstance;
 
     beforeEach(() => {

@@ -24,7 +24,7 @@ export type ComboBoxFreeSoloAddOption = {
 };
 
 export type ComboBoxProps<
-  Value extends IsFreeSolo extends true ? string : number | string,
+  Value extends (IsFreeSolo extends true ? string : number | string),
   IsMulti extends boolean = false,
   IsSearchable extends boolean = true,
   IsClearable extends boolean = false,
@@ -139,9 +139,7 @@ export type ComboBoxProps<
      * @default document.body
      */
     portalContainer?:
-      | HTMLElement
-      | null
-      | React.MutableRefObject<HTMLElement | null>;
+      HTMLElement | null | React.MutableRefObject<HTMLElement | null>;
     /** This is used to enable some special logic needed for async wrappers. */
     inAsyncWrapper?: boolean;
     /** Label for multi-select mode items (`Chip`) remove button (for screen readers). */

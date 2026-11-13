@@ -3,7 +3,7 @@
  *
  * The real package depends on `refractor` v5, which is ESM-only and cannot be
  * parsed by ts-jest's CJS runtime. Tests do not exercise the actual prism
- * tokenizer — they only need the wrapper component to render its children
+ * tokenizer, they only need the wrapper component to render its children
  * inside a `<pre><code class="language-X">…</code></pre>` structure with any
  * forwarded props, and to expose `registerLanguage` so callers can register
  * (mocked) language packs without throwing.

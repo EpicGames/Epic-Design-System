@@ -24,7 +24,7 @@ export interface SwitchClasses {
   labelWrapper: string;
   /** The element that centres the track within its bounding box. */
   container: string;
-  /** The track element — the `<button>` that holds the thumb. */
+  /** The track element: the `<button>` that holds the thumb. */
   track: string;
   /** Size variant classes, applied to the track element. */
   trackSize: {
@@ -49,9 +49,9 @@ const trackSize = switchElement.classNames.variants.size;
  * Single class names for targeting `Switch` from a consumer's own stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class strings to apply to `className` —
+ * selector. For the resolved multi-class strings to apply to `className`,
  * including the classes `Switch` composes from `base/Switch`, `Stack`, and
- * `Text` — use `switchConstruction` instead.
+ * `Text`: use `switchConstruction` instead.
  */
 export const switchClasses: SwitchClasses = {
   root: root.classNames.base,

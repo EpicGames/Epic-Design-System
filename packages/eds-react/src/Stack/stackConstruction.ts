@@ -41,7 +41,7 @@ export interface StackConstruction {
    * Complete class string for the root element, composing `base/Stack`'s
    * layout classes with `Stack`'s own gap classes.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as a
+   * Returns a multi-class string: apply it to `className`, never use it as a
    * CSS selector. Use `stackClasses` for selector-safe single class names.
    */
   root: (variants?: StackRootVariants) => string;
@@ -50,7 +50,7 @@ export interface StackConstruction {
    * `var(--name)` references. To set one, assign the custom property inside
    * the reference: `var(--x)` → `style="--x: 16px"`.
    *
-   * These are names only, never assigned values — `switchConstruction` and
+   * These are names only, never assigned values, `switchConstruction` and
    * `textFieldConstruction` re-export this object, so the names and shape
    * must stay identical.
    */

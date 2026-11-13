@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
-import usePagination from "./usePagination";
+import usePagination, { type UsePaginationItem } from "./usePagination";
 
 describe("usePagination", () => {
   describe("basic rendering", () => {
@@ -217,7 +217,7 @@ describe("usePagination", () => {
         .filter(i => i.type === "page")
         .map(i => i.page);
       // boundaryCount=0 eliminates the first/last-page anchors, so the
-      // page list must not include boundary pages 1 / 20 — only the
+      // page list must not include boundary pages 1 / 20, only the
       // siblings around defaultPage 10.
       expect(pageItems).not.toContain(1);
       expect(pageItems).not.toContain(20);
@@ -405,6 +405,142 @@ describe("usePagination", () => {
       );
       const types = result.current.items.map(i => i.type);
       expect(types).not.toContain("end-ellipsis");
+    });
+  });
+
+  describe("item sequence", () => {
+    const symbol: Record<string, string> = {
+      first: "«",
+      previous: "<",
+      next: ">",
+      last: "»",
+      "start-ellipsis": "…",
+      "end-ellipsis": "…",
+    };
+    const describeItems = (items: UsePaginationItem[]) =>
+      items
+        .map(i =>
+          i.type !== "page"
+            ? symbol[i.type]
+            : i.selected
+              ? `[${i.page}]`
+              : `${i.page}`
+        )
+        .join(" ");
+
+    // [count, page, boundaryCount, siblingCount, expected]
+    it.each([
+      [0, 1, 1, 1, "< >"],
+      [1, 1, 1, 1, "< [1] >"],
+      [2, 2, 1, 1, "< 1 [2] >"],
+      [5, 3, 1, 1, "< 1 2 [3] 4 5 >"],
+      [7, 1, 1, 1, "< [1] 2 3 4 5 6 7 >"],
+      [7, 4, 1, 1, "< 1 2 3 [4] 5 6 7 >"],
+      [8, 1, 1, 1, "< [1] 2 3 4 5 … 8 >"],
+      [8, 4, 1, 1, "< 1 2 3 [4] 5 … 8 >"],
+      [8, 5, 1, 1, "< 1 … 4 [5] 6 7 8 >"],
+      [8, 8, 1, 1, "< 1 … 4 5 6 7 [8] >"],
+      [10, 1, 1, 1, "< [1] 2 3 4 5 … 10 >"],
+      [10, 4, 1, 1, "< 1 2 3 [4] 5 … 10 >"],
+      [10, 5, 1, 1, "< 1 … 4 [5] 6 … 10 >"],
+      [10, 6, 1, 1, "< 1 … 5 [6] 7 … 10 >"],
+      [10, 7, 1, 1, "< 1 … 6 [7] 8 9 10 >"],
+      [10, 10, 1, 1, "< 1 … 6 7 8 9 [10] >"],
+      [20, 10, 0, 1, "< … 9 [10] 11 … >"],
+      [20, 1, 0, 1, "< [1] 2 3 4 … >"],
+      [20, 20, 0, 0, "< … 19 [20] >"],
+      [20, 10, 0, 0, "< … [10] … >"],
+      [20, 10, 1, 0, "< 1 … [10] … 20 >"],
+      [20, 10, 2, 2, "< 1 2 … 8 9 [10] 11 12 … 19 20 >"],
+      [20, 3, 2, 2, "< 1 2 [3] 4 5 6 7 8 … 19 20 >"],
+      [20, 18, 2, 2, "< 1 2 … 13 14 15 16 17 [18] 19 20 >"],
+      [5, 3, 3, 1, "< 1 2 [3] 4 5 >"],
+      [9, 5, 1, 3, "< 1 2 3 4 [5] 6 7 8 9 >"],
+      [11, 6, 1, 3, "< 1 2 3 4 5 [6] 7 8 9 10 11 >"],
+    ])(
+      "count=%i page=%i boundaryCount=%i siblingCount=%i -> %s",
+      (count, page, boundaryCount, siblingCount, expected) => {
+        const { result } = renderHook(() =>
+          usePagination({ count, page, boundaryCount, siblingCount })
+        );
+        expect(describeItems(result.current.items)).toBe(expected);
+      }
+    );
+
+    it("puts first and last buttons outside previous and next", () => {
+      const { result } = renderHook(() =>
+        usePagination({
+          count: 3,
+          page: 2,
+          showFirstButton: true,
+          showLastButton: true,
+        })
+      );
+      expect(describeItems(result.current.items)).toBe("« < 1 [2] 3 > »");
+    });
+  });
+
+  describe("item fields", () => {
+    it("disables every navigation button when count is 0", () => {
+      const { result } = renderHook(() =>
+        usePagination({ count: 0, showFirstButton: true, showLastButton: true })
+      );
+      expect(result.current.items.map(i => [i.type, i.disabled])).toEqual([
+        ["first", true],
+        ["previous", true],
+        ["next", true],
+        ["last", true],
+      ]);
+    });
+
+    it("enables first and previous but not next and last on the last page", () => {
+      const { result } = renderHook(() =>
+        usePagination({
+          count: 3,
+          page: 3,
+          showFirstButton: true,
+          showLastButton: true,
+        })
+      );
+      const disabledByType = Object.fromEntries(
+        result.current.items
+          .filter(i => i.type !== "page")
+          .map(i => [i.type, i.disabled])
+      );
+      expect(disabledByType).toEqual({
+        first: false,
+        previous: false,
+        next: true,
+        last: true,
+      });
+    });
+
+    it("sets aria-current only on the selected page", () => {
+      const { result } = renderHook(() => usePagination({ count: 3, page: 2 }));
+      const ariaCurrent = result.current.items.map(
+        i => (i as { "aria-current"?: string })["aria-current"]
+      );
+      expect(ariaCurrent).toEqual([
+        undefined,
+        undefined,
+        "page",
+        undefined,
+        undefined,
+      ]);
+    });
+
+    it("keeps ellipses enabled unless the component is disabled", () => {
+      const { result } = renderHook(() =>
+        usePagination({ count: 20, page: 10 })
+      );
+      const ellipses = result.current.items.filter(i =>
+        i.type.endsWith("ellipsis")
+      );
+      expect(ellipses).toHaveLength(2);
+      ellipses.forEach(i => {
+        expect(i.disabled).toBe(false);
+        expect(i.selected).toBe(false);
+      });
     });
   });
 });

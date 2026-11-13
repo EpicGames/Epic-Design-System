@@ -313,7 +313,7 @@ describe("ChipGroup branch coverage", () => {
       </ChipGroup>
     );
     expect(screen.getByTestId("not-chip")).toBeInTheDocument();
-    // DevConsole forwards args as an array — flatten before matching.
+    // DevConsole forwards args as an array, flatten before matching.
     const errorText = consoleSpy.mock.calls.flat(2).join(" ");
     expect(errorText).toContain("Chip");
     expect(errorText).toContain("ChipGroup");

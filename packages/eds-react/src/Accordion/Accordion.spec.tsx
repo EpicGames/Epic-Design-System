@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { themeVars } from "../theme/themeVars.css";
 import { Accordion } from "./Accordion";
 import { accordionConstruction } from "./accordionConstruction";
 
@@ -57,6 +58,17 @@ describe("Accordion", () => {
     );
     // eslint-disable-next-line testing-library/no-node-access
     expect(ghostClass).not.toBe((def.firstChild as HTMLElement).className);
+  });
+
+  it("eases only the header fill, on the large-surface hover timing", () => {
+    render(<Accordion headerTitle="Title">Content</Accordion>);
+    const header = getComputedStyle(screen.getByRole("button"));
+
+    expect(header.transitionProperty).toBe("background-color");
+    expect(header.transitionDuration).toBe(themeVars.animation.hover.lg);
+    expect(header.transitionTimingFunction).toBe(
+      themeVars.animation.easing.easeInOutQuad
+    );
   });
 });
 

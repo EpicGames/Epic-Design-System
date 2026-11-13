@@ -9,23 +9,9 @@ import { tagClasses } from "./tagClasses.css";
 commonTests(<Tag label="Label" />);
 
 describe("Tag branch coverage", () => {
-  it("renders with icon", () => {
-    render(<Tag label="Status" icon={<Icon data-testid="tag-icon" />} />);
-    expect(screen.getByTestId("tag-icon")).toBeInTheDocument();
-  });
-
   it("renders without icon", () => {
     render(<Tag label="No Icon" />);
     expect(screen.getByText("No Icon")).toBeInTheDocument();
-  });
-
-  it("renders a link-hint SVG when interactive + showLinkHint", () => {
-    const { container } = render(
-      <Tag label="Click" as="a" interactive showLinkHint />
-    );
-    // The link hint renders as a ChevronRightIcon SVG inside the Tag.
-    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-    expect(container.querySelector("svg")).toBeInTheDocument();
   });
 
   it("warns when showLinkHint used without interactive", () => {
@@ -160,7 +146,7 @@ describe("tagConstruction conformance", () => {
 
     // The recipe declares a `color × emphasis` compound entry (26, applied
     // regardless of `interactive`) and a `color × emphasis × interactive: true`
-    // entry layering on hover/press state (26 more) — 52 in total. Testing
+    // entry layering on hover/press state (26 more), 52 in total. Testing
     // every color at both emphasis levels, with `interactive` both off and on,
     // exercises every one of them at least once.
     it.each(

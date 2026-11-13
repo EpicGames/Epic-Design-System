@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { type Direction, useDirection } from "../internal/useDirection";
+import type { Direction } from "./direction";
 
 type MeasurementConfig<T extends HTMLElement, U extends HTMLElement> = {
   calculateStyles: (
@@ -13,18 +13,22 @@ type MeasurementConfig<T extends HTMLElement, U extends HTMLElement> = {
     activeElement: U,
     direction: Direction
   ) => Record<string, string | number>;
+  /**
+   * Reading direction, from the caller's own direction source, so the
+   * indicator and the rest of the component always agree.
+   */
+  dir: Direction;
 };
 
 export function useAnimateSelected<
   T extends HTMLElement,
   U extends HTMLElement,
->({ calculateStyles }: MeasurementConfig<T, U>) {
+>({ calculateStyles, dir }: MeasurementConfig<T, U>) {
   const [elementStyle, setElementStyle] = useState<
     Record<string, string | number>
   >({});
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const dir = useDirection();
   const containerRef = useRef<T>(null);
   const activeElementRef = useRef<U>(null);
   const animatedElementRef = useRef<T | null>(null);

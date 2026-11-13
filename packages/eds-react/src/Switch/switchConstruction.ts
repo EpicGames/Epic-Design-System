@@ -1,6 +1,6 @@
 import { cx } from "classix";
 // Switch's own stylesheet must be imported before the layers it composes, so its
-// rules keep winning equal-specificity ties against `Stack`'s — `labelWrapper`
+// rules keep winning equal-specificity ties against `Stack`'s, `labelWrapper`
 // overrides Stack's `gap` and `display`. Rollup emits CSS side effects in module
 // order, so moving this import changes the cascade.
 // eslint-disable-next-line import/order
@@ -76,13 +76,13 @@ export interface SwitchConstruction {
    * reference: `var(--x)` → `style="--x: 16px"`.
    *
    * `Switch` assigns `gap` only, with the value of the `16` dimension token.
-   * Values are the consumer's to assign — the contract exports names only.
+   * Values are the consumer's to assign, the contract exports names only.
    */
   vars: typeof stackConstruction.vars;
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`, never
+ * Callable slots return multi-class strings, apply them to `className`, never
  * use them as CSS selectors. Use `switchClasses` for selector-safe single class
  * names.
  *
@@ -92,7 +92,7 @@ export interface SwitchConstruction {
  *   root's size class, so each must be a real descendant of the root. The
  *   track's own size dimensions (`gap`/`height`/`width`) come from the `size`
  *   variant applied directly at the call site (`switchElement({size})`), not
- *   from a root-size-keyed descendant selector — but the track must still be
+ *   from a root-size-keyed descendant selector, but the track must still be
  *   a real descendant of the root, because its `noLabel` target-area
  *   `::after` rule keys off the root's `noLabel` class.
  * - The thumb must be a child of the track.
@@ -105,7 +105,7 @@ export interface SwitchConstruction {
  * - `aria-labelledby` points at the label element when one is rendered (or at
  *   the consumer's own `aria-labelledby`, if given). Passing `aria-label`
  *   suppresses `aria-labelledby` outright, whether or not a visible label is
- *   also rendered — the track then carries only `aria-label`.
+ *   also rendered, the track then carries only `aria-label`.
  * - The root carries `aria-disabled`, which drives the disabled label colour and
  *   the `not-allowed` cursor on the label row.
  *
@@ -113,11 +113,11 @@ export interface SwitchConstruction {
  *
  * - `data-state="checked" | "unchecked"` on **both** the track and the thumb.
  *   `Switch` gets these from Radix. They drive the track's fill and border
- *   colour and its `flex-direction` — which is what moves the thumb — as well as
+ *   colour and its `flex-direction`, which is what moves the thumb, as well as
  *   the thumb's own colour. There is no class equivalent: the consumer must set
  *   the attribute on both elements and keep them in sync.
  * - `disabled` on the track, for its own disabled fill, cursor, and opacity,
- *   and — via `:disabled`-keyed descendant selectors — for the thumb's
+ *   and, via `:disabled`-keyed descendant selectors, for the thumb's
  *   disabled colour when checked, and for the check/cross icon's disabled
  *   colour. Setting `disabled` on the track is therefore also required for a
  *   disabled+checked or disabled+`withIcon` switch to render its thumb and
@@ -138,10 +138,10 @@ export interface SwitchConstruction {
  *
  * - the `container`'s height and width,
  * - the `track`'s height and its gap between thumb and icon,
- * - the `thumb`'s width and height — it has none of its own, so a track sized
+ * - the `thumb`'s width and height, it has none of its own, so a track sized
  *   without one leaves the thumb invisible,
  * - the `checkIcon` / `xIcon` dimensions,
- * - the `label`'s leading offset, **and its typography** — `label` composes no
+ * - the `label`'s leading offset, **and its typography**, `label` composes no
  *   `Text` variant when opted out, rather than falling back to the `md` ramp.
  *   This is deliberate: a half-opt-out that kept `md` typography would look
  *   nearly right at one size and wrong at every other.
@@ -151,7 +151,7 @@ export interface SwitchConstruction {
  * still render, at the default size's artwork, for you to scale.
  *
  * To reapply an EDS type ramp to an element you render yourself, use
- * `textConstruction.root({ variant })` from `@epicgames/eds-react/classes/Text` — it
+ * `textConstruction.root({ variant })` from `@epicgames/eds-react/classes/Text`, it
  * carries the ramp's composed base (family, weight, antialiasing) that
  * hand-picked tokens or a single ramp class would miss.
  */

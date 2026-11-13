@@ -136,6 +136,12 @@ export const link = style({
   textDecoration: "underline",
   color: themeVars.color.foreground.onAccent.primary,
   selectors: {
+    // `Link` keeps a transparent underline at rest in an equally specific class, so
+    // the winner would depend on CSS load order; the root ancestor out-specifies it.
+    [`${alertBannerClasses.classNames.base} &`]: {
+      textDecorationLine: "underline",
+      textDecorationColor: "currentColor",
+    },
     [`&:focus-visible`]: {
       outlineColor: themeVars.color.border.focus.inverse,
       textDecoration: "underline",

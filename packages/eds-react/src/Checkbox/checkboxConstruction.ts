@@ -4,7 +4,7 @@ import { stackConstruction } from "../Stack/stackConstruction";
 import { textConstruction } from "../Text/textConstruction";
 // `labelWrapper`'s `&&` selector doubles its specificity (0-2-0) against
 // Stack's plain `display` rule (0-1-0), so it wins regardless of import
-// order — unlike `Radio`/`RadioGroup`, there is no equal-specificity tie
+// order, unlike `Radio`/`RadioGroup`, there is no equal-specificity tie
 // here for import order to settle, and the default (composed-before-sibling)
 // `import/order` grouping is left as-is.
 import {
@@ -78,13 +78,13 @@ export interface CheckboxConstruction {
    *
    * `Checkbox` assigns `gap` to the `8` dimension token on `labelWrapper` and
    * to the `4` dimension token on `textStack`. Values are the consumer's to
-   * assign — the contract exports names only.
+   * assign, the contract exports names only.
    */
   vars: typeof stackConstruction.vars;
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`, never
+ * Callable slots return multi-class strings, apply them to `className`, never
  * use them as CSS selectors. Use `checkboxClasses` for selector-safe single
  * class names.
  *
@@ -97,10 +97,10 @@ export interface CheckboxConstruction {
  *   the `size` variant applied directly at the call site
  *   (`checkboxContainer({size})` / `checkbox({size})`), not from a
  *   root-size-keyed descendant selector. They must still be real descendants
- *   of `root`, though: their `noLabel` hit-target tweak — `checkboxContainer`'s
- *   `position: relative`, `checkbox`'s `::after` — is a descendant selector
+ *   of `root`, though: their `noLabel` hit-target tweak, `checkboxContainer`'s
+ *   `position: relative`, `checkbox`'s `::after`, is a descendant selector
  *   keyed off `root`'s `noLabel` class.
- * - `labelWrapper` must be a **direct child** of `root` — its disabled cursor
+ * - `labelWrapper` must be a **direct child** of `root`, its disabled cursor
  *   rule uses a child combinator.
  * - `iconWrapper` is a child of `checkbox`, wrapping whichever icon (`icon`)
  *   is currently shown.
@@ -124,14 +124,14 @@ export interface CheckboxConstruction {
  *
  * - `data-state="checked" | "unchecked" | "indeterminate"` on `checkbox`.
  *   `Checkbox` gets this from Radix. It drives the checkbox's fill and border
- *   colour — there is no class equivalent, so the consumer must set it
+ *   colour, there is no class equivalent, so the consumer must set it
  *   directly, including the `"indeterminate"` state, which has no
  *   corresponding boolean prop.
  * - The native `disabled` attribute on `checkbox`, for its own disabled fill,
  *   cursor, border colour, and opacity, via an `&[disabled]` selector. Radix
  *   also sets `data-disabled=""` (an empty string, its own convention for the
  *   attribute) on the same element, but `Checkbox` never overrides that
- *   convention the way `Radio` does — contrast `Radio/radioConstruction.ts`'s
+ *   convention the way `Radio` does, contrast `Radio/radioConstruction.ts`'s
  *   `indicator`, which `Radio` itself sets to the literal string `"true"` /
  *   `"false"`. `aria-disabled="true"` on `root` covers `label`, `description`,
  *   and `icon` instead; the two are not interchangeable.

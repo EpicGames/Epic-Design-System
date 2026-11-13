@@ -20,7 +20,7 @@ export interface RadioClasses {
   };
   /** The element that centres the control within its bounding box. */
   container: string;
-  /** The control element — the `<button role="radio">`. */
+  /** The control element: the `<button role="radio">`. */
   control: string;
   /** Size variant classes, applied to the control element. */
   controlSize: {
@@ -32,7 +32,7 @@ export interface RadioClasses {
   controlNoLabel: string;
   /**
    * The dot shown inside the control while checked. Absent from the DOM
-   * otherwise — see `radioConstruction`'s "Runtime-set attributes" note.
+   * otherwise, see `radioConstruction`'s "Runtime-set attributes" note.
    */
   indicator: string;
   /** The `<label>` row wrapping the control and its label text. */
@@ -56,8 +56,8 @@ const controlVariants = control.classNames.variants;
  * selector. There is no entry for the `textGroup` slot: `Radio` contributes
  * no class of its own there, so `radioConstruction.textGroup` is composed
  * entirely from `Stack`. For the resolved multi-class strings to apply to
- * `className` — including the classes `Radio` composes from `Stack` and
- * `Text` — use `radioConstruction` instead.
+ * `className`: including the classes `Radio` composes from `Stack` and
+ * `Text`: use `radioConstruction` instead.
  */
 export const radioClasses: RadioClasses = {
   root: radioRoot.classNames.base,

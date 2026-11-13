@@ -25,6 +25,7 @@ import {
   dimension_px_16,
 } from "../../../internal/tokenValues.css";
 import { createOffsetMiddleware } from "./offset";
+import { popupSizing } from "./popupSizing";
 
 type UseFloatingListProps<
   Value extends number | string,
@@ -295,15 +296,31 @@ const useFloatingList: <
                 ? "fit-content"
                 : `${controlWidth}px`;
 
-            Object.assign(elements.floating.style, {
-              width,
-              maxHeight: `${availableHeight}px`,
-              ...menuStyle,
-            });
+            const listbox = elements.floating.firstElementChild;
+            Object.assign(
+              elements.floating.style,
+              popupSizing({
+                menuStyle,
+                defaultWidth: width,
+                availableHeight,
+                virtualized,
+                listboxBounds: listbox ? getComputedStyle(listbox) : undefined,
+              })
+            );
           },
           padding: parseInt(dimension_px_16),
         },
-        [hasEnoughSpaceOnBottom, autoWidth]
+        [
+          hasEnoughSpaceOnBottom,
+          autoWidth,
+          virtualized,
+          menuStyle?.width,
+          menuStyle?.minWidth,
+          menuStyle?.maxWidth,
+          menuStyle?.height,
+          menuStyle?.minHeight,
+          menuStyle?.maxHeight,
+        ]
       ),
     ],
   });

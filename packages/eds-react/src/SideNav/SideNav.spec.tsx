@@ -364,7 +364,7 @@ describe("SideNavSection polymorphic as prop", () => {
 
 describe("SideNavItem with icon and endAdornment", () => {
   it("marks a selected SideNavLink with aria-current=page", () => {
-    // Renamed from "renders SideNavLink with icon" — the original test
+    // Renamed from "renders SideNavLink with icon", the original test
     // didn't pass an `icon` prop, it actually verified the `selected`
     // → `aria-current="page"` behaviour.
     render(
@@ -671,24 +671,6 @@ describe("SideNav roving tabindex stability under dynamic item sets", () => {
 });
 
 describe("SideNavTreeItem", () => {
-  it("should render with label", () => {
-    render(
-      <SideNavRoot aria-label="Tree nav">
-        <SideNavShell>
-          <SideNavMenu>
-            <SideNavTreeItem label="Parent">
-              <SideNavMenuItem>
-                <SideNavLink href="#child">Child</SideNavLink>
-              </SideNavMenuItem>
-            </SideNavTreeItem>
-          </SideNavMenu>
-        </SideNavShell>
-      </SideNavRoot>
-    );
-
-    expect(screen.getByRole("button", { name: "Parent" })).toBeInTheDocument();
-  });
-
   it("should be collapsed by default", () => {
     render(
       <SideNavRoot aria-label="Tree nav">

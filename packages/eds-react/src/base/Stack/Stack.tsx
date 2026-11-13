@@ -3,8 +3,11 @@
 import React from "react";
 import { cx } from "classix";
 import type { PolymorphicProps } from "../Box";
+import { DevConsole } from "../../internal/devConsole";
 import type { StackOwnProps } from "./BaseStackOwnProps";
 import { baseStackConstruction } from "./baseStackConstruction";
+
+const logger = new DevConsole("Stack");
 
 const _defaultElement = "div";
 type DefaultElement = typeof _defaultElement;
@@ -34,6 +37,10 @@ export const Stack: <C extends React.ElementType = DefaultElement>(
   ref: typeof props.ref
 ) {
   const Component = as || _defaultElement;
+  if (justify === "baseline")
+    logger.warn(
+      '`justify="baseline"` is deprecated and has no effect on a flex container; use `align="baseline"` to align children on their text baseline.'
+    );
   const style: React.CSSProperties = React.useMemo(() => {
     const allGapProps = {
       gap,

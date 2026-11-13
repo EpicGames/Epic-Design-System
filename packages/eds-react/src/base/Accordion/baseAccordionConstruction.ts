@@ -26,7 +26,7 @@ export type BaseAccordionRootVariants = {
 /**
  * @internal
  *
- * `base/Accordion`'s own classes, without `Stack`'s — `base/Accordion.tsx`
+ * `base/Accordion`'s own classes, without `Stack`'s, `base/Accordion.tsx`
  * renders its root as a `Stack` with `gap={0}`, which adds its own class at
  * render time and would double it. Defaults mirror `base/Accordion`'s prop
  * defaults, so a call site only needs to name the props it would pass in
@@ -46,7 +46,7 @@ export const baseAccordionConstruction = {
   contentWrapperExpanded,
   /** Clips the content region during the height animation, and carries the native `inert` attribute while collapsed. */
   contentInner,
-  /** The content region's padding. Sized by descendant selectors keyed on the root's `size` class — takes no variant argument of its own. */
+  /** The content region's padding. Sized by descendant selectors keyed on the root's `size` class, takes no variant argument of its own. */
   content,
   /** Fades the content region in and out. */
   contentSlot,

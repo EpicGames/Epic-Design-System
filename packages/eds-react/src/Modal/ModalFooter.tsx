@@ -2,15 +2,15 @@
 
 import React from "react";
 import { Stack } from "../Stack";
-import { type Button, type ButtonProps } from "../Button";
+import { type ButtonProps } from "../Button";
 import { useModalContext } from "./ModalContext";
 import * as styles from "./ModalFooter.css";
 
 export type ModalFooterProps = {
-  /** Button for the close/cancel action button. */
-  closeButton?: React.ComponentProps<typeof Button>;
-  /** Button for the submit/primary action button. */
-  submitButton?: React.ComponentProps<typeof Button>;
+  /** `<Button>` element for the close/cancel action, e.g. `<Button>Cancel</Button>`. */
+  closeButton?: React.ReactElement<ButtonProps>;
+  /** `<Button>` element for the submit/primary action, e.g. `<Button>Submit</Button>`. */
+  submitButton?: React.ReactElement<ButtonProps>;
   /** Full width buttons. */
   fullWidthButtons?: boolean;
 };

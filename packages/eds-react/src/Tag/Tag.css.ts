@@ -5,7 +5,6 @@ import { themeVars } from "../theme";
 import { resetStyles } from "../internal/0-baseStyles.css";
 import { uiSM, uiMD } from "../Text/variant-styles/ui.css";
 import { label as buttonLabel } from "../base/Button/1-Button.css";
-import { iconClasses } from "../Icon/Icon.css";
 
 export const root = recipe({
   base: [
@@ -50,6 +49,13 @@ export const root = recipe({
       true: {
         position: "relative",
         cursor: "pointer",
+        selectors: {
+          "&&": {
+            transitionProperty: "background-color, color",
+            transitionDuration: themeVars.animation.hover.sm,
+            transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
+          },
+        },
       },
     },
     size: {
@@ -732,14 +738,6 @@ globalStyle(`${root.classNames.variants.size.md} .${buttonLabel}`, {
 globalStyle(`${root.classNames.variants.size.lg} .${buttonLabel}`, {
   gap: themeVars.status.gap["2xl"],
 });
-
-globalStyle(
-  `${root.classNames.base} ${iconClasses.classNames.base}${iconClasses.classNames.base}${iconClasses.classNames.base}`,
-  {
-    marginInlineStart: 0,
-    translate: 0,
-  }
-);
 
 export const label = style({
   textOverflow: "ellipsis",

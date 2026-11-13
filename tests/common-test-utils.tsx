@@ -108,13 +108,22 @@ export function commonTests(
   // TODO(tests): add tests to ensure all of className/style/id/ref are passed to the same element (usually the root element)
 }
 
-export function setupTestLinter(lib: string) {
+export function setupTestLinter(
+  lib: string,
+  options?: {
+    /** Component directories that are not checked. @default the `@epicgames/eds-react` exclude list */
+    exclude?: string[];
+    /** Spec file to check for a directory, when it is not `<Directory>.spec.tsx`. */
+    specFiles?: Record<string, string>;
+  }
+) {
+  const excluded = options?.exclude ?? exclude;
   const dirName = lib.replace("@", "").replace("/", "-");
   const dirPath = path.join(__dirname, `../packages/${dirName}/src`);
   const componentsToTest = fs
     .readdirSync(dirPath)
     .filter(
-      filename => filename.match(/^[A-Z]\w+$/) && !exclude.includes(filename)
+      filename => filename.match(/^[A-Z]\w+$/) && !excluded.includes(filename)
     )
     .map(filename => ({
       componentName: filename,
@@ -125,7 +134,10 @@ export function setupTestLinter(lib: string) {
     describe.each(componentsToTest)(
       "$componentName has tests",
       ({ componentName, componentDir }) => {
-        const specFile = path.join(componentDir, `${componentName}.spec.tsx`);
+        const specFile = path.join(
+          componentDir,
+          options?.specFiles?.[componentName] ?? `${componentName}.spec.tsx`
+        );
         test("spec file exists", () => {
           expect(fs.existsSync(specFile)).toBe(true);
         });

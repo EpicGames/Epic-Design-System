@@ -58,9 +58,9 @@ const { size, fullWidth, loading } = baseButtonClasses.classNames.variants;
  * callable value here would ship its own source text as a `$var` value with no
  * build error.
  *
- * For the resolved multi-class strings to apply to `className` — including the
+ * For the resolved multi-class strings to apply to `className`, including the
  * `size × iconPosition="alone"` compound variants, which no flat map can
- * express — use `buttonConstruction.root()` instead.
+ * express, use `buttonConstruction.root()` instead.
  */
 export const buttonClasses: ButtonClasses = {
   root: buttonClass,

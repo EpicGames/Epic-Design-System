@@ -2,6 +2,15 @@ import { recipe } from "@vanilla-extract/recipes";
 import type { RecipeVariants } from "@vanilla-extract/recipes";
 import { globalStyle, style } from "@vanilla-extract/css";
 import { calc } from "@vanilla-extract/css-utils";
+import {
+  popoverBackground,
+  popoverBlur,
+  popoverBorderColor,
+  popoverBorderWidth,
+  popoverRadius,
+  popoverScroller,
+  popoverSurface,
+} from "../internal/popoverSurface.css";
 import { menuZIndex } from "../internal/consts";
 import { counterClasses } from "../Counter/Counter.css";
 import { themeVars } from "../theme";
@@ -40,20 +49,30 @@ export const submenuPopover = style({
   },
 });
 
+const radius = {
+  lg: themeVars.selection.radius.parent.xlNext,
+  md: themeVars.selection.radius.parent.xlNext,
+  sm: themeVars.selection.radius.parent.lgNext,
+  fieldBasedLg: themeVars.selection.radius.parent["2xlNext"],
+};
+
+export const menuSurfaceVars = {
+  [popoverBackground]: themeVars.color.material[300],
+  [popoverBlur]: themeVars.effect.material.blur[75],
+  [popoverBorderWidth]: themeVars.size.borderWidth.ui.sm,
+  [popoverBorderColor]: themeVars.color.border.subdued,
+};
+
 export const menu = recipe({
   base: [
     resetStyles,
+    popoverScroller,
     {
       colorScheme: "dark", // For dark-mode scrollbar
       boxSizing: "border-box",
-      boxShadow: themeVars.shadow.bottom.md,
-      background: themeVars.color.material[300],
-      WebkitBackdropFilter: themeVars.effect.material.blur[75], // needed for safari
-      backdropFilter: themeVars.effect.material.blur[75],
       padding: themeVars.size.dimension[1],
-      borderWidth: themeVars.size.borderWidth.ui.sm,
+      borderWidth: popoverBorderWidth,
       borderStyle: "solid",
-      borderColor: themeVars.color.border.subdued,
       width: "100%",
       height: "auto", // Match height of parent Popover
       overflowY: "auto",
@@ -68,13 +87,13 @@ export const menu = recipe({
     },
     size: {
       lg: {
-        borderRadius: themeVars.selection.radius.parent.xlNext,
+        borderRadius: radius.lg,
       },
       md: {
-        borderRadius: themeVars.selection.radius.parent.xlNext,
+        borderRadius: radius.md,
       },
       sm: {
-        borderRadius: themeVars.selection.radius.parent.lgNext,
+        borderRadius: radius.sm,
       },
     },
   },
@@ -85,7 +104,54 @@ export const menu = recipe({
         size: "lg",
       },
       style: {
-        borderRadius: themeVars.selection.radius.parent["2xlNext"],
+        borderRadius: radius.fieldBasedLg,
+      },
+    },
+  ],
+});
+
+// A scroll container does not clip its own classic scrollbar to its
+// border-radius, so an ancestor clips it instead. The popover's shadow lives
+// on this ancestor, because a shadow painted inside the clip would be cut off.
+export const menuClip = recipe({
+  base: [
+    popoverSurface,
+    {
+      vars: menuSurfaceVars,
+      display: "flex",
+      overflow: "hidden",
+      boxShadow: themeVars.shadow.bottom.md,
+    },
+  ],
+  variants: {
+    fieldBased: {
+      true: {},
+      false: {},
+    },
+    size: {
+      lg: {
+        borderRadius: radius.lg,
+        vars: { [popoverRadius]: radius.lg },
+      },
+      md: {
+        borderRadius: radius.md,
+        vars: { [popoverRadius]: radius.md },
+      },
+      sm: {
+        borderRadius: radius.sm,
+        vars: { [popoverRadius]: radius.sm },
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      variants: {
+        fieldBased: true,
+        size: "lg",
+      },
+      style: {
+        borderRadius: radius.fieldBasedLg,
+        vars: { [popoverRadius]: radius.fieldBasedLg },
       },
     },
   ],
@@ -100,6 +166,9 @@ export const menuItem = recipe({
       position: "relative", // For focus highlight absolute positioning
       alignContent: "center",
       background: themeVars.color.background.fill.transparent.default,
+      transitionProperty: "background-color",
+      transitionDuration: themeVars.animation.hover.sm,
+      transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       selectors: {
         // If these are changed, also update estimateListItemHeight utility of ComboBox.
         [`${menu.classNames.variants.size.lg} &`]: {

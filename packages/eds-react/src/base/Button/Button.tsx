@@ -9,6 +9,7 @@ import { getDisabledClickHandlers } from "../../internal/disabledClickHandlers";
 import type { PolymorphicProps } from "../../internal/htmlProps";
 import { overrideProps } from "../../internal/overrideProps";
 import { useLocalization } from "../../internal/useLocalization";
+import type { ButtonOwnProps as SharedButtonOwnProps } from "../../Button/ButtonOwnProps";
 import {
   baseButtonConstruction,
   type Variants,
@@ -19,31 +20,7 @@ const logger = new DevConsole("Button");
 export const defaultElement = "button";
 export type DefaultElement = typeof defaultElement;
 
-type ButtonOwnProps = {
-  /**
-   * Size. Set to `false` to opt out of built-in size styling for custom responsive sizing.
-   * @default "md"
-   */
-  size?: Variants["size"] | false;
-  /** Icon element to render. */
-  icon?: React.ReactNode;
-  /**
-   * Position of the icon relative to the label.
-   * @default "start"
-   */
-  iconPosition?: "start" | "end";
-  /**
-   * Whether the button stretches to fill its container.
-   * @default false
-   */
-  fullWidth?: boolean;
-  /**
-   * Whether the button is in a loading state.
-   * @default false
-   */
-  loading?: boolean;
-  /** Accessible label to announce while loading. */
-  loadingLabel?: string;
+type ButtonOwnProps = Omit<SharedButtonOwnProps<React.ReactNode>, "variant"> & {
   /** @internal Component name for logging purposes. */
   componentName?: string;
 };
@@ -103,7 +80,7 @@ export const Button: <C extends React.ElementType = DefaultElement>(
       ? true
       : undefined;
 
-  // Icon normalization — add icon class
+  // Icon normalization: add icon class
   const iconElement = icon as React.ReactElement<IconProps> | undefined;
   const normalizedIcon = overrideProps<IconProps>(icon, {
     className: cx(baseButtonConstruction.icon, iconElement?.props?.className),

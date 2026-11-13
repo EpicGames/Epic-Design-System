@@ -1,3 +1,21 @@
+type InverseForegroundTokens = {
+  color: {
+    foreground: {
+      inverse: { primary: string; secondary: string };
+    };
+  };
+};
+
+/** The token object `adaptInverseForeground` returns for `T`. */
+export type AdaptedInverseForeground<T extends InverseForegroundTokens> = T & {
+  color: {
+    foreground: {
+      inverse: string;
+      inverseSecondary: string;
+    };
+  };
+};
+
 /**
  * TODO(v4): remove this compatibility shim.
  *
@@ -14,17 +32,9 @@
  * In v4, delete this shim, let the nested shape surface on `themeVars`, and
  * repoint consumers from `foreground.inverse` to `foreground.inverse.primary`.
  */
-export const adaptInverseForeground = <
-  T extends {
-    color: {
-      foreground: {
-        inverse: { primary: string; secondary: string };
-      };
-    };
-  },
->(
+export const adaptInverseForeground = <T extends InverseForegroundTokens>(
   tokens: T
-) => ({
+): AdaptedInverseForeground<T> => ({
   ...tokens,
   color: {
     ...tokens.color,

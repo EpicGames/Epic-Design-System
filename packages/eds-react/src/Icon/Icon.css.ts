@@ -4,8 +4,7 @@ import type { RecipeVariants } from "@vanilla-extract/recipes";
 import tokens from "@epicgames/eds-tokens";
 import { themeVars } from "../theme";
 import { textVariants as textVariantsClasses } from "../Text/variant-styles";
-import { linkClasses, linkFontSizes } from "../Link/Link.css";
-import { paginationItemForIconAlignment } from "../internal/specialCases.css";
+import { linkClasses, linkFontSizes, linkIconSlot } from "../Link/Link.css";
 
 export const iconSizeVar = createVar();
 
@@ -22,38 +21,39 @@ export const iconClasses = recipe({
     },
 
     selectors: {
-      [`${linkClasses.classNames.variants.size.md}:not(.${paginationItemForIconAlignment}) &`]:
-        {
-          translate: `0 calc((${linkFontSizes.md} * ${
-            parseFloat(tokens.size.lineHeight[165].slice(0, -1)) / 100
-          } / 2 - ${linkFontSizes.md}) / 2)`,
-        },
-      [`${linkClasses.classNames.variants.size.sm}:not(.${paginationItemForIconAlignment}) &`]:
-        {
-          translate: `0 calc((${linkFontSizes.sm} * ${
-            parseFloat(tokens.size.lineHeight[165].slice(0, -1)) / 100
-          } / 2 - ${linkFontSizes.sm}) / 2)`,
-        },
+      [`${linkClasses.classNames.variants.size.md} &.${linkIconSlot}`]: {
+        translate: `0 calc((${linkFontSizes.md} * ${
+          parseFloat(tokens.size.lineHeight[165].slice(0, -1)) / 100
+        } / 2 - ${linkFontSizes.md}) / 2)`,
+      },
+      [`${linkClasses.classNames.variants.size.sm} &.${linkIconSlot}`]: {
+        translate: `0 calc((${linkFontSizes.sm} * ${
+          parseFloat(tokens.size.lineHeight[165].slice(0, -1)) / 100
+        } / 2 - ${linkFontSizes.sm}) / 2)`,
+      },
       [`${linkClasses({
         size: "lg",
-      }).replaceAll(" ", "")} &, :where(${textVariantsClasses.headingXL},
+      }).replaceAll(
+        " ",
+        ""
+      )} &:where(.${linkIconSlot}), :where(${textVariantsClasses.headingXL},
       ${textVariantsClasses.heading2XL},
       ${textVariantsClasses.heading3XL},
       ${textVariantsClasses.heading4XL},
       ${textVariantsClasses.paragraphLG},
       ${textVariantsClasses.uiLG},
-      ${textVariantsClasses.listLG}) ${linkClasses.classNames.base} &`]: {
-        marginInline: themeVars.size.dimension[4],
-        verticalAlign: "middle",
-        translate: `0 calc((${linkFontSizes.lg} * ${
-          parseFloat(tokens.size.lineHeight[165].slice(0, -1)) / 100
-        } / 2 - ${linkFontSizes.lg}) / 2)`,
-      },
-      [`${linkClasses.classNames.base}:not(.${paginationItemForIconAlignment}) &`]:
+      ${textVariantsClasses.listLG}) ${linkClasses.classNames.base} &:where(.${linkIconSlot})`]:
         {
-          marginInlineStart: themeVars.size.dimension[4],
+          marginInline: themeVars.size.dimension[4],
           verticalAlign: "middle",
+          translate: `0 calc((${linkFontSizes.lg} * ${
+            parseFloat(tokens.size.lineHeight[165].slice(0, -1)) / 100
+          } / 2 - ${linkFontSizes.lg}) / 2)`,
         },
+      [`${linkClasses.classNames.base} &.${linkIconSlot}`]: {
+        marginInlineStart: themeVars.size.dimension[4],
+        verticalAlign: "middle",
+      },
       [`:where(${textVariantsClasses.headingSM},
         ${textVariantsClasses.paragraphMD},
         ${textVariantsClasses.paragraphSM},
@@ -61,7 +61,7 @@ export const iconClasses = recipe({
         ${textVariantsClasses.uiSM},
         ${textVariantsClasses.listMD},
         ${textVariantsClasses.listSM},
-        ${textVariantsClasses["code-block"]}) ${linkClasses.classNames.base} &`]:
+        ${textVariantsClasses["code-block"]}) ${linkClasses.classNames.base} &:where(.${linkIconSlot})`]:
         {
           width: 16,
           height: 16,

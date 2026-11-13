@@ -35,6 +35,9 @@ export const inputContainer = recipe({
     borderWidth: themeVars.size.borderWidth.ui.sm,
     borderColor: themeVars.color.border.strong.default,
     backgroundColor: themeVars.color.background.fill.input,
+    transitionProperty: "border-color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       [`&:has(${input}[data-focus-within])`]: {
         outlineStyle: "solid",

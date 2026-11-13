@@ -215,7 +215,8 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
 
     const CollapsibleIcon = expanded ? ChevronUpIcon : ChevronDownIcon;
 
-    // All subrows (level > 1) use colSpan=2 on the first data cell with
+    // All subrows (level > 1) widen the first data cell's colSpan by one
+    // (2 by default, or the consumer's colSpan + 1) with
     // level-based indentation. Expandable subrows render the chevron inline
     // inside the first cell. This ensures root-level text aligns with
     // child-level chevrons, matching the Figma spec.
@@ -423,9 +424,17 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
                 child.props.children
               );
 
+              const consumerColSpan = child.props.colSpan;
+              const dataColSpan =
+                typeof consumerColSpan === "number" &&
+                Number.isInteger(consumerColSpan) &&
+                consumerColSpan > 0
+                  ? consumerColSpan
+                  : 1;
+
               return React.cloneElement(child, {
                 _index: index,
-                colSpan: 2,
+                colSpan: dataColSpan + 1,
                 style: {
                   ...child.props.style,
                   paddingInlineStart: `calc(${level - 1} * (${themeVars.table.paddingStartEnd.cell} * 2 + ${themeVars.size.dimension[24]}) + ${themeVars.table.paddingStartEnd.cell})`,

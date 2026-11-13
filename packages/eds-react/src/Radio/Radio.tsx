@@ -9,45 +9,13 @@ const logger = new DevConsole("Radio");
 import { Text } from "../Text";
 import type { Props } from "../internal/htmlProps";
 import { Stack } from "../Stack";
-import { radioOwnClasses, type SizeVariant } from "./radioConstruction";
+import { radioOwnClasses } from "./radioConstruction";
+import type { RadioOwnProps } from "./RadioOwnProps";
 
-type RadioOwnProps = {
-  /** Label text. */
-  label?: React.ReactNode;
-  /** Description text displayed below the label. */
-  description?: React.ReactNode;
-  /** Disabled state. */
-  disabled?: boolean;
-  /** The value used to identify the radio button within a radio group. Should be unique within the group. */
-  value: string;
-  /** Specify a custom label element for the radio button. */
-  "aria-labelledby"?: string;
-  /** Specify a label element for screen readers. */
-  "aria-label"?: string;
-  /** Specify a custom description element for the radio button. */
-  "aria-describedby"?: string;
-  /** Custom props for the underlying `<button>` element. */
-  buttonProps?: Omit<
-    React.ComponentPropsWithoutRef<"button">,
-    | "aria-labelledby"
-    | "aria-label"
-    | "aria-describedby"
-    | "disabled"
-    | "value"
-    | "role"
-    | "type"
-    | "aria-checked"
-    | "data-state"
-    | "data-disabled"
-  >;
-  /**
-   * Size.
-   * @default "md"
-   */
-  size?: SizeVariant;
-};
-
-export type RadioProps = Props<"div", RadioOwnProps>;
+export type RadioProps = Props<
+  "div",
+  RadioOwnProps<React.ReactNode, React.ComponentPropsWithoutRef<"button">>
+>;
 
 export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(
   function Radio(

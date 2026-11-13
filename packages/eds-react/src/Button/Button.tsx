@@ -2,25 +2,18 @@
 
 import React from "react";
 import { cx } from "classix";
+import type { PolymorphicProps } from "../internal/htmlProps";
 import { useLocalization } from "../internal/useLocalization";
 import {
   type ButtonProps as BaseButtonProps,
-  type CreateButtonProps,
   type DefaultElement,
   Button as BaseButton,
 } from "../base/Button";
-import { buttonOwnClasses, type Variant } from "./buttonConstruction";
-
-type ButtonOwnProps = {
-  /**
-   * Button variant.
-   * @default "cta"
-   */
-  variant?: Variant;
-};
+import { buttonOwnClasses } from "./buttonConstruction";
+import type { ButtonOwnProps } from "./ButtonOwnProps";
 
 export type ButtonProps<C extends React.ElementType = DefaultElement> =
-  CreateButtonProps<C, ButtonOwnProps>;
+  PolymorphicProps<C, ButtonOwnProps<React.ReactNode>>;
 
 // @ts-ignore Type annotation needed for polymorphic props but incompatible with forwardRef return type
 export const Button: <C extends React.ElementType = DefaultElement>(

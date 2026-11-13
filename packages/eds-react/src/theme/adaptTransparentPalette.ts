@@ -1,6 +1,16 @@
-import type tokensLowDensity from "@epicgames/eds-tokens/low-density/tokens";
+import type { LowDensityTokens } from "./tokenTypes.generated";
 
-type Tokens = typeof tokensLowDensity;
+type Tokens = LowDensityTokens;
+
+/** The token object `adaptTransparentPalette` returns for `T`. */
+export type AdaptedTransparentPalette<T extends Tokens> = T & {
+  color: {
+    transparent: {
+      palette: { [k: string]: string };
+      paletteAlpha: Tokens["color"]["transparent"]["palette"];
+    };
+  };
+};
 
 /**
  * TODO(v4): remove this compatibility shim.
@@ -20,7 +30,9 @@ type Tokens = typeof tokensLowDensity;
  * consumers from `transparent.paletteAlpha.<color>` to `transparent.palette.<color>`,
  * and drop the opaque back-compat leaf.
  */
-export const adaptTransparentPalette = <T extends Tokens>(tokens: T) => {
+export const adaptTransparentPalette = <T extends Tokens>(
+  tokens: T
+): AdaptedTransparentPalette<T> => {
   const { palette: alpha, ...restTransparent } = tokens.color.transparent;
   const mainPalette = tokens.color.palette as Record<
     string,

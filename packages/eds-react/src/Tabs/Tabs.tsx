@@ -88,6 +88,8 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     size = "md",
     value: valueProp,
     disableScroll = false,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
     ...rootProps
   },
   ref
@@ -132,6 +134,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     []
   );
 
+  const dir = useDirection();
   const {
     containerRef,
     activeElementRef,
@@ -140,9 +143,9 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     animatedElementRef,
   } = useAnimateSelected<HTMLDivElement, HTMLDivElement>({
     calculateStyles,
+    dir,
   });
 
-  const dir = useDirection();
   const listRef = React.useRef<HTMLDivElement>(null);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
 
@@ -283,6 +286,8 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                   tabsOwnClasses.animated({ animating: isAnimating })
                 )}
                 ref={mergeRefs(containerRef, listRef)}
+                aria-label={ariaLabel}
+                aria-labelledby={ariaLabelledBy}
               >
                 <Stack
                   rowGap={tabRowGap[size]}
@@ -334,6 +339,8 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
           tabsOwnClasses.columnGap({ size })
         )}
         role="tablist"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         rowGap={tabRowGap[size]}
         noWrap
         direction="row"

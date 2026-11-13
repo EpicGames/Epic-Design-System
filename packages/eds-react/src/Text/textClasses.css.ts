@@ -9,7 +9,7 @@ export interface TextClasses {
   /**
    * The root text element.
    *
-   * This is the recipe's own class only — the class `Text` actually applies
+   * This is the recipe's own class only, the class `Text` actually applies
    * also carries the spacing reset composed into the recipe's base. Use
    * `textConstruction.root()` for the complete value.
    */
@@ -20,7 +20,7 @@ export interface TextClasses {
    * Each value is the ramp's own class only, carrying the size, line-height,
    * and letter-spacing that vary per ramp. The family, weight, and
    * antialiasing every ramp shares live in classes composed into the ramp,
-   * which a single selector-safe name cannot carry — use
+   * which a single selector-safe name cannot carry, use
    * `textConstruction.root({ variant })` for the complete applied value.
    * `inherit` is the empty ramp: it applies no typography, which is what an
    * opted-out component's text uses.
@@ -48,10 +48,10 @@ const { color, marginBlockEnd, noWrap, overflow } =
  *
  * Every value is exactly one class name that the shipped package renders, safe
  * to use as a CSS selector. A single-class rule ties on specificity with the
- * component's own rule, so source order would decide the winner — scope your
+ * component's own rule, so source order would decide the winner, scope your
  * selector (for example `.my-container .<ramp>`) to outrank it. To *apply* a
- * complete EDS ramp to your own element — including after a component's
- * `size={false}` opt-out dropped its built-in typography — use
+ * complete EDS ramp to your own element, including after a component's
+ * `size={false}` opt-out dropped its built-in typography, use
  * `textConstruction.root({ variant })`, which also carries the composed base
  * (family, weight, antialiasing) these single names cannot.
  *

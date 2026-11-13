@@ -5,8 +5,9 @@ import path from "node:path";
  *
  * This plugin addresses a Windows-specific issue where vanilla-extract generates
  * incorrect relative import paths for CSS files. It dynamically calculates the
- * correct relative paths based on the actual file locations in the bundle.
- * https://github.com/vanilla-extract-css/vanilla-extract/pull/1573
+ * correct relative paths based on the actual file locations in the bundle. The
+ * upstream fix lives in vanilla-extract's Windows path handling; this stays until
+ * the pinned version carries it.
  *
  * @param {Object} options - Plugin options
  * @param {boolean} options.windowsOnly - Only apply fix on Windows (default: true)
@@ -40,7 +41,7 @@ const createFixCssImports = ({ windowsOnly = true } = {}) => {
           /import\s+['"](\.[^'"]+\.css)['"]/g,
           (match, importPath) => {
             // The Windows bug is that vanilla-extract writes these specifiers
-            // relative to the bundle root rather than to the importing chunk —
+            // relative to the bundle root rather than to the importing chunk,
             // `Foo/Bar/Bar.styles.js` asks for `./Foo/Bar/Bar.styles.css`.
             // So read the specifier as a bundle key, then re-anchor it to the
             // chunk. Resolving it against the chunk's own directory instead

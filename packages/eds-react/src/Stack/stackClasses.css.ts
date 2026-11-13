@@ -3,7 +3,7 @@ import { stackClasses as stackGapClasses } from "./Stack.css";
 
 export interface StackClasses {
   /**
-   * The root element's unconditional base class — `base/Stack`'s
+   * The root element's unconditional base class, `base/Stack`'s
    * `display: flex`. `Stack`'s own recipe has no base class of its own.
    */
   root: string;
@@ -25,6 +25,7 @@ export interface StackClasses {
     start: string;
     center: string;
     end: string;
+    baseline: string;
     stretch: string;
   };
   /**
@@ -81,6 +82,7 @@ export const stackClasses: StackClasses = {
     start: baseVariants.align.start,
     center: baseVariants.align.center,
     end: baseVariants.align.end,
+    baseline: baseVariants.align.baseline,
     stretch: baseVariants.align.stretch,
   },
   justify: {

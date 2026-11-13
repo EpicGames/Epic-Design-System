@@ -2,7 +2,7 @@ import { root, label, linkHint, type Variants } from "./Tag.css";
 
 export interface TagClasses {
   /**
-   * The root recipe's own class only — it does not carry the reset styles
+   * The root recipe's own class only, it does not carry the reset styles
    * composed into the recipe's base, which a single class name cannot
    * express, nor any compound-variant class. Use `tagConstruction.root()`
    * for the complete value.
@@ -33,9 +33,9 @@ const { emphasis, size, color, interactive } = root.classNames.variants;
  * Single class names for targeting `Tag` from a consumer's own stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class strings to apply to `className` —
+ * selector. For the resolved multi-class strings to apply to `className`,
  * including the reset styles and the `color × emphasis` compound variants
- * composed into the root — use `tagConstruction` instead.
+ * composed into the root, use `tagConstruction` instead.
  */
 export const tagClasses: TagClasses = {
   root: root.classNames.base,

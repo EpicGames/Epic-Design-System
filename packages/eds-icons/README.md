@@ -4,13 +4,13 @@ The SVG icon library that backs `@epicgames/eds-react`.
 
 ## Contents
 
-- `assets/<kebab-name>.svg` — one file per icon, normalized to `viewBox="0 0 24 24"`
+- `assets/<kebab-name>.svg`: one file per icon, normalized to `viewBox="0 0 24 24"`
   and drawn with `fill="currentColor"` so an icon takes the colour of its surroundings.
-- `assets/metadata.json` — `{ name, filename }[]`, pairing each icon's display name with
+- `assets/metadata.json`: `{ name, filename }[]`, pairing each icon's display name with
   its on-disk file.
 
 `metadata.json` is the join between this package and the React components: `@epicgames/eds-react`
-generates one `<Name>Icon` component per entry, so the display name — not the filename —
+generates one `<Name>Icon` component per entry, so the display name, not the filename,
 determines the exported component name.
 
 ## Usage
@@ -35,7 +35,11 @@ assets: a `0 0 24 24` viewBox, `currentColor` fills, and no hard-coded width or 
 
 The React components in `@epicgames/eds-react/icons` are generated from `metadata.json` by a
 pipeline that is not part of this repository, so a new asset will not have a component
-until that pipeline is run. Open an issue if you need one generated.
+until that pipeline is run in a later snapshot.
+
+The icons themselves are exported from Epic's Figma library. `scripts/export-figma-icons.js`
+is that exporter, included for reference: it reads Epic's internal Figma file and needs a
+token with access to it, so it cannot be run outside Epic.
 
 Some third-party marks are deliberately absent from this repository for trademark
 reasons; the icon set here is not identical to the one used internally at Epic.

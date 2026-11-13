@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import Card from "@epicgames/eds-react/Card";
 import { commonTests } from "../../../../tests/common-test-utils";
+import { themeVars } from "../theme/themeVars.css";
 
 const template = (
   <Card
@@ -183,29 +184,71 @@ describe("Card variants and content", () => {
     expect(solidRoot).toBeInTheDocument();
     expect(solidRoot.className).not.toBe(defaultRoot.className);
   });
+});
 
-  it("renders description text", () => {
+describe("Card hover transitions", () => {
+  it.each([
+    {
+      surface: "card surface",
+      card: (
+        <Card
+          clickOverlayProps={{ href: "#" }}
+          title="Game Title"
+          images={<img src="" alt="Game" />}
+          variant="solid"
+        />
+      ),
+      pick: (root: HTMLElement) => root,
+    },
+    {
+      surface: "multi-image container",
+      card: (
+        <Card
+          clickOverlayProps={{ href: "#" }}
+          title="Game Title"
+          imageMode="multi"
+          images={
+            <div>
+              <img src="" alt="First" />
+              <img src="" alt="Second" />
+            </div>
+          }
+          variant="ghost"
+        />
+      ),
+      // eslint-disable-next-line testing-library/no-node-access
+      pick: (root: HTMLElement) => root.firstChild as HTMLElement,
+    },
+  ])(
+    "eases only the $surface fill, on the large-surface hover timing",
+    ({ card, pick }) => {
+      const { container } = render(card);
+      // eslint-disable-next-line testing-library/no-node-access
+      const style = getComputedStyle(pick(container.firstChild as HTMLElement));
+
+      expect(style.transitionProperty).toBe("background-color");
+      expect(style.transitionDuration).toBe(themeVars.animation.hover.lg);
+      expect(style.transitionTimingFunction).toBe(
+        themeVars.animation.easing.easeInOutQuad
+      );
+    }
+  );
+
+  it("eases the single image's hover filter with the large-surface timing", () => {
     render(
       <Card
         clickOverlayProps={{ href: "#" }}
         title="Game Title"
         images={<img src="" alt="Game" />}
-        description="An adventure game"
+        variant="ghost"
       />
     );
 
-    expect(screen.getByText("An adventure game")).toBeInTheDocument();
-  });
-
-  it("renders without description", () => {
-    render(
-      <Card
-        clickOverlayProps={{ href: "#" }}
-        title="Game Title"
-        images={<img src="" alt="Game" />}
-      />
+    const style = getComputedStyle(screen.getByRole("img"));
+    expect(style.transitionProperty).toBe("filter");
+    expect(style.transitionDuration).toBe(themeVars.animation.hover.lg);
+    expect(style.transitionTimingFunction).toBe(
+      themeVars.animation.easing.easeInOutQuad
     );
-
-    expect(screen.queryByText("An adventure game")).not.toBeInTheDocument();
   });
 });

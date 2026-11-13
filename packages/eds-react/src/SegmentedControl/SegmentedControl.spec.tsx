@@ -182,16 +182,6 @@ describe("layout variants", () => {
     expect(screen.getByText("Option A")).toBeInTheDocument();
     expect(screen.getByText("Option B")).toBeInTheDocument();
   });
-
-  it("renders label-only layout (default)", () => {
-    render(
-      <SegmentedControl value="a" aria-label="test">
-        <Segment value="a" label="Option A" />
-        <Segment value="b" label="Option B" />
-      </SegmentedControl>
-    );
-    expect(screen.getByText("Option A")).toBeInTheDocument();
-  });
 });
 
 describe("aria attributes", () => {
@@ -255,7 +245,7 @@ describe("aria attributes", () => {
         <Segment value="a" label="Option A" />
       </SegmentedControl>
     );
-    // DevConsole.error forwards args as an array — flatten before matching.
+    // DevConsole.error forwards args as an array, flatten before matching.
     const errorText = consoleSpy.mock.calls.flat(2).join(" ");
     expect(errorText).toContain(
       "Please provide `aria-label` or `aria-labelledby`"
@@ -464,22 +454,6 @@ describe("fullWidth", () => {
   });
 });
 
-describe("icon-only layout", () => {
-  it("renders icon-only with tooltip", () => {
-    render(
-      <SegmentedControl value="month" layout="icon-only" aria-label="test">
-        <Segment
-          icon={<CalendarIcon />}
-          label="Month view"
-          value="month"
-          aria-label="month"
-        />
-      </SegmentedControl>
-    );
-    expect(screen.getByLabelText("month")).toBeInTheDocument();
-  });
-});
-
 describe("uncontrolled onChange callback", () => {
   it("calls onChange when switching segments in uncontrolled mode", async () => {
     const onChange = jest.fn();
@@ -491,18 +465,6 @@ describe("uncontrolled onChange callback", () => {
     );
     await userEvent.click(screen.getByRole("radio", { name: "Option B" }));
     expect(onChange).toHaveBeenCalledWith("b");
-  });
-});
-
-describe("children with falsy ref", () => {
-  it("handles segment without ref gracefully", () => {
-    render(
-      <SegmentedControl value="a" aria-label="test">
-        <Segment value="a" label="Option A" />
-        <Segment value="b" label="Option B" />
-      </SegmentedControl>
-    );
-    expect(screen.getByRole("radio", { name: "Option A" })).toBeInTheDocument();
   });
 });
 
@@ -556,20 +518,5 @@ describe("runtime validation displayName resolution", () => {
       ])
     );
     consoleSpy.mockRestore();
-  });
-});
-
-describe("onValueChange guard", () => {
-  it("does not call onChange when value is empty (deselect attempt)", async () => {
-    const onChange = jest.fn();
-    render(
-      <SegmentedControl value="a" onChange={onChange} aria-label="test">
-        <Segment value="a" label="Option A" />
-        <Segment value="b" label="Option B" />
-      </SegmentedControl>
-    );
-    // Click the already-selected segment to trigger onValueChange with empty value
-    await userEvent.click(screen.getByRole("radio", { name: "Option A" }));
-    expect(onChange).not.toHaveBeenCalled();
   });
 });

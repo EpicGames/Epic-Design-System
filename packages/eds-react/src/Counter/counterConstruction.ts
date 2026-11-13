@@ -10,7 +10,7 @@ export type CounterRootVariants = {
   variant?: Variants["variant"];
   /** @default "md" */
   size?: Variants["size"];
-  /** Renders a box-shadow. Has no dedicated `false` style — omitting it is equivalent. */
+  /** Renders a box-shadow. Has no dedicated `false` style, omitting it is equivalent. */
   shadow?: Variants["shadow"];
   /**
    * Renders as a dot with no visible value.
@@ -40,7 +40,7 @@ export interface CounterConstruction {
   /**
    * Complete class string for the counter badge element.
    *
-   * Returns a multi-class string — apply it to `className`, never use it as a
+   * Returns a multi-class string: apply it to `className`, never use it as a
    * CSS selector. Use `counterClasses` for selector-safe single class names.
    */
   root: (variants?: CounterRootVariants) => string;
@@ -61,7 +61,7 @@ export interface CounterConstruction {
  *   omitted entirely.
  * - When `dot` is set, the badge's only content must be a `VisuallyHidden`
  *   element (`@epicgames/eds-react/classes/VisuallyHidden`) holding the dot's label,
- *   carrying no class of `Counter`'s own — a dot badge renders no visible
+ *   carrying no class of `Counter`'s own, a dot badge renders no visible
  *   value text, so that element is what gives it an accessible name.
  *
  * ## ARIA
@@ -80,8 +80,8 @@ export interface CounterConstruction {
  *
  * ## Not covered
  *
- * The badge's on-screen offset relative to its `children` — the default
- * top-right inset, or a `calculatePosition` override — is computed from the
+ * The badge's on-screen offset relative to its `children`, the default
+ * top-right inset, or a `calculatePosition` override, is computed from the
  * child's measured bounding box and applied as inline `inset*`/`top`/`left`
  * styles, not a class or custom property. `rootContainer`'s descendant
  * selector only makes the badge positionable; the offset values themselves

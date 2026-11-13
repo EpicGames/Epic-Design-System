@@ -88,7 +88,7 @@ export const uiMDBold = style([uiMD, uiMDBoldRamp, weightBold]);
 export const uiLGMedium = style([uiLG, uiLGMediumRamp, weightMedium]);
 export const uiLGBold = style([uiLG, uiLGBoldRamp, weightBold]);
 
-/** See `headingRamps` — the selector-safe single class per UI ramp. */
+/** See `headingRamps`: the selector-safe single class per UI ramp. */
 export const uiRamps = {
   uiLG: uiLGRamp,
   uiMD: uiMDRamp,

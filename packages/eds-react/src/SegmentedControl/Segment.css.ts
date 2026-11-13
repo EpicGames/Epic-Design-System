@@ -22,7 +22,7 @@ export const item = recipe({
       height: "100%",
       flex: 1,
       zIndex: 1,
-      transitionDuration: themeVars.animation.duration[150],
+      transitionDuration: themeVars.animation.hover.sm,
       transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
       transitionProperty: "color",
       selectors: {

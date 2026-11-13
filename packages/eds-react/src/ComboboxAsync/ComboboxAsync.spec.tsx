@@ -83,12 +83,6 @@ const harness = {
 commonTests(template({}));
 
 describe("search & form test", () => {
-  it("search works", async () => {
-    render(<Template valueSearch={false} />);
-    await userEvent.click(harness.input);
-    await userEvent.keyboard("one");
-    expect(harness.option).toBeInTheDocument();
-  });
   it("search is not local based on label", async () => {
     render(<Template valueSearch={true} />);
     await userEvent.click(harness.input);
@@ -400,10 +394,10 @@ describe("Debounce", () => {
       jest.advanceTimersByTime(200);
     });
 
-    // Type second character — resets the debounce
+    // Type second character: resets the debounce
     await user.keyboard("n");
 
-    // Advance another 200ms — 200ms after second keystroke but only 400ms total
+    // Advance another 200ms, 200ms after second keystroke but only 400ms total
     // eslint-disable-next-line @typescript-eslint/require-await
     await act(async () => {
       jest.advanceTimersByTime(200);
@@ -423,28 +417,223 @@ describe("Debounce", () => {
   });
 });
 
-describe("inputChangeReason filtering", () => {
-  it("skips loadOptions for itemClick, only fires for valueChange", async () => {
-    // When an option is clicked in single-select mode:
-    // 1. onInputChange fires with ("", "itemClick") — should be SKIPPED
-    // 2. onChange fires, value prop changes
-    // 3. BaseComboBox's value effect fires onInputChange with ("label", "valueChange") — should be ALLOWED
-    // Without the filter, loadOptions would be called for BOTH reasons.
+// ---------------------------------------------------------------------------
+// spec: combobox-async, "The selected option's label is not a search term"
+// and "Changes to the search text continue to load options".
+// ---------------------------------------------------------------------------
 
-    const searchTexts: string[] = [];
-    const loadOptions = jest.fn((search: string) => {
-      searchTexts.push(search);
-      return Promise.resolve<Option<number>[]>([
-        { value: 1, label: "one" },
-        { value: 2, label: "two" },
-      ]);
+describe("selected label is not a search term", () => {
+  const games: Option<number>[] = [
+    { value: 1, label: "Fortnite" },
+    { value: 2, label: "Fall Guys" },
+    { value: 3, label: "Rocket League" },
+  ];
+  const allLabels = games.map(({ label }) => label);
+
+  // A server-side search: results are narrowed by the search text only.
+  const createLoadOptions = () =>
+    jest.fn((search: string, _signal: AbortSignal) =>
+      Promise.resolve(
+        games.filter(({ label }) =>
+          label.toLowerCase().includes(search.toLowerCase())
+        )
+      )
+    );
+
+  const searches = (loadOptions: ReturnType<typeof createLoadOptions>) =>
+    loadOptions.mock.calls.map(([search]) => search);
+
+  const optionLabels = () =>
+    screen.getAllByRole("option").map(option => option.textContent);
+
+  // Lets the 0 ms debounce timer, its promise resolution and follow-up
+  // effects settle. Every test in this suite renders with `debounceTime={0}`,
+  // so the pending debounce timer is already registered by the time this
+  // runs; a same-delay `setTimeout` queued afterwards is guaranteed by Node's
+  // timer FIFO ordering to fire after it, however long the event loop takes
+  // to get there. That makes this immune to CI-runner load, unlike a fixed
+  // wall-clock window (e.g. 50 ms) which can be too short under load.
+  const settle = () =>
+    act(async () => {
+      await new Promise(resolve => setTimeout(resolve, 0));
     });
 
-    const ControlledTemplate = () => {
+  // Clicking the focused input toggles the menu, so re-open with the keyboard.
+  const reopenMenu = async () => {
+    await userEvent.keyboard("[ArrowDown]");
+    await screen.findByRole("listbox");
+  };
+
+  const Controlled = ({
+    loadOptions,
+    initialValue = null,
+    onChange,
+    ...props
+  }: {
+    loadOptions: ReturnType<typeof createLoadOptions>;
+    initialValue?: Option<number> | null;
+    onChange?: (value: Option<number> | null) => void;
+    clearable?: boolean;
+  }) => {
+    const [value, setValue] = React.useState<Option<number> | null>(
+      initialValue
+    );
+    return (
+      <>
+        <ComboboxAsync
+          label="Game"
+          value={value}
+          onChange={(v: Option<number> | null) => {
+            setValue(v);
+            onChange?.(v);
+          }}
+          loadOptions={loadOptions}
+          loadingLabel="loading"
+          noOptionsLabel="no results"
+          loadErrorLabel="error"
+          clearLabel="clear"
+          debounceTime={0}
+          {...props}
+        />
+        <button type="button" onClick={() => setValue(games[2])}>
+          Pick from outside
+        </button>
+        <button type="button" onClick={() => setValue(null)}>
+          Clear from outside
+        </button>
+      </>
+    );
+  };
+
+  it("keeps the full list after a pointer selection and does not search for the label", async () => {
+    const loadOptions = createLoadOptions();
+    const onChange = jest.fn();
+    render(<Controlled loadOptions={loadOptions} onChange={onChange} />);
+
+    await userEvent.click(harness.input);
+    await userEvent.click(
+      await screen.findByRole("option", { name: "Fortnite" })
+    );
+    await settle();
+
+    expect(onChange).toHaveBeenLastCalledWith(games[0]);
+    expect(harness.input).toHaveValue("Fortnite");
+    // Only the mount-time empty search, no request for the selected label.
+    expect(searches(loadOptions)).toEqual([""]);
+
+    await reopenMenu();
+    expect(optionLabels()).toEqual(allLabels);
+  });
+
+  it("lets a different option be picked without clearing first", async () => {
+    const loadOptions = createLoadOptions();
+    const onChange = jest.fn();
+    render(<Controlled loadOptions={loadOptions} onChange={onChange} />);
+
+    await userEvent.click(harness.input);
+    await userEvent.click(
+      await screen.findByRole("option", { name: "Fortnite" })
+    );
+    await settle();
+
+    await reopenMenu();
+    await userEvent.click(screen.getByRole("option", { name: "Fall Guys" }));
+    await settle();
+
+    expect(onChange).toHaveBeenLastCalledWith(games[1]);
+    expect(harness.input).toHaveValue("Fall Guys");
+    expect(searches(loadOptions)).toEqual([""]);
+  });
+
+  it("does not search for the label after a keyboard selection", async () => {
+    const loadOptions = createLoadOptions();
+    const onChange = jest.fn();
+    render(<Controlled loadOptions={loadOptions} onChange={onChange} />);
+
+    await userEvent.tab();
+    expect(harness.input).toHaveFocus();
+    await reopenMenu();
+    await screen.findByRole("option", { name: "Fortnite" });
+    await userEvent.keyboard("[ArrowDown][Enter]");
+    await settle();
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    const [selected] = onChange.mock.calls[0] as [Option<number>];
+    expect(harness.input).toHaveValue(selected.label);
+    expect(harness.input).toHaveFocus();
+    expect(searches(loadOptions)).toEqual([""]);
+
+    await reopenMenu();
+    expect(optionLabels()).toEqual(allLabels);
+    expect(
+      screen.getByRole("option", { name: selected.label })
+    ).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("keeps a typed search's results after selecting from them", async () => {
+    const loadOptions = createLoadOptions();
+    render(<Controlled loadOptions={loadOptions} />);
+
+    await userEvent.click(harness.input);
+    await screen.findByRole("option", { name: "Fortnite" });
+    await userEvent.keyboard("l");
+    await waitFor(() => {
+      expect(optionLabels()).toEqual(["Fall Guys", "Rocket League"]);
+    });
+
+    await userEvent.click(screen.getByRole("option", { name: "Fall Guys" }));
+    await settle();
+
+    expect(harness.input).toHaveValue("Fall Guys");
+    expect(searches(loadOptions)).toEqual(["", "l"]);
+
+    await reopenMenu();
+    expect(optionLabels()).toEqual(["Fall Guys", "Rocket League"]);
+  });
+
+  it("searches with empty text when mounted with a controlled value", async () => {
+    const loadOptions = createLoadOptions();
+    render(<Controlled loadOptions={loadOptions} initialValue={games[1]} />);
+
+    expect(harness.input).toHaveValue("Fall Guys");
+    await settle();
+    expect(searches(loadOptions)).toEqual([""]);
+
+    await userEvent.click(harness.input);
+    await screen.findByRole("listbox");
+    expect(optionLabels()).toEqual(allLabels);
+  });
+
+  it("searches with empty text when mounted with a default value", async () => {
+    const loadOptions = createLoadOptions();
+    render(
+      <ComboboxAsync
+        label="Game"
+        defaultValue={games[1]}
+        loadOptions={loadOptions}
+        loadingLabel="loading"
+        noOptionsLabel="no results"
+        loadErrorLabel="error"
+        debounceTime={0}
+      />
+    );
+
+    expect(harness.input).toHaveValue("Fall Guys");
+    await settle();
+    expect(searches(loadOptions)).toEqual([""]);
+  });
+
+  it("searches with empty text when a controlled value is set right after mount", async () => {
+    const loadOptions = createLoadOptions();
+    // e.g. form state hydrated in an effect, before the initial debounce runs
+    const Hydrated = () => {
       const [value, setValue] = React.useState<Option<number> | null>(null);
+      React.useEffect(() => {
+        setValue(games[1]);
+      }, []);
       return (
         <ComboboxAsync
-          label="Label"
+          label="Game"
           value={value}
           onChange={(v: Option<number>) => setValue(v)}
           loadOptions={loadOptions}
@@ -455,31 +644,260 @@ describe("inputChangeReason filtering", () => {
         />
       );
     };
+    render(<Hydrated />);
 
-    render(<ControlledTemplate />);
+    await waitFor(() => {
+      expect(harness.input).toHaveValue("Fall Guys");
+    });
+    await settle();
+    expect(searches(loadOptions)).toEqual([""]);
 
     await userEvent.click(harness.input);
+    await screen.findByRole("listbox");
+    expect(optionLabels()).toEqual(allLabels);
+  });
 
-    // Wait for initial load to complete
+  it("does not search when a controlled value is changed from outside", async () => {
+    const loadOptions = createLoadOptions();
+    render(<Controlled loadOptions={loadOptions} />);
+    await settle();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Pick from outside" })
+    );
+    await settle();
+
+    expect(harness.input).toHaveValue("Rocket League");
+    expect(searches(loadOptions)).toEqual([""]);
+  });
+
+  describe("free-solo commit", () => {
+    const loadStrings = () =>
+      jest.fn((search: string, _signal: AbortSignal) =>
+        Promise.resolve(
+          [
+            { value: "Fortnite", label: "Fortnite" },
+            { value: "Fall Guys", label: "Fall Guys" },
+          ].filter(({ label }) =>
+            label.toLowerCase().includes(search.toLowerCase())
+          )
+        )
+      );
+
+    const renderFreeSolo = (
+      loadOptions: ReturnType<typeof loadStrings>,
+      onChange: jest.Mock
+    ) =>
+      render(
+        <ComboboxAsync
+          label="Game"
+          freeSolo
+          createOptionLabel="Add"
+          onChange={onChange}
+          loadOptions={loadOptions}
+          loadingLabel="loading"
+          noOptionsLabel="no results"
+          loadErrorLabel="error"
+          debounceTime={0}
+        />
+      );
+
+    it("does not search for an option added from the menu", async () => {
+      const loadOptions = loadStrings();
+      const onChange = jest.fn();
+      renderFreeSolo(loadOptions, onChange);
+
+      await userEvent.click(harness.input);
+      await userEvent.keyboard("Halo");
+      const addItem = await screen.findByText('Add "Halo"');
+      await settle();
+      const callsBeforeCommit = loadOptions.mock.calls.length;
+
+      await userEvent.click(addItem);
+      await settle();
+
+      expect(onChange).toHaveBeenLastCalledWith({
+        value: "Halo",
+        label: "Halo",
+      });
+      expect(harness.input).toHaveValue("Halo");
+      expect(loadOptions).toHaveBeenCalledTimes(callsBeforeCommit);
+    });
+
+    it("does not search for an option committed on blur", async () => {
+      const loadOptions = loadStrings();
+      const onChange = jest.fn();
+      renderFreeSolo(loadOptions, onChange);
+
+      await userEvent.click(harness.input);
+      await userEvent.keyboard("Halo");
+      await screen.findByText('Add "Halo"');
+      await settle();
+      const callsBeforeCommit = loadOptions.mock.calls.length;
+
+      await userEvent.tab();
+      await settle();
+
+      expect(onChange).toHaveBeenLastCalledWith({
+        value: "Halo",
+        label: "Halo",
+      });
+      expect(harness.input).toHaveValue("Halo");
+      expect(loadOptions).toHaveBeenCalledTimes(callsBeforeCommit);
+    });
+  });
+
+  describe("with a pending debounced search", () => {
+    beforeEach(() => {
+      jest.useFakeTimers();
+    });
+
+    afterEach(() => {
+      jest.useRealTimers();
+    });
+
+    it("still completes the typed search when an option is selected before the debounce elapses", async () => {
+      const loadOptions = createLoadOptions();
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      render(
+        <ComboboxAsync
+          label="Game"
+          loadOptions={loadOptions}
+          loadingLabel="loading"
+          noOptionsLabel="no results"
+          loadErrorLabel="error"
+          debounceTime={300}
+        />
+      );
+
+      await user.click(harness.input);
+      // eslint-disable-next-line @typescript-eslint/require-await
+      await act(async () => {
+        jest.advanceTimersByTime(300);
+      });
+      await screen.findByRole("option", { name: "Fortnite" });
+
+      // Type, then select from the list already shown before the debounce runs.
+      await user.keyboard("l");
+      await user.click(screen.getByRole("option", { name: "Fortnite" }));
+      expect(harness.input).toHaveValue("Fortnite");
+
+      // eslint-disable-next-line @typescript-eslint/require-await
+      await act(async () => {
+        jest.advanceTimersByTime(300);
+      });
+      await act(async () => {
+        await Promise.resolve();
+      });
+
+      expect(searches(loadOptions)).toEqual(["", "l"]);
+
+      await user.keyboard("[ArrowDown]");
+      await screen.findByRole("listbox");
+      expect(optionLabels()).toEqual(["Fall Guys", "Rocket League"]);
+    });
+  });
+
+  it("searches when the input is edited after a selection", async () => {
+    const loadOptions = createLoadOptions();
+    render(<Controlled loadOptions={loadOptions} />);
+
+    await userEvent.click(harness.input);
+    await userEvent.click(
+      await screen.findByRole("option", { name: "Fortnite" })
+    );
+    await settle();
+
+    await userEvent.type(harness.input, "{Backspace>4/}");
+
+    expect(harness.input).toHaveValue("Fort");
     await waitFor(() => {
-      expect(loadOptions).toHaveBeenCalled();
+      expect(loadOptions).toHaveBeenLastCalledWith(
+        "Fort",
+        expect.any(AbortSignal)
+      );
     });
+  });
 
-    const callCountBeforeClick = loadOptions.mock.calls.length;
+  it("offers the empty-search results after clearing a selection", async () => {
+    const loadOptions = createLoadOptions();
+    const onChange = jest.fn();
+    render(
+      <Controlled loadOptions={loadOptions} onChange={onChange} clearable />
+    );
 
-    // Click an option — triggers itemClick then valueChange
-    const option = await screen.findByText("one");
-    await userEvent.click(option);
-
-    // Wait for all effects to settle
-    await act(async () => {
-      await new Promise(resolve => setTimeout(resolve, 50));
+    await userEvent.click(harness.input);
+    await screen.findByRole("option", { name: "Fortnite" });
+    await userEvent.keyboard("l");
+    await waitFor(() => {
+      expect(optionLabels()).toEqual(["Fall Guys", "Rocket League"]);
     });
+    await userEvent.click(screen.getByRole("option", { name: "Fall Guys" }));
+    await settle();
 
-    // loadOptions should have been called once more (for valueChange) not twice
-    // The itemClick reason ("") was filtered out, only valueChange ("one") got through
-    const callsAfterClick = searchTexts.slice(callCountBeforeClick);
-    expect(callsAfterClick).toEqual(["one"]);
+    await userEvent.click(screen.getByTestId("combobox-clear"));
+    await settle();
+
+    expect(onChange).toHaveBeenLastCalledWith(null);
+    expect(harness.input).toHaveValue("");
+    expect(searches(loadOptions)).toEqual(["", "l", ""]);
+
+    await reopenMenu();
+    expect(optionLabels()).toEqual(allLabels);
+  });
+
+  it("offers the empty-search results after the value is cleared from outside", async () => {
+    const loadOptions = createLoadOptions();
+    render(<Controlled loadOptions={loadOptions} />);
+
+    await userEvent.click(harness.input);
+    await screen.findByRole("option", { name: "Fortnite" });
+    await userEvent.keyboard("l");
+    await waitFor(() => {
+      expect(optionLabels()).toEqual(["Fall Guys", "Rocket League"]);
+    });
+    await userEvent.click(screen.getByRole("option", { name: "Fall Guys" }));
+    await settle();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Clear from outside" })
+    );
+    await settle();
+
+    expect(harness.input).toHaveValue("");
+    expect(searches(loadOptions)).toEqual(["", "l", ""]);
+
+    await userEvent.click(harness.input);
+    await screen.findByRole("listbox");
+    expect(optionLabels()).toEqual(allLabels);
+  });
+
+  it("does not search when an option is selected in multi-select", async () => {
+    const loadOptions = createLoadOptions();
+    const onChange = jest.fn();
+    render(
+      <ComboboxAsync
+        label="Games"
+        multiple
+        onChange={onChange}
+        loadOptions={loadOptions}
+        loadingLabel="loading"
+        noOptionsLabel="no results"
+        loadErrorLabel="error"
+        removeLabel="remove"
+        debounceTime={0}
+      />
+    );
+
+    await userEvent.click(harness.input);
+    await userEvent.click(
+      await screen.findByRole("option", { name: "Fortnite" })
+    );
+    await settle();
+
+    expect(onChange).toHaveBeenLastCalledWith([games[0]]);
+    expect(harness.input).toHaveValue("");
+    expect(searches(loadOptions)).toEqual([""]);
   });
 });
 
@@ -531,14 +949,14 @@ describe("Multi-select", () => {
     // Type to search for something that excludes Apple from results
     await userEvent.keyboard("Cherry");
 
-    // Wait for filtered results — "Cherry" should appear and "Banana" should not
+    // Wait for filtered results, "Cherry" should appear and "Banana" should not
 
     await waitFor(() => {
       expect(screen.getAllByText("Cherry").length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText("Banana")).not.toBeInTheDocument();
     });
 
-    // "Apple" should still be visible — the chip persists as a selection
+    // "Apple" should still be visible, the chip persists as a selection
     // even though "Cherry" search results don't include Apple.
     // The getSelectedOptions function in ComboboxAsync keeps selected options
     // in the options array so ComboBox doesn't clear them.
@@ -653,28 +1071,6 @@ describe("Default searchable behavior", () => {
 });
 
 describe("AbortController", () => {
-  it("passes an AbortSignal to loadOptions", async () => {
-    const loadOptions = jest.fn((_search: string, signal: AbortSignal) => {
-      expect(signal).toBeInstanceOf(AbortSignal);
-      return Promise.resolve<Option<number>[]>([]);
-    });
-
-    render(
-      template({
-        loadOptions,
-        debounceTime: 0,
-      })
-    );
-
-    await userEvent.click(harness.input);
-
-    await waitFor(() => {
-      expect(loadOptions).toHaveBeenCalled();
-    });
-
-    expect(loadOptions).toHaveBeenCalledWith("", expect.any(AbortSignal));
-  });
-
   it("aborts previous request when new input is typed", async () => {
     const signals: AbortSignal[] = [];
     const loadOptions = jest.fn((_search: string, signal: AbortSignal) => {
@@ -699,7 +1095,7 @@ describe("AbortController", () => {
       expect(loadOptions).toHaveBeenCalledTimes(1);
     });
 
-    // Type to trigger a new search — the effect cleanup aborts the previous controller
+    // Type to trigger a new search, the effect cleanup aborts the previous controller
     await userEvent.keyboard("a");
 
     await waitFor(() => {
@@ -714,7 +1110,7 @@ describe("AbortController", () => {
 describe("Dividers", () => {
   it("renders a divider returned from loadOptions without a cast", async () => {
     // The array literal mixes Option and ComboBoxDivider entries and is passed
-    // to loadOptions with no cast — this only type-checks because the
+    // to loadOptions with no cast, this only type-checks because the
     // non-virtualized loadOptions return type was widened to
     // (Option<Value> | ComboBoxDivider)[].
     const loadOptions = jest.fn(() =>

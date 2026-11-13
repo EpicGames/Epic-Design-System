@@ -21,7 +21,7 @@ export const eyebrowLG = style([baseEyebrow, eyebrowLGRamp]);
 export const eyebrowMD = style([baseEyebrow, eyebrowMDRamp]);
 export const eyebrowSM = style([baseEyebrow, eyebrowSMRamp]);
 
-/** See `headingRamps` — the selector-safe single class per eyebrow ramp. */
+/** See `headingRamps`: the selector-safe single class per eyebrow ramp. */
 export const eyebrowRamps = {
   eyebrowLG: eyebrowLGRamp,
   eyebrowMD: eyebrowMDRamp,

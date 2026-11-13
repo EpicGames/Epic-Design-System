@@ -94,7 +94,7 @@ describe("menu-item layout parity", () => {
 
     const option = screen.getByRole("option");
     // The Checkbox `root` recipe (any variant) must not be applied to the
-    // outer menu-item wrapper — its `display: flex` is what broke layout
+    // outer menu-item wrapper, its `display: flex` is what broke layout
     // parity with the single-select variant.
     expect(option).not.toHaveClass(checkBoxStyles.root.classNames.base);
   });

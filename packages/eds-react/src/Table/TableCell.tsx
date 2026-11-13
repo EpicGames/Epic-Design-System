@@ -146,7 +146,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
               return;
 
             // Skip table navigation when an interactive element (e.g. Select, Combobox)
-            // has its popup expanded — let the element handle its own keyboard navigation.
+            // has its popup expanded, let the element handle its own keyboard navigation.
             const target = event.target as HTMLElement;
             if (
               target.getAttribute?.("aria-expanded") === "true" &&

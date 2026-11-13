@@ -13,7 +13,7 @@ import StyleDictionary from "style-dictionary";
  * Why the rewrite happens here and not in a value transform: Style Dictionary
  * resolves a token reference by substituting the *transformed* value of the
  * token it points at. A value transform would therefore make every aliased
- * token inherit the primitive's custom property — `$action-area-5xl` would come
+ * token inherit the primitive's custom property: `$action-area-5xl` would come
  * out as `var(--size-dimension-48, 3rem)` instead of
  * `var(--action-area-5xl, 3rem)`, pointing at a density-invariant primitive and
  * silently breaking the runtime density switching this file exists to preserve.

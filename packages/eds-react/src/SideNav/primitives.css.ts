@@ -88,6 +88,13 @@ export const listReset = style({
   flexDirection: "column",
 });
 
+export const menu = style([
+  listReset,
+  {
+    gap: themeVars.size.dimension[4],
+  },
+]);
+
 /**
  * Shared base styles for interactive nav items (SideNavItem and SideNavTreeItem trigger).
  * Contains layout, appearance, focus, hover/active, and disabled states.
@@ -103,6 +110,9 @@ export const interactiveItemBase = style({
   backgroundColor: themeVars.color.background.fill.transparent.default,
   border: "none",
   cursor: "pointer",
+  transitionProperty: "background-color",
+  transitionDuration: themeVars.animation.hover.sm,
+  transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
   textDecoration: "none",
   textAlign: "start",
   outline: "none",

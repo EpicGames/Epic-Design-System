@@ -20,7 +20,7 @@ export type TextRootVariants = {
 
 /**
  * `Text`'s own classes. `Text` composes no lower layer, so `root` here is
- * identical to `textConstruction.root` — `Text.tsx` applies this rather than
+ * identical to `textConstruction.root`, `Text.tsx` applies this rather than
  * the construction's slot, matching every other component's convention.
  */
 export const textOwnClasses = {
@@ -44,7 +44,7 @@ export interface TextConstruction {
 }
 
 /**
- * Callable slots return multi-class strings — apply them to `className`, never
+ * Callable slots return multi-class strings, apply them to `className`, never
  * use them as CSS selectors. Use `textClasses` for selector-safe single class
  * names. `root` is complete: it carries the variant's full ramp plus the base
  * family, weight, antialiasing, and spacing reset composed into it, which is
@@ -57,15 +57,15 @@ export interface TextConstruction {
  * ## DOM requirements
  *
  * - The `code-block` variant renders its children inside a nested `<code>`
- *   element, which carries no class of its own — reproducing a code block
+ *   element, which carries no class of its own, reproducing a code block
  *   requires that wrapper independent of `root`.
  * - `list*` variants key item and nested-list spacing off child combinators
  *   on the root itself: an `<li>` must be a direct child of the root for the
  *   item gap, and a nested `<ul>` must *also* be a direct child of that same
- *   root element — not of an `<li>` — for its indentation and list-style
+ *   root element, not of an `<li>`, for its indentation and list-style
  *   reset. Nesting the `<ul>` inside an `<li>` instead gets neither.
  * - A `<b>` descendant is bolded, and an `[data-eds-icon]` descendant (as
- *   rendered by `Icon`) is vertically centered — from two different global
+ *   rendered by `Icon`) is vertically centered, from two different global
  *   rules, each keyed off its own always-present class (not the same one)
  *   rather than a slot of their own.
  *

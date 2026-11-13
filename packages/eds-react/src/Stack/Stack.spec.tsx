@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import Stack from "@epicgames/eds-react/Stack";
 import { commonTests } from "../../../../tests/common-test-utils";
 import { stackConstruction } from "./stackConstruction";
+import { stackClasses } from "./stackClasses.css";
 
 const children = <p>First paragraph</p>;
 
@@ -38,16 +39,6 @@ describe("default gap", () => {
     const stackEl = screen.getByTestId("test-stack");
     expect(stackEl).toHaveStyle("gap: 19px");
   });
-});
-
-it("className can be set", () => {
-  render(
-    <Stack data-testid="test-stack" className="test-class">
-      {children}
-    </Stack>
-  );
-  const stackEl = screen.getByTestId("test-stack");
-  expect(stackEl).toHaveClass("test-class");
 });
 
 describe("gap variants", () => {
@@ -163,5 +154,18 @@ describe("stackConstruction conformance", () => {
     )?.[1];
     expect(customProperty).toBeDefined();
     expect(stackEl.style.getPropertyValue(customProperty!)).toBe("");
+  });
+});
+
+describe("baseline cross-axis alignment", () => {
+  it("applies align-items: baseline and the published baseline class", () => {
+    render(
+      <Stack direction="row" align="baseline" data-testid="test-stack">
+        {children}
+      </Stack>
+    );
+    const stackEl = screen.getByTestId("test-stack");
+    expect(stackEl).toHaveStyle("align-items: baseline");
+    expect(stackEl).toHaveClass(stackClasses.align.baseline);
   });
 });

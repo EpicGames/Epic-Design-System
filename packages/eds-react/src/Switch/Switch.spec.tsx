@@ -155,35 +155,6 @@ describe("disabled state", () => {
 });
 
 describe("withIcon prop", () => {
-  it("renders the check icon (not the x icon) when checked and withIcon", () => {
-    const { container } = render(<Switch label="With Icon" checked withIcon />);
-    // The check and x icons have distinct vanilla-extract classes; asserting
-    // on both sides of the branch proves the checked state renders the
-    // correct icon rather than just "some" SVG.
-    /* eslint-disable testing-library/no-container, testing-library/no-node-access */
-    expect(
-      container.querySelector(`.${switchConstruction.checkIcon}`)
-    ).toBeInTheDocument();
-    expect(
-      container.querySelector(`.${switchConstruction.xIcon}`)
-    ).not.toBeInTheDocument();
-    /* eslint-enable testing-library/no-container, testing-library/no-node-access */
-  });
-
-  it("renders the x icon (not the check icon) when unchecked and withIcon", () => {
-    const { container } = render(
-      <Switch label="With Icon" checked={false} withIcon />
-    );
-    /* eslint-disable testing-library/no-container, testing-library/no-node-access */
-    expect(
-      container.querySelector(`.${switchConstruction.xIcon}`)
-    ).toBeInTheDocument();
-    expect(
-      container.querySelector(`.${switchConstruction.checkIcon}`)
-    ).not.toBeInTheDocument();
-    /* eslint-enable testing-library/no-container, testing-library/no-node-access */
-  });
-
   // Assert on the specific icon class per checked state so a regression
   // that renders the wrong icon at a given size still fails, instead of
   // relying on the generic `querySelector("svg")` check.
@@ -387,7 +358,7 @@ describe("size opt-out", () => {
       "class",
       switchConstruction.label({ size: false })
     );
-    // The `md` ramp must not survive the opt-out — that would be a silent
+    // The `md` ramp must not survive the opt-out, that would be a silent
     // half-opt-out that looks nearly right at one size and wrong at the rest.
     expect(label).not.toHaveClass(switchConstruction.label({ size: "md" }), {
       exact: true,

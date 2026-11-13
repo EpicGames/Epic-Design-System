@@ -10,36 +10,15 @@ import {
   defaultElement,
 } from "../base/Button";
 import { useLocalization } from "../internal/useLocalization";
-import {
-  iconButtonOwnClasses,
-  type IconButtonVariant,
-  type Variants,
-} from "./iconButtonConstruction";
-
-type IconButtonOwnProps = {
-  /**
-   * The variant of the IconButton.
-   * @default "solid"
-   */
-  variant?: IconButtonVariant;
-  /** Icon. */
-  icon: React.ReactNode;
-  /**
-   * The color of the icon.
-   * @default "primary"
-   */
-  iconColor?: Variants["iconColor"];
-  /**
-   * Whether the IconButton has a round shape.
-   * @default false
-   */
-  round?: boolean;
-  /** @internal Component name for logging purposes */
-  _componentName?: string;
-};
+import { iconButtonOwnClasses } from "./iconButtonConstruction";
+import type { IconButtonOwnProps } from "./IconButtonOwnProps";
 
 export type IconButtonProps<C extends React.ElementType = DefaultElement> =
-  CreateButtonProps<C, IconButtonOwnProps, "iconPosition" | "fullWidth">;
+  CreateButtonProps<
+    C,
+    IconButtonOwnProps<React.ReactNode>,
+    "iconPosition" | "fullWidth"
+  >;
 
 // @ts-ignore Type annotation needed for polymorphic props but incompatible with forwardRef return type
 export const IconButton: <C extends React.ElementType = DefaultElement>(

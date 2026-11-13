@@ -39,7 +39,7 @@ export interface AlertInlineClasses {
   message: string;
   /** The row wrapping the links. */
   linkContainer: string;
-  /** `AlertInline`'s own class for a consumer-supplied `Link` element — not the complete value; see `alertInlineConstruction.link`. */
+  /** `AlertInline`'s own class for a consumer-supplied `Link` element, not the complete value; see `alertInlineConstruction.link`. */
   link: string;
   /** The wrapper around the dismiss button. */
   buttonContainer: string;
@@ -50,9 +50,9 @@ export interface AlertInlineClasses {
  * stylesheets.
  *
  * Every value is exactly one class name, so it is safe to use as a CSS
- * selector. For the resolved multi-class strings to apply to `className` —
+ * selector. For the resolved multi-class strings to apply to `className`,
  * including the classes `AlertInline` composes from `Text`, `Icon`, and
- * `XButton` — use `alertInlineConstruction` instead.
+ * `XButton`: use `alertInlineConstruction` instead.
  */
 export const alertInlineClasses: AlertInlineClasses = {
   root: root.classNames.base,

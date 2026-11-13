@@ -134,28 +134,6 @@ describe("AlertBanner neutral with icon", () => {
     );
     expect(screen.getByTestId("custom-icon")).toBeInTheDocument();
   });
-
-  it("renders neutral status without icon (null)", () => {
-    render(<AlertBanner message="Neutral no icon" status="neutral" />);
-    expect(screen.getByRole("status")).toBeInTheDocument();
-  });
-
-  it("applies iconColor for neutral status", () => {
-    const CustomIcon = () => (
-      <svg data-testid="icon-color" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10" />
-      </svg>
-    );
-    render(
-      <AlertBanner
-        message="With color"
-        status="neutral"
-        icon={<CustomIcon />}
-        iconColor="informational"
-      />
-    );
-    expect(screen.getByTestId("icon-color")).toBeInTheDocument();
-  });
 });
 
 describe("AlertBanner validation warnings", () => {

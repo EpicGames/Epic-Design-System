@@ -132,9 +132,11 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(
                 </span>
               )}
               {icon &&
-                overrideProps(icon, {
-                  _sizeVar: themeVars.selection.adornmentNext,
-                })}
+                (isIcon(icon)
+                  ? overrideProps(icon, {
+                      _sizeVar: themeVars.selection.adornmentNext,
+                    })
+                  : icon)}
               <div className={styles.label}>
                 <Text variant="uiMD" color={color}>
                   {children}
@@ -179,7 +181,10 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(
         <BaseSubmenuTrigger delay={submenuDelay}>
           {menuItem}
           <Internal_Popover
-            className={styles.submenuPopover}
+            className={cx(
+              styles.submenuPopover,
+              styles.menuClip({ size, fieldBased: false })
+            )}
             style={{ zIndex: menuZIndex }}
           >
             <BaseMenu className={cx(styles.menu({ size, fieldBased: false }))}>

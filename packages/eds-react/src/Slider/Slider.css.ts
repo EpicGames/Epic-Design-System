@@ -109,6 +109,9 @@ export const thumb = style([
     width: thumbSize,
     insetBlockStart: thumbBorder,
     cursor: "grab",
+    transitionProperty: "background-color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&:hover, &:focus-visible": {
         color: "white",
@@ -175,6 +178,9 @@ export const autosizeInputField = style([
     color: themeVars.color.foreground.secondary,
     outline: "none",
     width: "100%",
+    transitionProperty: "background-color, color",
+    transitionDuration: themeVars.animation.hover.sm,
+    transitionTimingFunction: themeVars.animation.easing.easeInOutQuad,
     selectors: {
       "&:hover:not(:disabled):not(:focus-visible)": {
         backgroundColor: themeVars.color.background.fill.transparent.hover,
