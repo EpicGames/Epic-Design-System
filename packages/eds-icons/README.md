@@ -37,9 +37,5 @@ The React components in `@epicgames/eds-react/icons` are generated from `metadat
 pipeline that is not part of this repository, so a new asset will not have a component
 until that pipeline is run in a later snapshot.
 
-The icons themselves are exported from Epic's Figma library. `scripts/export-figma-icons.js`
-is that exporter, included for reference: it reads Epic's internal Figma file and needs a
-token with access to it, so it cannot be run outside Epic.
-
 Some third-party marks are deliberately absent from this repository for trademark
 reasons; the icon set here is not identical to the one used internally at Epic.

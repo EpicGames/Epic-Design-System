@@ -99,8 +99,6 @@
     "@rollup/plugin-babel": "^7.0.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.1.2",
-    "@storybook/react": "10.6.2",
-    "@storybook/react-vite": "10.6.2",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
@@ -131,7 +129,6 @@
     "rollup-plugin-fix-css-imports": "workspace:*",
     "rollup-plugin-preserve-directives": "0.4.0",
     "rollup-plugin-theme-vars": "workspace:*",
-    "storybook": "10.6.2",
     "ts-jest": "29.0.5",
     "tsd-lite": "0.8.2",
     "typescript": "5.9.3"

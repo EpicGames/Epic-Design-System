@@ -8,7 +8,7 @@ const INDENT = "  ";
 
 /**
  * The description of a token: DTCG `$description`, then `description`, then
- * Style Dictionary's `comment` (the field `/import-tokens` writes). The first
+ * Style Dictionary's `comment`. The first
  * non-empty string wins.
  *
  * @param {unknown} token

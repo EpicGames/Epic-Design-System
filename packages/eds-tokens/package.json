@@ -60,8 +60,7 @@
     "build:metadata": "node ./scripts/generate-primitive-metadata.js && node ./scripts/generate-semantic-metadata.js",
     "build:react-token-types": "pnpm --filter @epicgames/eds-react generate:token-types",
     "pretest": "pnpm build",
-    "test:extraction": "node --test \"../../.claude/skills/import-tokens/tests/*.test.mjs\"",
-    "test": "pnpm test:extraction && jest --runInBand --silent",
+    "test": "jest --runInBand --silent",
     "test:update": "pnpm test -- -u",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

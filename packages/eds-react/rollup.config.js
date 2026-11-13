@@ -18,7 +18,7 @@ import {
 const versionPrefix = getVersionPrefix("eds");
 
 export default {
-  input: buildInput(["src/internal/BaseField/utils/getSubgridStory.tsx"]),
+  input: buildInput(),
   output: baseOutput,
   plugins: [
     preserveDirectives(),
@@ -30,7 +30,6 @@ export default {
       tsconfig: "./tsconfig.json",
       exclude: [
         ...BASE_TS_EXCLUDE,
-        "src/internal/BaseField/utils/getSubgridStory.tsx",
       ],
       noEmitOnError: true,
       sourceMap: false,
