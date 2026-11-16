@@ -39,10 +39,6 @@ If you intentionally modified tokens:
 - Commit both the source changes AND the updated snapshot files
 - Document the changes in your PR description
 
-## CI Integration
-
-Token snapshot tests run automatically on every push via the `eds-react-tests.yml` workflow. PRs cannot be merged if snapshot tests fail.
-
 ## Snapshot Files
 
 Snapshots are stored in `tests/__snapshots__/`. These files should be committed to git and reviewed during code review.

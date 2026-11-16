@@ -1,6 +1,6 @@
 {
   "name": "@epicgames/eds-react",
-  "version": "3.12.0",
+  "version": "3.13.0",
   "type": "module",
   "description": "React components library for the Epic Design System",
   "main": "./dist/index.js",
@@ -114,7 +114,6 @@
     "@vanilla-extract/jest-transform": "1.1.22",
     "@vanilla-extract/rollup-plugin": "1.5.3",
     "babel-plugin-react-compiler": "^1.0.0",
-    "cross-env": "10.1.0",
     "glob": "14.0.2",
     "jest": "30.4.2",
     "jest-axe": "11.0.0",

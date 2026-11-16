@@ -1,5 +1,6 @@
 import { renderHook, act } from "@testing-library/react";
-import { useControlled } from "./useControlled";
+import * as React from "react";
+import { useControlled, type UseControlledProps } from "./useControlled";
 
 describe("useControlled", () => {
   describe("uncontrolled mode", () => {
@@ -142,7 +143,7 @@ describe("useControlled", () => {
       );
       expect(console.error).toHaveBeenCalledWith(
         expect.stringContaining(
-          "TestComp: `defaultValue` prop is ignored in controlled mode."
+          "TestComp: a controlled component ignores `defaultValue`."
         )
       );
     });
@@ -159,7 +160,9 @@ describe("useControlled", () => {
       );
       rerender({ value: 42 });
       expect(console.error).toHaveBeenCalledWith(
-        expect.stringContaining("Changed the uncontrolled testVar state")
+        expect.stringContaining(
+          "the testVar state was uncontrolled on the first render and is controlled now"
+        )
       );
     });
 
@@ -175,7 +178,9 @@ describe("useControlled", () => {
       );
       rerender({ value: undefined });
       expect(console.error).toHaveBeenCalledWith(
-        expect.stringContaining("Changed the controlled testVar state")
+        expect.stringContaining(
+          "the testVar state was controlled on the first render and is uncontrolled now"
+        )
       );
     });
 
@@ -192,9 +197,170 @@ describe("useControlled", () => {
       rerender({ defaultValue: 20 });
       expect(console.error).toHaveBeenCalledWith(
         expect.stringContaining(
-          "Changed the default testVar state of an uncontrolled component"
+          "the default testVar changed after the first render"
         )
       );
     });
+  });
+});
+
+describe("useControlled contract", () => {
+  type Props = Partial<UseControlledProps<unknown, unknown, object>>;
+  let consoleError: jest.SpyInstance;
+
+  beforeEach(() => {
+    consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    consoleError.mockRestore();
+  });
+
+  function setup(initialProps: Props, hook = useControlled) {
+    let renders = 0;
+    const view = renderHook(
+      (props: Props) => {
+        renders++;
+        return hook({
+          componentName: "Test",
+          stateVariableName: "value",
+          ...props,
+        });
+      },
+      { initialProps }
+    );
+    return { ...view, renders: () => renders };
+  }
+
+  it("stays uncontrolled when a value arrives after the first render", () => {
+    const { result, rerender } = setup({ defaultValue: 1 });
+    rerender({ defaultValue: 1, value: 5 });
+    expect(result.current[0]).toBe(1);
+    act(() => result.current[1](2));
+    expect(result.current[0]).toBe(2);
+  });
+
+  it("stays controlled when the value is removed after the first render", () => {
+    const { result, rerender } = setup({ value: 1 });
+    rerender({ defaultValue: 7 });
+    expect(result.current[0]).toBeUndefined();
+    act(() => result.current[1](2));
+    expect(result.current[0]).toBeUndefined();
+  });
+
+  it("treats null as a controlled value", () => {
+    const { result } = setup({ value: null, defaultValue: 7 });
+    act(() => result.current[1](2));
+    expect(result.current[0]).toBeNull();
+  });
+
+  it("calls onChange before storing the value, with the event only when one is given", () => {
+    const event = {};
+    const seen: unknown[] = [];
+    const onChange = jest.fn(() => {
+      seen.push(result.current[0]);
+    });
+    const { result } = setup({ defaultValue: 0, onChange });
+    act(() => result.current[1](1));
+    act(() => result.current[1](2, event));
+    act(() => result.current[1](3, undefined));
+    expect(onChange.mock.calls).toEqual([[1], [2, event], [3]]);
+    expect(seen).toEqual([0, 1, 2]);
+    expect(result.current[0]).toBe(3);
+  });
+
+  it("keeps the state when onChange throws", () => {
+    const onChange = () => {
+      throw new Error("rejected");
+    };
+    const { result } = setup({ defaultValue: 0, onChange });
+    expect(() => act(() => result.current[1](1))).toThrow("rejected");
+    expect(result.current[0]).toBe(0);
+  });
+
+  it("does not render again after a controlled change", () => {
+    const { result, renders } = setup({ value: 1, onChange: jest.fn() });
+    act(() => result.current[1](2));
+    expect(renders()).toBe(1);
+  });
+
+  it("returns a new setter only when onChange is a new function", () => {
+    const onChange = jest.fn();
+    const { result, rerender } = setup({ defaultValue: 0, onChange });
+    const first = result.current[1];
+    act(() => first(1));
+    rerender({ defaultValue: 0, onChange });
+    expect(result.current[1]).toBe(first);
+    rerender({ defaultValue: 0, onChange: jest.fn() });
+    expect(result.current[1]).not.toBe(first);
+  });
+
+  it("warns once per cause, not once per render", () => {
+    const { rerender } = setup({ value: 1, defaultValue: 2 });
+    rerender({ value: 1, defaultValue: 2 });
+    expect(consoleError).toHaveBeenCalledTimes(1);
+
+    rerender({ defaultValue: 2 });
+    rerender({ defaultValue: 2 });
+    expect(consoleError).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["a rebuilt equal array", () => ["a"]],
+    ["NaN", () => NaN],
+  ])("is silent while the default stays %s", (_name, make) => {
+    const { result, rerender } = setup({ defaultValue: make() });
+    rerender({ defaultValue: make() });
+    act(() => result.current[1](make()));
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it("warns once when a default that is rebuilt on every render changes", () => {
+    const { rerender } = setup({ defaultValue: ["a"] });
+    rerender({ defaultValue: ["b"] });
+    rerender({ defaultValue: ["b"] });
+    expect(consoleError).toHaveBeenCalledTimes(1);
+  });
+
+  it("neither throws nor warns for a default that cannot be serialised", () => {
+    const circular = () => {
+      const loop: { self?: unknown } = {};
+      loop.self = loop;
+      return loop;
+    };
+    const { rerender } = setup({ defaultValue: circular() });
+    for (const next of [circular(), BigInt(1), BigInt(2)]) {
+      rerender({ defaultValue: next });
+    }
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it("warns about nothing in a production build", () => {
+    const env = process.env.NODE_ENV;
+    let production = useControlled;
+    process.env.NODE_ENV = "production";
+    try {
+      jest.isolateModules(() => {
+        // The isolated copy must share the React instance that renders it.
+        jest.doMock("react", () => React);
+        production = jest.requireActual<{
+          useControlled: typeof useControlled;
+        }>("./useControlled").useControlled;
+      });
+    } finally {
+      process.env.NODE_ENV = env;
+      jest.dontMock("react");
+    }
+    expect(production).not.toBe(useControlled);
+
+    const { result, rerender } = setup(
+      { value: 1, defaultValue: 2 },
+      production
+    );
+    rerender({ defaultValue: 3 });
+    expect(result.current[0]).toBeUndefined();
+    expect(consoleError).not.toHaveBeenCalled();
   });
 });

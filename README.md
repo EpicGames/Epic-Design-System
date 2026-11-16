@@ -2,8 +2,8 @@
 
 The web component libraries of the Epic Design System.
 
-This repository is a snapshot of the EDS v3 web packages, cut from the main branch
-after the EDS v3.12.0 release. It carries the source, tests and build pipeline of these packages:
+This repository is a snapshot of the EDS v3 web packages, cut from the EDS v3.13.0
+release. It carries the source, tests and build pipeline of these packages:
 
 | Package | Description |
 | --- | --- |
@@ -15,7 +15,7 @@ after the EDS v3.12.0 release. It carries the source, tests and build pipeline o
 
 ## Status
 
-The Epic Design System web packages, `@epicgames/eds-react`, `@epicgames/eds-tokens` and `@epicgames/eds-icons`, and the font packages `@epicgames/epic-typeface-inter` and `@epicgames/epic-typeface-recursive`, are published to the public npm registry. This repository carries their source, cut from the main branch after the Epic Design System v3.12.0 release. Epic Games develops the design system outside this repository and may update it here with new releases, with no commitment to a schedule. Component APIs, tokens and icons may change between releases.
+The Epic Design System web packages, `@epicgames/eds-react`, `@epicgames/eds-tokens` and `@epicgames/eds-icons`, and the font packages `@epicgames/epic-typeface-inter` and `@epicgames/epic-typeface-recursive`, are published to the public npm registry. This repository carries their source, cut from the Epic Design System v3.13.0 release. Epic Games develops the design system outside this repository and may update it here with new releases, with no commitment to a schedule. Component APIs, tokens and icons may change between releases.
 
 ## Installing
 

@@ -23,7 +23,7 @@ describe("default element", () => {
 });
 
 describe("default gap", () => {
-  // TODO(eds-web): Uncomment test when we know how to test with css vars
+  // TODO: Uncomment test when we know how to test with css vars
   // eslint-disable-next-line jest/no-commented-out-tests
   // it("defaults to 4", () => {
   //   render(<Stack data-testid="test-stack">{children}</Stack>);
