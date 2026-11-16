@@ -1,0 +1,24 @@
+{
+  "product": {
+    "name": "Epic Design System",
+    "intro": [
+      "The packages in this repository depend on the third-party open-source packages",
+      "listed below. Your package manager installs each of them with its own license;",
+      "this file collects those licenses in one place. The font packages",
+      "@epicgames/epic-typeface-inter and @epicgames/epic-typeface-recursive",
+      "redistribute the Inter and Recursive fonts, listed under OFL-1.1.",
+      "",
+      "Grouped by license."
+    ]
+  },
+  "pnpm": {
+    "filter": "@epicgames/*",
+    "cwd": "../..",
+    "ignoredPrefixes": ["@epicgames/"],
+    "includeProjects": [
+      "@epicgames/epic-typeface-inter",
+      "@epicgames/epic-typeface-recursive"
+    ],
+    "bundleOutputPath": "../../THIRD_PARTY_LICENSES.txt"
+  }
+}

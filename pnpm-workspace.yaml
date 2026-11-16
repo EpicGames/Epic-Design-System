@@ -1,0 +1,29 @@
+packages:
+  - "packages/*"
+  - "tools/*"
+
+# pnpm 11 reads only auth and registry settings from .npmrc; every other setting
+# lives here. shamefullyHoist keeps the packages' build-script dependencies
+# resolvable from the root node_modules.
+shamefullyHoist: true
+publicHoistPattern:
+  - "@types/*"
+autoInstallPeers: true
+strictPeerDependencies: false
+
+# React 19 types, pinned so the component library and a consuming app cannot end
+# up compiling against two different copies.
+overrides:
+  "@types/react": "19.3.0"
+  "@types/react-dom": "19.3.0"
+
+# pnpm 11 defaults strictDepBuilds to true: any dependency with a build or
+# postinstall script must appear here or install fails. None of these need to be
+# compiled from source, each ships prebuilt platform binaries.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  es5-ext: false
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

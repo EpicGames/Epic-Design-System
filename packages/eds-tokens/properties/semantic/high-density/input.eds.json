@@ -1,0 +1,145 @@
+{
+  "input": {
+    "$type": "dimension",
+    "area": {
+      "standard": {
+        "lg": {
+          "$value": "36px",
+          "comment": "Fixed height for a standard input component's field"
+        },
+        "md": { "$value": "{size.dimension.32}" },
+        "sm": { "$value": "{size.dimension.28}" }
+      },
+      "floating": {
+        "2xl": { "$value": "{size.dimension.56}" },
+        "xl": {
+          "$value": "{size.dimension.48}",
+          "comment": "Fixed height for a floating input component's field"
+        },
+        "lg": { "$value": "{size.dimension.40}" }
+      }
+    },
+    "radius": {
+      "object": {
+        "2xl": { "$value": "{size.borderRadius.10}" },
+        "xl": {
+          "$value": "{size.borderRadius.8}",
+          "comment": "Border radius for an input component's field"
+        },
+        "lg": { "$value": "{size.borderRadius.6}" },
+        "md": { "$value": "{size.borderRadius.5}" },
+        "sm": { "$value": "{size.borderRadius.4}" }
+      },
+      "focus": {
+        "2xl": { "$value": "{size.borderRadius.14}" },
+        "xl": {
+          "$value": "{size.borderRadius.12}",
+          "comment": "Border radius for an input component's focus indicator"
+        },
+        "lg": { "$value": "{size.borderRadius.10}" },
+        "md": { "$value": "{size.borderRadius.9}" },
+        "sm": { "$value": "{size.borderRadius.8}" }
+      }
+    },
+    "paddingTopBottom": {
+      "lg": {
+        "$value": "{size.dimension.6}",
+        "comment": "Top and bottom padding for an input component's field"
+      },
+      "md": { "$value": "{size.dimension.4}" },
+      "sm": { "$value": "{size.dimension.4}" }
+    },
+    "paddingStartEnd": {
+      "standard": {
+        "lg": {
+          "$value": "{size.dimension.10}",
+          "comment": "Start and end padding for a standard input component's field"
+        },
+        "md": { "$value": "{size.dimension.8}" },
+        "sm": { "$value": "{size.dimension.6}" },
+        "px": {
+          "lg": { "$value": "{size.dimension.px.10}" },
+          "md": { "$value": "{size.dimension.px.8}" },
+          "sm": { "$value": "{size.dimension.px.6}" }
+        }
+      },
+      "floating": {
+        "2xl": {
+          "$value": "{size.dimension.10}",
+          "comment": "Top and bottom padding for a floating input component's field"
+        },
+        "xl": { "$value": "{size.dimension.8}" },
+        "lg": { "$value": "{size.dimension.6}" }
+      }
+    },
+    "gap": {
+      "vertical": {
+        "$value": "{size.dimension.4}",
+        "comment": "Vertical gap for all input components"
+      },
+      "px": {
+        "vertical": { "$value": "{size.dimension.px.4}" }
+      },
+      "horizontal": {
+        "standard": {
+          "lg": {
+            "$value": "{size.dimension.4}",
+            "comment": "Horizontal gap for a standard input component's field"
+          },
+          "md": { "$value": "{size.dimension.4}" },
+          "sm": { "$value": "{size.dimension.4}" }
+        },
+        "floating": {
+          "2xl": {
+            "$value": "{size.dimension.10}",
+            "comment": "Horizontal gap for a floating input component's field"
+          },
+          "xl": { "$value": "{size.dimension.8}" }
+        }
+      }
+    },
+    "icon": {
+      "2xl": {
+        "$value": "{size.dimension.20}",
+        "comment": "Width and height for an input component's icon"
+      },
+      "xl": { "$value": "{size.dimension.16}" },
+      "lg": { "$value": "{size.dimension.16}" },
+      "md": { "$value": "{size.dimension.16}" },
+      "sm": { "$value": "{size.dimension.16}" },
+      "error": {
+        "md": {
+          "$value": "{size.dimension.16}",
+          "comment": "Width and height for an input component's error icon; only applies to XL-sized inputs"
+        },
+        "sm": {
+          "$value": "{size.dimension.14}",
+          "comment": "Width and height for an input component's error icon; applies to the majority of size options"
+        }
+      }
+    },
+    "divider": {
+      "$value": "{size.dimension.12}",
+      "comment": "Fixed height for an input component's field divider"
+    },
+    "numberStepper": {
+      "minWidth": {
+        "$value": "{size.dimension.80}",
+        "comment": "Minimum width for a number stepper's field"
+      }
+    },
+    "dev": {
+      "valueContainerPadding": {
+        "lg": { "$value": "{size.dimension.px.6}" },
+        "md": { "$value": "{size.dimension.px.4}" },
+        "sm": { "$value": "{size.dimension.px.2}" }
+      },
+      "menuLeftAdjustment": {
+        "lg": { "$value": "{size.dimension.px.2}" },
+        "md": { "$value": "{size.dimension.px.3}" },
+        "sm": { "$value": "{size.dimension.px.4}" }
+      },
+      "searchableListDistance": { "$value": "{size.dimension.px.6}" }
+    }
+  }
+}

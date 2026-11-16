@@ -1,0 +1,17 @@
+{
+  "name": "rollup-plugin-fix-css-imports",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": {
+    ".": "./main.js"
+  },
+  "peerDependencies": {
+    "rollup": "^4.37.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EpicGames/Epic-Design-System.git"
+  }
+}

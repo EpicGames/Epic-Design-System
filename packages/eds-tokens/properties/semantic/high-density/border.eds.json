@@ -1,0 +1,61 @@
+{
+  "color": {
+    "border": {
+      "$type": "color",
+      "strong": {
+        "default": {
+          "$value": "{color.transparent.light.015}",
+          "comment": "For outlines and visual separations that require sufficient contrast against their background."
+        },
+        "hover": {
+          "$value": "{color.transparent.light.035}",
+          "comment": "Hover state for outlines and visual separations that require sufficient contrast with their background."
+        },
+        "press": {
+          "$value": "{color.border.strong.default}",
+          "comment": "Press state for outlines and visual separations that require sufficient contrast with their background."
+        }
+      },
+      "subtle": {
+        "$value": "{color.transparent.light.015}",
+        "comment": "For outlines and visual separations that benefit from a lowered perceivable contrast."
+      },
+      "subdued": {
+        "$value": "{color.transparent.light.010}",
+        "comment": "For outlines and visual separations with a low perceivable contrast."
+      },
+      "faint": {
+        "$value": "{color.transparent.light.005}",
+        "comment": "For outlines and visual separations with the lowest perceivable contrast."
+      },
+      "focus": {
+        "default": {
+          "$value": "{color.transparent.light.100}",
+          "comment": "The focus state for all interactive components."
+        },
+        "inverse": {
+          "$value": "{color.transparent.dark.100}",
+          "comment": "The focus state for high contrast, interactive components with an inner focus indicator."
+        }
+      },
+      "critical": {
+        "default": {
+          "$value": "{color.palette.red.400}",
+          "comment": "For outlines and visual separations related to a critical status."
+        },
+        "hover": {
+          "$value": "{color.palette.red.500}",
+          "comment": "Hover state for outlines and visual separations with a critical status."
+        },
+        "press": {
+          "$value": "{color.border.critical.default}",
+          "comment": "Press state for outlines and visual separations with a critical status."
+        }
+      },
+      "disabled": {
+        "$value": "{color.transparent.light.035}",
+        "comment": "For disabled components with outlines and visual separations. Must be paired with opacity.disabled token on entire component."
+      }
+    }
+  }
+}

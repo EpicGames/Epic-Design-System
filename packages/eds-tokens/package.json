@@ -1,0 +1,87 @@
+{
+  "name": "@epicgames/eds-tokens",
+  "version": "2.3.0",
+  "main": "dist/low-density/tokens.js",
+  "types": "dist/low-density/tokens.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/low-density/tokens.d.ts",
+      "import": "./dist/low-density/tokens.mjs",
+      "require": "./dist/low-density/tokens.js",
+      "default": "./dist/low-density/tokens.mjs"
+    },
+    "./low-density/tokens": {
+      "types": "./dist/low-density/tokens.d.ts",
+      "import": "./dist/low-density/tokens.mjs",
+      "require": "./dist/low-density/tokens.js",
+      "default": "./dist/low-density/tokens.mjs"
+    },
+    "./high-density/tokens": {
+      "types": "./dist/high-density/tokens.d.ts",
+      "import": "./dist/high-density/tokens.mjs",
+      "require": "./dist/high-density/tokens.js",
+      "default": "./dist/high-density/tokens.mjs"
+    },
+    "./low-density/tokens.scoped.css": "./dist/low-density/tokens.scoped.css",
+    "./high-density/tokens.scoped.css": "./dist/high-density/tokens.scoped.css",
+    "./low-density/tokens.scss": "./dist/low-density/tokens.scss",
+    "./high-density/tokens.scss": "./dist/high-density/tokens.scss",
+    "./low-density/*": "./dist/low-density/*",
+    "./high-density/*": "./dist/high-density/*",
+    "./primitive-tokens-metadata.json": "./dist/primitive-tokens-metadata.json",
+    "./semantic-tokens-metadata.json": "./dist/semantic-tokens-metadata.json",
+    "./*": "./dist/*"
+  },
+  "typesVersions": {
+    "*": {
+      "low-density/tokens": [
+        "dist/low-density/tokens.d.ts"
+      ],
+      "high-density/tokens": [
+        "dist/high-density/tokens.d.ts"
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EpicGames/Epic-Design-System.git"
+  },
+  "files": [
+    "dist/**",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "node ./config/build.js && pnpm build:metadata && pnpm build:react-token-types",
+    "build:ci": "pnpm build",
+    "build:metadata": "node ./scripts/generate-primitive-metadata.js && node ./scripts/generate-semantic-metadata.js",
+    "build:react-token-types": "pnpm --filter @epicgames/eds-react generate:token-types",
+    "pretest": "pnpm build",
+    "test": "jest --runInBand --silent",
+    "test:update": "pnpm test -- -u",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "fs-extra": "11.4.0",
+    "jest": "30.4.2",
+    "jest-environment-node": "30.4.1",
+    "lodash": "4.18.1",
+    "style-dictionary": "5.4.4",
+    "typescript": "5.9.3"
+  },
+  "jest": {
+    "verbose": false,
+    "roots": [
+      "tests"
+    ],
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/?(*.)+(spec|test).[jt]s?(x)",
+      "**/?(*.)+(spec|test).cjs"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "rollup-plugin-component-classes",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": {
+    ".": "./main.js"
+  },
+  "dependencies": {
+    "flat": "^6.0.1",
+    "rollup-plugin-theme-vars": "workspace:*"
+  },
+  "peerDependencies": {
+    "rollup": "^4.37.0",
+    "typescript": "^5.7.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EpicGames/Epic-Design-System.git"
+  }
+}

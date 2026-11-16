@@ -1,0 +1,21 @@
+{
+  "size": {
+    "borderWidth": {
+      "$type": "dimension",
+      "ui": {
+        "sm": {
+          "$value": "{size.borderWidth.1}",
+          "comment": "Default width for all UI elements with borders"
+        },
+        "md": {
+          "$value": "{size.borderWidth.2}",
+          "comment": "Use on UI elements that benefit from a thicker border width"
+        }
+      },
+      "focus": {
+        "$value": "{size.borderWidth.2}",
+        "comment": "Use on the focus indicators of interactive components"
+      }
+    }
+  }
+}
