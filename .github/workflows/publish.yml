@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Build and check only. Switch off to stage the packages on npm.
+        description: Build and check only. Switch off to publish the packages to npm.
         type: boolean
         default: true
 
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # npm stage publish needs npm 11.15.0 or later, newer than the one Node 24 may bundle.
+  # Trusted publishing needs npm 11.5.1 or later, newer than the one Node 24 may bundle.
   NPM_VERSION: 11.21.2
 
 jobs:
@@ -68,7 +68,7 @@ jobs:
         run: |
           node ../.github/scripts/check-tarball.mjs ./*.tgz
 
-          # Publish order. The publish job stages exactly the files listed here.
+          # Publish order. The publish job publishes exactly the files listed here.
           tarballs=(./epicgames-epic-typeface-{inter,recursive}-*.tgz ./epicgames-eds-{tokens,icons,react}-*.tgz)
           for tarball in "${tarballs[@]}"; do
             spec=$(tar -xOzf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
@@ -76,7 +76,7 @@ jobs:
             if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
               echo "::notice::$spec is already on npm, the publish job will skip it"
             else
-              npm stage publish --dry-run --access public "$tarball"
+              npm publish --dry-run --access public "$tarball"
             fi
           done
 
@@ -111,26 +111,23 @@ jobs:
 
       - run: npm install --global "npm@$NPM_VERSION"
 
-      - name: Stage on npm
+      - name: Publish to npm
         working-directory: tarballs
         env:
           SHA256: ${{ needs.verify.outputs.sha256 }}
         run: |
           sha256sum --check --strict <<<"$SHA256"
 
-          failed=0
           # fd 3 keeps npm from reading the list on stdin
           while read -r _ tarball <&3; do
             spec=$(tar -xOzf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
             if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
               echo "::notice::$spec is already on npm, skipped"
-            # No --provenance: npm adds it by itself once the repository is public,
-            # and does not support it from a private one.
-            elif npm stage publish --access public "$tarball"; then
-              echo "::notice::$spec is staged: approve it on npmjs.com (Staged Packages) to release it"
             else
-              # Keep going: a version staged by an earlier run fails here until it is approved or rejected.
-              failed=1
+              # No --provenance: npm adds it by itself once the repository is public,
+              # and does not support it from a private one.
+              # A failure stops the run, so no package is released ahead of one it depends on.
+              npm publish --access public "$tarball"
+              echo "::notice::$spec is published"
             fi
           done 3<<<"$SHA256"
-          exit "$failed"
